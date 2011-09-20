@@ -55,6 +55,12 @@
 		526AD7931428720100DF7ABE /* nose.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78D1428720100DF7ABE /* nose.png */; };
 		526AD7941428720100DF7ABE /* potato.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78E1428720100DF7ABE /* potato.png */; };
 		526AD7951428720100DF7ABE /* right-eye.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78F1428720100DF7ABE /* right-eye.png */; };
+		526AD80814288D6200DF7ABE /* PItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* PItem.m */; };
+		526AD82F142892FC00DF7ABE /* bow.wav in Resources */ = {isa = PBXBuildFile; fileRef = 526AD82B142892FC00DF7ABE /* bow.wav */; };
+		526AD830142892FC00DF7ABE /* eye.wav in Resources */ = {isa = PBXBuildFile; fileRef = 526AD82C142892FC00DF7ABE /* eye.wav */; };
+		526AD831142892FC00DF7ABE /* mouth.wav in Resources */ = {isa = PBXBuildFile; fileRef = 526AD82D142892FC00DF7ABE /* mouth.wav */; };
+		526AD832142892FC00DF7ABE /* nose.wav in Resources */ = {isa = PBXBuildFile; fileRef = 526AD82E142892FC00DF7ABE /* nose.wav */; };
+		527C8F4E1428935000A41D4A /* potato.wav in Resources */ = {isa = PBXBuildFile; fileRef = 527C8F4D1428935000A41D4A /* potato.wav */; };
 		DC6640030F83B3EA000B3E49 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */; };
 		DC6640050F83B3EA000B3E49 /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640040F83B3EA000B3E49 /* OpenAL.framework */; };
 		DCCBF1B70F6022AE0040855A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */; };
@@ -305,6 +311,13 @@
 		526AD78D1428720100DF7ABE /* nose.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = nose.png; sourceTree = "<group>"; };
 		526AD78E1428720100DF7ABE /* potato.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = potato.png; sourceTree = "<group>"; };
 		526AD78F1428720100DF7ABE /* right-eye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "right-eye.png"; sourceTree = "<group>"; };
+		526AD80614288D6200DF7ABE /* PItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PItem.h; sourceTree = "<group>"; };
+		526AD80714288D6200DF7ABE /* PItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PItem.m; sourceTree = "<group>"; };
+		526AD82B142892FC00DF7ABE /* bow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = bow.wav; path = Sounds/bow.wav; sourceTree = "<group>"; };
+		526AD82C142892FC00DF7ABE /* eye.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = eye.wav; path = Sounds/eye.wav; sourceTree = "<group>"; };
+		526AD82D142892FC00DF7ABE /* mouth.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = mouth.wav; path = Sounds/mouth.wav; sourceTree = "<group>"; };
+		526AD82E142892FC00DF7ABE /* nose.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = nose.wav; path = Sounds/nose.wav; sourceTree = "<group>"; };
+		527C8F4D1428935000A41D4A /* potato.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = potato.wav; path = Sounds/potato.wav; sourceTree = "<group>"; };
 		DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		DC6640040F83B3EA000B3E49 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -592,6 +605,8 @@
 				E0F80F5F120A0182005866B8 /* RootViewController.m */,
 				1F3B9A2C0EF2145700286867 /* PatatoneAppDelegate.h */,
 				1F3B9A2B0EF2145700286867 /* PatatoneAppDelegate.m */,
+				526AD80614288D6200DF7ABE /* PItem.h */,
+				526AD80714288D6200DF7ABE /* PItem.m */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -661,6 +676,11 @@
 		50F414EB1069373D002A0D5E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				527C8F4D1428935000A41D4A /* potato.wav */,
+				526AD82B142892FC00DF7ABE /* bow.wav */,
+				526AD82C142892FC00DF7ABE /* eye.wav */,
+				526AD82D142892FC00DF7ABE /* mouth.wav */,
+				526AD82E142892FC00DF7ABE /* nose.wav */,
 				526AD78A1428720100DF7ABE /* bow.png */,
 				526AD78B1428720100DF7ABE /* left-eye.png */,
 				526AD78C1428720100DF7ABE /* mouth.png */,
@@ -1121,6 +1141,11 @@
 				526AD7931428720100DF7ABE /* nose.png in Resources */,
 				526AD7941428720100DF7ABE /* potato.png in Resources */,
 				526AD7951428720100DF7ABE /* right-eye.png in Resources */,
+				526AD82F142892FC00DF7ABE /* bow.wav in Resources */,
+				526AD830142892FC00DF7ABE /* eye.wav in Resources */,
+				526AD831142892FC00DF7ABE /* mouth.wav in Resources */,
+				526AD832142892FC00DF7ABE /* nose.wav in Resources */,
+				527C8F4E1428935000A41D4A /* potato.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1135,6 +1160,7 @@
 				1F3B9A2D0EF2145700286867 /* PatatoneAppDelegate.m in Sources */,
 				506EDC31102F528A00A389B3 /* HelloWorldLayer.m in Sources */,
 				E0F80F60120A0182005866B8 /* RootViewController.m in Sources */,
+				526AD80814288D6200DF7ABE /* PItem.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

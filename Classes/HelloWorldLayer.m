@@ -9,19 +9,24 @@
 
 // Import the interfaces
 #import "HelloWorldLayer.h"
+#import "PItem.h"
+#import "SimpleAudioEngine.h"
 
-// HelloWorldLayer implementation
+
+// TODO: rename as Patatone
+
+//HelloWorldLayer implementation
 @implementation HelloWorldLayer
 
 + (CCScene*) scene {
 	// 'scene' is an autorelease object.
-	CCScene *scene = [CCScene node];
+	CCScene* scene = [CCScene node];
 	
 	// 'layer' is an autorelease object.
-	HelloWorldLayer *layer = [HelloWorldLayer node];
+	HelloWorldLayer* layer = [HelloWorldLayer node];
 	
 	// add layer as a child to scene
-	[scene addChild: layer];
+	[scene addChild:layer];
 	
 	// return the scene
 	return scene;
@@ -31,25 +36,33 @@
 - (id) init {
 	// always call "super" init
 	// Apple recommends to re-assign "self" with the "super" return value
-	if( (self = [super initWithColor:ccc4(255,255,255,255)])) {
+	if ((self = [super initWithColor:ccc4(255,255,255,255)])) {
 		// ask director the the window size
 		CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
-        background = [CCSprite spriteWithFile:@"potato.png"];
+        background = [PItem itemWithImage:@"potato.png" sound:@"potato.wav"];
+		// TODO: setup correct position
         background.anchorPoint = ccp(0,0);
         [self addChild:background];
         [CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
+		// TODO: move these into a resource file (e.g. XML)
+		NSArray* images = [NSArray arrayWithObjects:@"bow.png", @"left-eye.png", @"mouth.png", @"nose.png", @"right-eye.png", nil];  
+		NSArray* sounds = [NSArray arrayWithObjects:@"bow.wav", @"eye.wav", @"mouth.wav", @"nose.wav", @"eye.wav", nil];  
+		
 		movableSprites = [[NSMutableArray alloc] init];
-        NSArray* images = [NSArray arrayWithObjects:@"bow.png", @"left-eye.png", @"mouth.png", @"nose.png", @"right-eye.png", nil];       
-        for(int i = 0; i < images.count; ++i) {
+		for(int i = 0; i < images.count; ++i) {
             NSString* image = [images objectAtIndex:i];
-            CCSprite* sprite = [CCSprite spriteWithFile:image];
+			NSString* sound = [sounds objectAtIndex:i];
+			
+			PItem* item = [PItem itemWithImage:image sound:sound];
+			// TODO: place into a grid
             float offsetFraction = ((float)(i+1))/(images.count+1);
-            sprite.position = ccp(winSize.width * offsetFraction, winSize.height/2);
-            [self addChild:sprite];
-            [movableSprites addObject:sprite];
+            item.position = ccp(winSize.width * offsetFraction, winSize.height/2);
+            
+			[self addChild:item];
+			[movableSprites addObject:item];
         }     		
 		
 		[[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
@@ -71,8 +84,8 @@
 
 
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
-    CCSprite* newSprite = nil;
-    for (CCSprite* sprite in movableSprites) {
+    PItem* newSprite = nil;
+    for (PItem* sprite in movableSprites) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;
@@ -82,16 +95,19 @@
     if (newSprite != selSprite) {
         [selSprite stopAllActions];
         [selSprite runAction:[CCRotateTo actionWithDuration:0.1 angle:0]];
-        CCRotateTo * rotLeft = [CCRotateBy actionWithDuration:0.1 angle:-4.0];
-        CCRotateTo * rotCenter = [CCRotateBy actionWithDuration:0.1 angle:0.0];
-        CCRotateTo * rotRight = [CCRotateBy actionWithDuration:0.1 angle:4.0];
-        CCSequence * rotSeq = [CCSequence actions:rotLeft, rotCenter, rotRight, rotCenter, nil];
-        [newSprite runAction:[CCRepeatForever actionWithAction:rotSeq]];            
+		if (newSprite != nil) {
+			CCRotateTo* rotLeft = [CCRotateBy actionWithDuration:0.1 angle:-4.0];
+			CCRotateTo* rotCenter = [CCRotateBy actionWithDuration:0.1 angle:0.0];
+			CCRotateTo* rotRight = [CCRotateBy actionWithDuration:0.1 angle:4.0];
+			CCSequence* rotSeq = [CCSequence actions:rotLeft, rotCenter, rotRight, rotCenter, nil];
+			[newSprite runAction:[CCRepeatForever actionWithAction:rotSeq]];     
+			[[SimpleAudioEngine sharedEngine] playEffect:newSprite.soundfile];
+		}
         selSprite = newSprite;
     }
 }
 
-- (BOOL)ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
+- (BOOL) ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
     [self selectSpriteForTouch:touchLocation];      
     return TRUE;    
@@ -113,12 +129,12 @@
         CGPoint newPos = ccpAdd(selSprite.position, translation);
         selSprite.position = newPos;
     } 
-	/*
+/*
 	else {
         CGPoint newPos = ccpAdd(self.position, translation);
         self.position = [self boundLayerPos:newPos];      
     } 
-	 */
+ */
 }
 
 - (void)ccTouchMoved:(UITouch*)touch withEvent:(UIEvent*)event {       

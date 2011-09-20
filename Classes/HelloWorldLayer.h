@@ -10,10 +10,12 @@
 // When you import this file, you import all the cocos2d classes
 #import "cocos2d.h"
 
-// HelloWorldLayer
+@class PItem;
+
+// TODO: rename as PatatoneLayer
 @interface HelloWorldLayer : CCLayerColor {
-	CCSprite* background;
-	CCSprite* selSprite;
+	PItem* background;
+	PItem* selSprite;
 	NSMutableArray* movableSprites;
 }
 
