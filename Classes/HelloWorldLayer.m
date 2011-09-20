@@ -51,6 +51,8 @@
             [self addChild:sprite];
             [movableSprites addObject:sprite];
         }     		
+		
+		[[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
 	}
 	return self;
 }
@@ -65,6 +67,34 @@
 	
 	// don't forget to call "super dealloc"
 	[super dealloc];
+}
+
+
+- (void) selectSpriteForTouch:(CGPoint)touchLocation {
+    CCSprite* newSprite = nil;
+    for (CCSprite* sprite in movableSprites) {
+        if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
+            newSprite = sprite;
+            break;
+        }
+    }
+	
+    if (newSprite != selSprite) {
+        [selSprite stopAllActions];
+        [selSprite runAction:[CCRotateTo actionWithDuration:0.1 angle:0]];
+        CCRotateTo * rotLeft = [CCRotateBy actionWithDuration:0.1 angle:-4.0];
+        CCRotateTo * rotCenter = [CCRotateBy actionWithDuration:0.1 angle:0.0];
+        CCRotateTo * rotRight = [CCRotateBy actionWithDuration:0.1 angle:4.0];
+        CCSequence * rotSeq = [CCSequence actions:rotLeft, rotCenter, rotRight, rotCenter, nil];
+        [newSprite runAction:[CCRepeatForever actionWithAction:rotSeq]];            
+        selSprite = newSprite;
+    }
+}
+
+- (BOOL)ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
+    CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
+    [self selectSpriteForTouch:touchLocation];      
+    return TRUE;    
 }
 
 @end
