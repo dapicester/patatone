@@ -97,4 +97,39 @@
     return TRUE;    
 }
 
+/*
+- (CGPoint)boundLayerPos:(CGPoint)newPos {
+    CGSize winSize = [CCDirector sharedDirector].winSize;
+    CGPoint retval = newPos;
+    retval.x = MIN(retval.x, 0);
+    retval.x = MAX(retval.x, -background.contentSize.width+winSize.width); 
+    retval.y = self.position.y;
+    return retval;
+}
+ */
+
+- (void)panForTranslation:(CGPoint)translation {    
+    if (selSprite) {
+        CGPoint newPos = ccpAdd(selSprite.position, translation);
+        selSprite.position = newPos;
+    } 
+	/*
+	else {
+        CGPoint newPos = ccpAdd(self.position, translation);
+        self.position = [self boundLayerPos:newPos];      
+    } 
+	 */
+}
+
+- (void)ccTouchMoved:(UITouch*)touch withEvent:(UIEvent*)event {       
+    CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
+	
+    CGPoint oldTouchLocation = [touch previousLocationInView:touch.view];
+    oldTouchLocation = [[CCDirector sharedDirector] convertToGL:oldTouchLocation];
+    oldTouchLocation = [self convertToNodeSpace:oldTouchLocation];
+	
+    CGPoint translation = ccpSub(touchLocation, oldTouchLocation);    
+    [self panForTranslation:translation];    
+}
+
 @end
