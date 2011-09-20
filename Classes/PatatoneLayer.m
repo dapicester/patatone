@@ -7,23 +7,19 @@
 //
 
 
-// Import the interfaces
-#import "HelloWorldLayer.h"
+#import "PatatoneLayer.h"
 #import "PItem.h"
 #import "SimpleAudioEngine.h"
 
 
-// TODO: rename as Patatone
-
-//HelloWorldLayer implementation
-@implementation HelloWorldLayer
+@implementation PatatoneLayer
 
 + (CCScene*) scene {
 	// 'scene' is an autorelease object.
 	CCScene* scene = [CCScene node];
 	
 	// 'layer' is an autorelease object.
-	HelloWorldLayer* layer = [HelloWorldLayer node];
+	PatatoneLayer* layer = [PatatoneLayer node];
 	
 	// add layer as a child to scene
 	[scene addChild:layer];

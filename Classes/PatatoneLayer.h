@@ -12,14 +12,14 @@
 
 @class PItem;
 
-// TODO: rename as PatatoneLayer
-@interface HelloWorldLayer : CCLayerColor {
+// PatatoneLayer
+@interface PatatoneLayer : CCLayerColor {
 	PItem* background;
 	PItem* selSprite;
 	NSMutableArray* movableSprites;
 }
 
-// returns a CCScene that contains the HelloWorldLayer as the only child
+// returns a CCScene that contains the PatatoneLayer as the only child
 + (CCScene*) scene;
 
 @end
