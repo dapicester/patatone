@@ -1,6 +1,12 @@
-- build setup for iPad target
+- build setup for iPad target 
+NO (requires Xcode 4)
+
 - layout items and background
+* iPad background image (potato + fancy labels)
+
 - add a check button for enabling/disabling sounds
 - add more items and sound
-- use XML for resource
+- use sprite sheets
+- use XML for audio and image resources
 - add LICENSE file
+- save pictures in photo gallery
