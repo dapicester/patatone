@@ -9,16 +9,13 @@
 #import <UIKit/UIKit.h>
 
 @class RootViewController;
-@class Inventory;
 
 @interface PatatoneAppDelegate : NSObject <UIApplicationDelegate> {
 	UIWindow* window;
 	RootViewController* viewController;
-	Inventory* inventory;
 }
 
 @property (nonatomic, retain) UIWindow* window;
 @property (nonatomic, retain) RootViewController* viewController;
-@property (nonatomic, retain) Inventory* inventory;
 
 @end

@@ -10,7 +10,6 @@
 
 @implementation PItem
 @synthesize soundfile;
-@synthesize demo;
 
 + (id) itemWithImage:(NSString*)image sound:(NSString*)sound {
 	PItem* item = nil;

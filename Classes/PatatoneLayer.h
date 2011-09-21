@@ -11,13 +11,14 @@
 #import "cocos2d.h"
 
 @class PItem;
+@class Inventory;
 
 // PatatoneLayer
 @interface PatatoneLayer : CCLayerColor {
 	CCSpriteBatchNode* batchNode;
+	Inventory* inventory;
 	PItem* background;
 	PItem* selSprite;
-	NSMutableArray* movableSprites;
 }
 
 // returns a CCScene that contains the PatatoneLayer as the only child

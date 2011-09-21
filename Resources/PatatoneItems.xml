@@ -5,12 +5,12 @@
 			<sound>bow.wav</sound>
 		</item>
 		<item name="eye-right" demo="yes">
-			<image>rigth-eye.png</image>
-			<sound>right-eye.wav</sound>
+			<image>right-eye.png</image>
+			<sound>eye.wav</sound>
 		</item>
 		<item name="eye-left" demo="yes">
 			<image>left-eye.png</image>
-			<sound>left-eye.wav</sound>
+			<sound>eye.wav</sound>
 		</item>
 		<item name="mouth" demo="yes">
 			<image>mouth.png</image>
@@ -20,7 +20,7 @@
 			<image>nose.png</image>
 			<sound>nose.wav</sound>
 		</item>
-		<item name="hat" demo="no">
+		<item name="hat">
 			<image>hat.png</image>
 			<sound>hat.wav</sound>
 		</item>

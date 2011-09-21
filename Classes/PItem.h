@@ -11,12 +11,9 @@
 /// A potato item.
 @interface PItem : CCSprite {
 	NSString* soundfile;
-	bool demo;
 }
 /// The sound file associated with this item.
 @property (nonatomic, copy) NSString* soundfile;
-/// Flag for items available only in demo
-@property (nonatomic, assign) bool demo;
 
 /// Factory method for items.
 + (id) itemWithImage:(NSString*)image sound:(NSString*)sound;
