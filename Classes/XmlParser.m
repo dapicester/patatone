@@ -94,6 +94,7 @@
     if (doc == nil) { 
 		NSLog(@"doc == nil");
 		// use error for details
+		[xmlData release];
 		return nil; 
 	}
 	
