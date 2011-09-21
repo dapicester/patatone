@@ -1,4 +1,4 @@
-- build setup for iPad target 				NO (requires Xcode 4)
+- build setup for iPad target 				DONE
 - layout items and background
   (potato background image, fancy labels, and grid)
 - add a check button for enabling/disabling sounds

@@ -31,10 +31,17 @@
 }
 
 // on "init" you need to initialize your instance
-- (id) init {
+- (id) init { 
 	// always call "super" init
 	// Apple recommends to re-assign "self" with the "super" return value
 	if ((self = [super initWithColor:ccc4(255,255,255,255)])) {
+#if (__IPHONE_OS_VERSION_MAX_ALLOWED >= 30200)
+		ipad = (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) ? YES : NO;
+#else
+		ipad = NO;
+#endif 
+		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
+		
 		// cache sprite frames and textures
 		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"PatatoneItems.png"];
 		[self addChild:batchNode];
@@ -115,28 +122,11 @@
     return TRUE;    
 }
 
-/*
-- (CGPoint)boundLayerPos:(CGPoint)newPos {
-    CGSize winSize = [CCDirector sharedDirector].winSize;
-    CGPoint retval = newPos;
-    retval.x = MIN(retval.x, 0);
-    retval.x = MAX(retval.x, -background.contentSize.width+winSize.width); 
-    retval.y = self.position.y;
-    return retval;
-}
- */
-
 - (void)panForTranslation:(CGPoint)translation {    
     if (selSprite) {
         CGPoint newPos = ccpAdd(selSprite.position, translation);
         selSprite.position = newPos;
-    } 
-/*
-	else {
-        CGPoint newPos = ccpAdd(self.position, translation);
-        self.position = [self boundLayerPos:newPos];      
-    } 
- */
+    }
 }
 
 - (void)ccTouchMoved:(UITouch*)touch withEvent:(UIEvent*)event {       
