@@ -52,6 +52,7 @@
 		NSArray* images = [NSArray arrayWithObjects:@"bow.png", @"left-eye.png", @"mouth.png", @"nose.png", @"right-eye.png", nil];  
 		NSArray* sounds = [NSArray arrayWithObjects:@"bow.wav", @"eye.wav", @"mouth.wav", @"nose.wav", @"eye.wav", nil];  
 		
+		// setup sprites
 		movableSprites = [[NSMutableArray alloc] init];
 		for(int i = 0; i < images.count; ++i) {
             NSString* image = [images objectAtIndex:i];
@@ -64,8 +65,10 @@
             
 			[self addChild:item];
 			[movableSprites addObject:item];
+			[[SimpleAudioEngine sharedEngine] preloadEffect:sound];
         }     		
 		
+		// touch manager
 		[[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
 	}
 	return self;
@@ -83,7 +86,7 @@
 	[super dealloc];
 }
 
-
+// select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
     PItem* newSprite = nil;
     for (PItem* sprite in movableSprites) {
