@@ -14,6 +14,7 @@
 
 // PatatoneLayer
 @interface PatatoneLayer : CCLayerColor {
+	CCSpriteBatchNode* batchNode;
 	PItem* background;
 	PItem* selSprite;
 	NSMutableArray* movableSprites;

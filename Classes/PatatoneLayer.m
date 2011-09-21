@@ -33,6 +33,11 @@
 	// always call "super" init
 	// Apple recommends to re-assign "self" with the "super" return value
 	if ((self = [super initWithColor:ccc4(255,255,255,255)])) {
+		// cache sprite frames and textures
+		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"PatatoneItems.png"];
+		[self addChild:batchNode];
+		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"PatatoneItems.plist"];
+		
 		// ask director the the window size
 		CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
