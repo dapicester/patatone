@@ -13,10 +13,13 @@
 #import "PatatoneLayer.h"
 #import "RootViewController.h"
 #import "SimpleAudioEngine.h"
+#import "ItemParser.h"
 
 @implementation PatatoneAppDelegate
 
 @synthesize window;
+@synthesize viewController;
+@synthesize inventory;
 
 - (void) removeStartupFlicker
 {
@@ -104,6 +107,9 @@
 	// init sound system
 	[SimpleAudioEngine sharedEngine];
 	
+	// load items from XML
+	self.inventory = [ItemParser loadItems];
+	
 	// Default texture format for PNG/BMP/TIFF/JPEG/GIF images
 	// It can be RGBA8888, RGBA4444, RGB5_A1, RGB565
 	// You can change anytime.
@@ -138,13 +144,9 @@
 
 - (void)applicationWillTerminate:(UIApplication *)application {
 	CCDirector *director = [CCDirector sharedDirector];
-	
 	[[director openGLView] removeFromSuperview];
-	
 	[viewController release];
-	
 	[window release];
-	
 	[director end];	
 }
 
@@ -153,6 +155,7 @@
 }
 
 - (void)dealloc {
+	inventory = nil;
 	[[CCDirector sharedDirector] release];
 	[window release];
 	[super dealloc];
