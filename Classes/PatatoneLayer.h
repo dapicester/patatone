@@ -19,6 +19,7 @@
 	Inventory* inventory;
 	CCSprite* background;
 	Item* selSprite;
+	BOOL ipad;
 }
 
 // returns a CCScene that contains the PatatoneLayer as the only child

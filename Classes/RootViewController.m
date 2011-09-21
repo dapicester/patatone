@@ -19,7 +19,9 @@
 @implementation RootViewController
 
 /*
- // The designated initializer.  Override if you create the controller programmatically and want to perform customization that is not appropriate for viewDidLoad.
+ // The designated initializer.  
+ // Override if you create the controller programmatically 
+ // and want to perform customization that is not appropriate for viewDidLoad.
  - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil {
 	if ((self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil])) {
 	// Custom initialization
@@ -44,7 +46,6 @@
 
 // Override to allow orientations other than the default portrait orientation.
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-	
 	//
 	// There are 2 ways to support auto-rotation:
 	//  - The OpenGL / cocos2d way
@@ -52,7 +53,6 @@
 	//  - The ViewController way
 	//    - A bit slower, but the UiKit objects are placed in the right place
 	//
-	
 #if GAME_AUTOROTATION==kGameAutorotationNone
 	//
 	// EAGLView won't be autorotated.
@@ -84,7 +84,7 @@
 	// Sample: Autorotate only in landscpe mode
 	//
 	// return YES for the supported orientations
-	
+	//
 	return ( UIInterfaceOrientationIsLandscape( interfaceOrientation ) );
 	
 #else
@@ -92,8 +92,7 @@
 	
 #endif // GAME_AUTOROTATION
 	
-	
-	// Shold not happen
+	// Should never happen
 	return NO;
 }
 
@@ -101,33 +100,34 @@
 // This callback only will be called when GAME_AUTOROTATION == kGameAutorotationUIViewController
 //
 #if GAME_AUTOROTATION == kGameAutorotationUIViewController
--(void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
-{
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation 
+								duration:(NSTimeInterval)duration {
 	//
 	// Assuming that the main window has the size of the screen
 	// BUG: This won't work if the EAGLView is not fullscreen
-	///
+	//
 	CGRect screenRect = [[UIScreen mainScreen] bounds];
 	CGRect rect;
 	
-	if(toInterfaceOrientation == UIInterfaceOrientationPortrait || toInterfaceOrientation == UIInterfaceOrientationPortraitUpsideDown)		
+	if (toInterfaceOrientation == UIInterfaceOrientationPortrait 
+			|| toInterfaceOrientation == UIInterfaceOrientationPortraitUpsideDown) {
 		rect = screenRect;
-	
-	else if(toInterfaceOrientation == UIInterfaceOrientationLandscapeLeft || toInterfaceOrientation == UIInterfaceOrientationLandscapeRight)
+	} else if (toInterfaceOrientation == UIInterfaceOrientationLandscapeLeft 
+			|| toInterfaceOrientation == UIInterfaceOrientationLandscapeRight) {
 		rect.size = CGSizeMake( screenRect.size.height, screenRect.size.width );
+	}
 	
-	CCDirector *director = [CCDirector sharedDirector];
-	EAGLView *glView = [director openGLView];
+	CCDirector* director = [CCDirector sharedDirector];
+	EAGLView* glView = [director openGLView];
 	float contentScaleFactor = [director contentScaleFactor];
 	
-	if( contentScaleFactor != 1 ) {
+	if (contentScaleFactor != 1) {
 		rect.size.width *= contentScaleFactor;
 		rect.size.height *= contentScaleFactor;
 	}
 	glView.frame = rect;
 }
 #endif // GAME_AUTOROTATION == kGameAutorotationUIViewController
-
 
 - (void)didReceiveMemoryWarning {
     // Releases the view if it doesn't have a superview.
@@ -141,7 +141,6 @@
     // Release any retained subviews of the main view.
     // e.g. self.myOutlet = nil;
 }
-
 
 - (void)dealloc {
     [super dealloc];
