@@ -8,7 +8,9 @@
 
 
 #import "PatatoneLayer.h"
-#import "PItem.h"
+#import "Item.h"
+#import "XmlParser.h"
+#import "Inventory.h"
 #import "SimpleAudioEngine.h"
 
 
@@ -29,38 +31,49 @@
 }
 
 // on "init" you need to initialize your instance
-- (id) init {
+- (id) init { 
 	// always call "super" init
 	// Apple recommends to re-assign "self" with the "super" return value
 	if ((self = [super initWithColor:ccc4(255,255,255,255)])) {
+#if (__IPHONE_OS_VERSION_MAX_ALLOWED >= 30200)
+		ipad = (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) ? YES : NO;
+#else
+		ipad = NO;
+#endif 
+		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
+		
+		// cache sprite frames and textures
+		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"PatatoneItems.png"];
+		[self addChild:batchNode];
+		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"PatatoneItems.plist"];
+		
+		// load data from XML
+		inventory = [[XmlParser loadData] retain];
+		
 		// ask director the the window size
 		CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
+		// set background
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
-        background = [PItem itemWithImage:@"potato.png" sound:@"potato.wav"];
+        background = [inventory.backgrounds objectAtIndex:0];
 		// TODO: setup correct position
         background.anchorPoint = ccp(0,0);
         [self addChild:background];
         [CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
-		// TODO: move these into a resource file (e.g. XML)
-		NSArray* images = [NSArray arrayWithObjects:@"bow.png", @"left-eye.png", @"mouth.png", @"nose.png", @"right-eye.png", nil];  
-		NSArray* sounds = [NSArray arrayWithObjects:@"bow.wav", @"eye.wav", @"mouth.wav", @"nose.wav", @"eye.wav", nil];  
-		
-		movableSprites = [[NSMutableArray alloc] init];
-		for(int i = 0; i < images.count; ++i) {
-            NSString* image = [images objectAtIndex:i];
-			NSString* sound = [sounds objectAtIndex:i];
-			
-			PItem* item = [PItem itemWithImage:image sound:sound];
-			// TODO: place into a grid
-            float offsetFraction = ((float)(i+1))/(images.count+1);
+		// set items
+		int i = 0;
+		for(Item* item in inventory.items) {
+            // TODO: place into a grid
+            float offsetFraction = ((float)(i+1))/(inventory.items.count+1);
             item.position = ccp(winSize.width * offsetFraction, winSize.height/2);
             
 			[self addChild:item];
-			[movableSprites addObject:item];
+			[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
+			i++;
         }     		
 		
+		// touch manager
 		[[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
 	}
 	return self;
@@ -71,17 +84,17 @@
 	// in case you have something to dealloc, do it in this method
 	// in this particular example nothing needs to be released.
 	// cocos2d will automatically release all the children (Label)
-	[movableSprites release];
-	movableSprites = nil;
+	[inventory release];
+	inventory = nil;
 	
 	// don't forget to call "super dealloc"
 	[super dealloc];
 }
 
-
+// select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
-    PItem* newSprite = nil;
-    for (PItem* sprite in movableSprites) {
+    Item* newSprite = nil;
+    for (Item* sprite in inventory.items) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;
@@ -109,28 +122,11 @@
     return TRUE;    
 }
 
-/*
-- (CGPoint)boundLayerPos:(CGPoint)newPos {
-    CGSize winSize = [CCDirector sharedDirector].winSize;
-    CGPoint retval = newPos;
-    retval.x = MIN(retval.x, 0);
-    retval.x = MAX(retval.x, -background.contentSize.width+winSize.width); 
-    retval.y = self.position.y;
-    return retval;
-}
- */
-
 - (void)panForTranslation:(CGPoint)translation {    
     if (selSprite) {
         CGPoint newPos = ccpAdd(selSprite.position, translation);
         selSprite.position = newPos;
-    } 
-/*
-	else {
-        CGPoint newPos = ccpAdd(self.position, translation);
-        self.position = [self boundLayerPos:newPos];      
-    } 
- */
+    }
 }
 
 - (void)ccTouchMoved:(UITouch*)touch withEvent:(UIEvent*)event {       

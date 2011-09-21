@@ -11,10 +11,11 @@
 @class RootViewController;
 
 @interface PatatoneAppDelegate : NSObject <UIApplicationDelegate> {
-	UIWindow			*window;
-	RootViewController	*viewController;
+	UIWindow* window;
+	RootViewController* viewController;
 }
 
-@property (nonatomic, retain) UIWindow *window;
+@property (nonatomic, retain) UIWindow* window;
+@property (nonatomic, retain) RootViewController* viewController;
 
 @end

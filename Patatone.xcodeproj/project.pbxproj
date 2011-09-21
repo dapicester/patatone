@@ -49,13 +49,14 @@
 		50F414F01069373D002A0D5E /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414EC1069373D002A0D5E /* Default.png */; };
 		50F414F11069373D002A0D5E /* fps_images.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414ED1069373D002A0D5E /* fps_images.png */; };
 		50F414F21069373D002A0D5E /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414EE1069373D002A0D5E /* Icon.png */; };
-		526AD7901428720100DF7ABE /* bow.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78A1428720100DF7ABE /* bow.png */; };
-		526AD7911428720100DF7ABE /* left-eye.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78B1428720100DF7ABE /* left-eye.png */; };
-		526AD7921428720100DF7ABE /* mouth.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78C1428720100DF7ABE /* mouth.png */; };
-		526AD7931428720100DF7ABE /* nose.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78D1428720100DF7ABE /* nose.png */; };
-		526AD7941428720100DF7ABE /* potato.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78E1428720100DF7ABE /* potato.png */; };
-		526AD7951428720100DF7ABE /* right-eye.png in Resources */ = {isa = PBXBuildFile; fileRef = 526AD78F1428720100DF7ABE /* right-eye.png */; };
-		526AD80814288D6200DF7ABE /* PItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* PItem.m */; };
+		5213C11C14299D120066A32B /* PatatoneItems.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5213C11A14299D120066A32B /* PatatoneItems.plist */; };
+		5213C11D14299D120066A32B /* PatatoneItems.png in Resources */ = {isa = PBXBuildFile; fileRef = 5213C11B14299D120066A32B /* PatatoneItems.png */; };
+		5213C1711429BC050066A32B /* PatatoneItems.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5213C1701429BC050066A32B /* PatatoneItems.xml */; };
+		5213C1DC1429C3250066A32B /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
+		5213C1E11429C3890066A32B /* GDataXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C1E01429C3890066A32B /* GDataXMLNode.m */; };
+		5213C2071429C51F0066A32B /* XmlParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2061429C51F0066A32B /* XmlParser.m */; };
+		5213C2191429C7980066A32B /* Inventory.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2181429C7980066A32B /* Inventory.m */; };
+		526AD80814288D6200DF7ABE /* Item.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* Item.m */; };
 		526AD82F142892FC00DF7ABE /* bow.wav in Resources */ = {isa = PBXBuildFile; fileRef = 526AD82B142892FC00DF7ABE /* bow.wav */; };
 		526AD830142892FC00DF7ABE /* eye.wav in Resources */ = {isa = PBXBuildFile; fileRef = 526AD82C142892FC00DF7ABE /* eye.wav */; };
 		526AD831142892FC00DF7ABE /* mouth.wav in Resources */ = {isa = PBXBuildFile; fileRef = 526AD82D142892FC00DF7ABE /* mouth.wav */; };
@@ -306,14 +307,18 @@
 		50F414ED1069373D002A0D5E /* fps_images.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fps_images.png; sourceTree = "<group>"; };
 		50F414EE1069373D002A0D5E /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
 		50F414EF1069373D002A0D5E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		526AD78A1428720100DF7ABE /* bow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = bow.png; path = Pics/bow.png; sourceTree = "<group>"; };
-		526AD78B1428720100DF7ABE /* left-eye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "left-eye.png"; path = "Pics/left-eye.png"; sourceTree = "<group>"; };
-		526AD78C1428720100DF7ABE /* mouth.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = mouth.png; path = Pics/mouth.png; sourceTree = "<group>"; };
-		526AD78D1428720100DF7ABE /* nose.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = nose.png; path = Pics/nose.png; sourceTree = "<group>"; };
-		526AD78E1428720100DF7ABE /* potato.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = potato.png; path = Pics/potato.png; sourceTree = "<group>"; };
-		526AD78F1428720100DF7ABE /* right-eye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "right-eye.png"; path = "Pics/right-eye.png"; sourceTree = "<group>"; };
-		526AD80614288D6200DF7ABE /* PItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PItem.h; sourceTree = "<group>"; };
-		526AD80714288D6200DF7ABE /* PItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PItem.m; sourceTree = "<group>"; };
+		5213C11A14299D120066A32B /* PatatoneItems.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = PatatoneItems.plist; sourceTree = "<group>"; };
+		5213C11B14299D120066A32B /* PatatoneItems.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = PatatoneItems.png; sourceTree = "<group>"; };
+		5213C1701429BC050066A32B /* PatatoneItems.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = PatatoneItems.xml; sourceTree = "<group>"; };
+		5213C1DB1429C3250066A32B /* libxml2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.dylib; path = usr/lib/libxml2.dylib; sourceTree = SDKROOT; };
+		5213C1DF1429C36D0066A32B /* GDataXMLNode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GDataXMLNode.h; sourceTree = "<group>"; };
+		5213C1E01429C3890066A32B /* GDataXMLNode.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GDataXMLNode.m; sourceTree = "<group>"; };
+		5213C2051429C51F0066A32B /* XmlParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XmlParser.h; sourceTree = "<group>"; };
+		5213C2061429C51F0066A32B /* XmlParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XmlParser.m; sourceTree = "<group>"; };
+		5213C2171429C7980066A32B /* Inventory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Inventory.h; sourceTree = "<group>"; };
+		5213C2181429C7980066A32B /* Inventory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Inventory.m; sourceTree = "<group>"; };
+		526AD80614288D6200DF7ABE /* Item.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Item.h; sourceTree = "<group>"; };
+		526AD80714288D6200DF7ABE /* Item.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Item.m; sourceTree = "<group>"; };
 		526AD82B142892FC00DF7ABE /* bow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = bow.wav; path = Sounds/bow.wav; sourceTree = "<group>"; };
 		526AD82C142892FC00DF7ABE /* eye.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = eye.wav; path = Sounds/eye.wav; sourceTree = "<group>"; };
 		526AD82D142892FC00DF7ABE /* mouth.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = mouth.wav; path = Sounds/mouth.wav; sourceTree = "<group>"; };
@@ -528,6 +533,7 @@
 				506EDB88102F4C4000A389B3 /* libz.dylib in Frameworks */,
 				506EDBA5102F4C9F00A389B3 /* AVFoundation.framework in Frameworks */,
 				506EE1A91030508200A389B3 /* libcocos2d libraries.a in Frameworks */,
+				5213C1DC1429C3250066A32B /* libxml2.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -566,6 +572,7 @@
 				2D500B1D0D5A766B00DBA0E3 /* Classes */,
 				29B97315FDCFA39411CA2CEA /* Other Sources */,
 				50F414EB1069373D002A0D5E /* Resources */,
+				52F4D868142A01D000D8021C /* Resources-iPad */,
 				29B97323FDCFA39411CA2CEA /* Frameworks */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
 				527C8FE91428A1A300A41D4A /* TODO */,
@@ -576,6 +583,8 @@
 		29B97315FDCFA39411CA2CEA /* Other Sources */ = {
 			isa = PBXGroup;
 			children = (
+				5213C1E01429C3890066A32B /* GDataXMLNode.m */,
+				5213C1DF1429C36D0066A32B /* GDataXMLNode.h */,
 				1F3B9A820EF2151B00286867 /* Patatone_Prefix.pch */,
 				29B97316FDCFA39411CA2CEA /* main.m */,
 			);
@@ -594,6 +603,7 @@
 				DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */,
 				506EDB87102F4C4000A389B3 /* libz.dylib */,
 				506EDBA4102F4C9F00A389B3 /* AVFoundation.framework */,
+				5213C1DB1429C3250066A32B /* libxml2.dylib */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -608,8 +618,12 @@
 				E0F80F5F120A0182005866B8 /* RootViewController.m */,
 				1F3B9A2C0EF2145700286867 /* PatatoneAppDelegate.h */,
 				1F3B9A2B0EF2145700286867 /* PatatoneAppDelegate.m */,
-				526AD80614288D6200DF7ABE /* PItem.h */,
-				526AD80714288D6200DF7ABE /* PItem.m */,
+				526AD80614288D6200DF7ABE /* Item.h */,
+				526AD80714288D6200DF7ABE /* Item.m */,
+				5213C2051429C51F0066A32B /* XmlParser.h */,
+				5213C2061429C51F0066A32B /* XmlParser.m */,
+				5213C2171429C7980066A32B /* Inventory.h */,
+				5213C2181429C7980066A32B /* Inventory.m */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -679,17 +693,13 @@
 		50F414EB1069373D002A0D5E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				5213C11A14299D120066A32B /* PatatoneItems.plist */,
+				5213C11B14299D120066A32B /* PatatoneItems.png */,
 				527C8F4D1428935000A41D4A /* potato.wav */,
 				526AD82B142892FC00DF7ABE /* bow.wav */,
 				526AD82C142892FC00DF7ABE /* eye.wav */,
 				526AD82D142892FC00DF7ABE /* mouth.wav */,
 				526AD82E142892FC00DF7ABE /* nose.wav */,
-				526AD78A1428720100DF7ABE /* bow.png */,
-				526AD78B1428720100DF7ABE /* left-eye.png */,
-				526AD78C1428720100DF7ABE /* mouth.png */,
-				526AD78D1428720100DF7ABE /* nose.png */,
-				526AD78E1428720100DF7ABE /* potato.png */,
-				526AD78F1428720100DF7ABE /* right-eye.png */,
 				E02BB762126CC1E0006E46A2 /* iTunesArtwork */,
 				E02BB4FE126CA50F006E46A2 /* Icon@2x.png */,
 				E02BB4FF126CA50F006E46A2 /* Icon-Small@2x.png */,
@@ -700,8 +710,16 @@
 				50F414ED1069373D002A0D5E /* fps_images.png */,
 				50F414EE1069373D002A0D5E /* Icon.png */,
 				50F414EF1069373D002A0D5E /* Info.plist */,
+				5213C1701429BC050066A32B /* PatatoneItems.xml */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		52F4D868142A01D000D8021C /* Resources-iPad */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = "Resources-iPad";
 			sourceTree = "<group>";
 		};
 		E02BB764126CC223006E46A2 /* cocos2d */ = {
@@ -1104,6 +1122,9 @@
 /* Begin PBXProject section */
 		29B97313FDCFA39411CA2CEA /* Project object */ = {
 			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+			};
 			buildConfigurationList = C01FCF4E08A954540054247B /* Build configuration list for PBXProject "Patatone" */;
 			compatibilityVersion = "Xcode 3.1";
 			developmentRegion = English;
@@ -1138,18 +1159,15 @@
 				E02BB507126CA50F006E46A2 /* Icon-Small-50.png in Resources */,
 				E02BB508126CA50F006E46A2 /* Icon-72.png in Resources */,
 				E02BB763126CC1E0006E46A2 /* iTunesArtwork in Resources */,
-				526AD7901428720100DF7ABE /* bow.png in Resources */,
-				526AD7911428720100DF7ABE /* left-eye.png in Resources */,
-				526AD7921428720100DF7ABE /* mouth.png in Resources */,
-				526AD7931428720100DF7ABE /* nose.png in Resources */,
-				526AD7941428720100DF7ABE /* potato.png in Resources */,
-				526AD7951428720100DF7ABE /* right-eye.png in Resources */,
 				526AD82F142892FC00DF7ABE /* bow.wav in Resources */,
 				526AD830142892FC00DF7ABE /* eye.wav in Resources */,
 				526AD831142892FC00DF7ABE /* mouth.wav in Resources */,
 				526AD832142892FC00DF7ABE /* nose.wav in Resources */,
 				527C8F4E1428935000A41D4A /* potato.wav in Resources */,
 				527C8FEA1428A1A300A41D4A /* TODO in Resources */,
+				5213C11C14299D120066A32B /* PatatoneItems.plist in Resources */,
+				5213C11D14299D120066A32B /* PatatoneItems.png in Resources */,
+				5213C1711429BC050066A32B /* PatatoneItems.xml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1164,7 +1182,10 @@
 				1F3B9A2D0EF2145700286867 /* PatatoneAppDelegate.m in Sources */,
 				506EDC31102F528A00A389B3 /* PatatoneLayer.m in Sources */,
 				E0F80F60120A0182005866B8 /* RootViewController.m in Sources */,
-				526AD80814288D6200DF7ABE /* PItem.m in Sources */,
+				526AD80814288D6200DF7ABE /* Item.m in Sources */,
+				5213C1E11429C3890066A32B /* GDataXMLNode.m in Sources */,
+				5213C2071429C51F0066A32B /* XmlParser.m in Sources */,
+				5213C2191429C7980066A32B /* Inventory.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1283,6 +1304,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -1293,12 +1315,15 @@
 				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
 				INFOPLIST_FILE = Resources/Info.plist;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = "-DDEMO";
 				OTHER_LDFLAGS = (
 					"-all_load",
 					"-ObjC",
 				);
 				PREBINDING = NO;
 				PRODUCT_NAME = Patatone;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				WARNING_CFLAGS = "-Wall";
 			};
 			name = Debug;
@@ -1307,6 +1332,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
@@ -1321,6 +1347,8 @@
 				);
 				PREBINDING = NO;
 				PRODUCT_NAME = Patatone;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				WARNING_CFLAGS = "-Wall";
 			};
 			name = Release;
@@ -1369,11 +1397,12 @@
 				GCC_VERSION = com.apple.compilers.llvmgcc42;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = /usr/include/libxml2;
 				IPHONEOS_DEPLOYMENT_TARGET = 3.0;
 				ONLY_ACTIVE_ARCH = YES;
 				PREBINDING = NO;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};

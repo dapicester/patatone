@@ -12,13 +12,14 @@
 #import "GameConfig.h"
 #import "PatatoneLayer.h"
 #import "RootViewController.h"
+#import "SimpleAudioEngine.h"
 
 @implementation PatatoneAppDelegate
 
 @synthesize window;
+@synthesize viewController;
 
-- (void) removeStartupFlicker
-{
+- (void) removeStartupFlicker {
 	//
 	// THIS CODE REMOVES THE STARTUP FLICKER
 	//
@@ -38,18 +39,23 @@
 	
 #endif // GAME_AUTOROTATION == kGameAutorotationUIViewController	
 }
-- (void) applicationDidFinishLaunching:(UIApplication*)application
-{
+
+- (void) applicationDidFinishLaunching:(UIApplication*)application {
+#ifdef DEMO
+	NSLog(@"Demo Build");
+#else 
+	NSLog(@"Full Build");
+#endif
 	// Init the window
 	window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 	
 	// Try to use CADisplayLink director
 	// if it fails (SDK < 3.1) use the default director
-	if( ! [CCDirector setDirectorType:kCCDirectorTypeDisplayLink] )
+	if( ![CCDirector setDirectorType:kCCDirectorTypeDisplayLink] ) {
 		[CCDirector setDirectorType:kCCDirectorTypeDefault];
+	}
 	
-	
-	CCDirector *director = [CCDirector sharedDirector];
+	CCDirector* director = [CCDirector sharedDirector];
 	
 	// Init the View Controller
 	viewController = [[RootViewController alloc] initWithNibName:nil bundle:nil];
@@ -61,7 +67,7 @@
 	//	2. depth format of 0 bit. Use 16 or 24 bit for 3d effects, like CCPageTurnTransition
 	//
 	//
-	EAGLView *glView = [EAGLView viewWithFrame:[window bounds]
+	EAGLView* glView = [EAGLView viewWithFrame:[window bounds]
 								   pixelFormat:kEAGLColorFormatRGB565	// kEAGLColorFormatRGBA8
 								   depthFormat:0						// GL_DEPTH_COMPONENT16_OES
 						];
@@ -100,29 +106,30 @@
 	
 	[window makeKeyAndVisible];
 	
+	// init sound system
+	[SimpleAudioEngine sharedEngine];
+	
 	// Default texture format for PNG/BMP/TIFF/JPEG/GIF images
 	// It can be RGBA8888, RGBA4444, RGB5_A1, RGB565
 	// You can change anytime.
 	[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
 
-	
 	// Removes the startup flicker
 	[self removeStartupFlicker];
 	
 	// Run the intro Scene
-	[[CCDirector sharedDirector] runWithScene: [PatatoneLayer scene]];
+	[[CCDirector sharedDirector] runWithScene:[PatatoneLayer scene]];
 }
 
-
-- (void)applicationWillResignActive:(UIApplication *)application {
+- (void)applicationWillResignActive:(UIApplication*)application {
 	[[CCDirector sharedDirector] pause];
 }
 
-- (void)applicationDidBecomeActive:(UIApplication *)application {
+- (void)applicationDidBecomeActive:(UIApplication*)application {
 	[[CCDirector sharedDirector] resume];
 }
 
-- (void)applicationDidReceiveMemoryWarning:(UIApplication *)application {
+- (void)applicationDidReceiveMemoryWarning:(UIApplication*)application {
 	[[CCDirector sharedDirector] purgeCachedData];
 }
 
@@ -134,19 +141,15 @@
 	[[CCDirector sharedDirector] startAnimation];
 }
 
-- (void)applicationWillTerminate:(UIApplication *)application {
-	CCDirector *director = [CCDirector sharedDirector];
-	
+- (void)applicationWillTerminate:(UIApplication*)application {
+	CCDirector* director = [CCDirector sharedDirector];
 	[[director openGLView] removeFromSuperview];
-	
 	[viewController release];
-	
 	[window release];
-	
 	[director end];	
 }
 
-- (void)applicationSignificantTimeChange:(UIApplication *)application {
+- (void)applicationSignificantTimeChange:(UIApplication*)application {
 	[[CCDirector sharedDirector] setNextDeltaTimeZero:YES];
 }
 

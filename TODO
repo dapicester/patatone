@@ -1,5 +1,9 @@
-- build setup for iPad target
+- build setup for iPad target 				DONE
 - layout items and background
+  (potato background image, fancy labels, and grid)
 - add a check button for enabling/disabling sounds
 - add more items and sound
-- use XML for resource
+- use sprite sheets					DONE
+- use XML for audio and image resources			DONE
+- add LICENSE file					DONE
+- save pictures in photo gallery
