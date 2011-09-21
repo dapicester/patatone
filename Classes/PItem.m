@@ -19,4 +19,10 @@
 	return item;
 }
 
+- (void) dealloc {
+	[soundfile release];
+	soundfile = nil;
+	[super dealloc];
+}
+
 @end

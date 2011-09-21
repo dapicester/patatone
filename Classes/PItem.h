@@ -13,7 +13,7 @@
 	NSString* soundfile;
 }
 /// The sound file associated with this item.
-@property (nonatomic, retain) NSString* soundfile;
+@property (nonatomic, copy) NSString* soundfile;
 
 /// Factory method for items.
 + (id) itemWithImage:(NSString*)image sound:(NSString*)sound;
