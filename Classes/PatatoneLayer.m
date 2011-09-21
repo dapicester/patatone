@@ -40,18 +40,21 @@
 		[self addChild:batchNode];
 		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"PatatoneItems.plist"];
 		
+		// load data from XML
+		inventory = [[XmlParser loadData] retain];
+		
 		// ask director the the window size
 		CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
+		// set background
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
-        background = [CCSprite spriteWithFile:@"potato.png"];
+        background = [inventory.backgrounds objectAtIndex:0];
 		// TODO: setup correct position
         background.anchorPoint = ccp(0,0);
         [self addChild:background];
         [CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
-		// load items from XML
-		inventory = [[XmlParser loadItems] retain];
+		// set items
 		int i = 0;
 		for(Item* item in inventory.items) {
             // TODO: place into a grid

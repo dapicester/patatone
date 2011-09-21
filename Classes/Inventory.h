@@ -8,11 +8,15 @@
 
 #import <Foundation/Foundation.h>
 
-/// Contains all the available items
+/**
+ Contains all the available items and backgrounds.
+ */
 @interface Inventory : NSObject {
 	NSMutableArray* items;
+	NSMutableArray* backgrounds;
 }
 
 @property (nonatomic, retain) NSMutableArray* items;
+@property (nonatomic, retain) NSMutableArray* backgrounds;
 
 @end

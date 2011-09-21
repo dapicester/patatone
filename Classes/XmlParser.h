@@ -15,5 +15,5 @@
  and store them into an Inventory class.
  */
 @interface XmlParser : NSObject 
-+ (Inventory*) loadItems;
++ (Inventory*) loadData;
 @end

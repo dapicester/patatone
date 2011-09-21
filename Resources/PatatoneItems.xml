@@ -1,4 +1,12 @@
 <Patatone>
+	<backgrounds>
+		<background name="mr-potato" demo="yes">
+			<image>potato.png</image>
+		</background>
+		<background name="ms-potato">
+			<image>ms-potato.png</image>
+		</background>
+	</backgrounds>
 	<items>
 		<item name="bow" demo="yes">
 			<image>bow.png</image>

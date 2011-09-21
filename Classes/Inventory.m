@@ -11,16 +11,19 @@
 
 @implementation Inventory
 @synthesize items;
+@synthesize backgrounds;
 
 - (id) init {
 	if ((self = [super init])) {
 		self.items = [[[NSMutableArray alloc] init] autorelease];
+		self.backgrounds = [[[NSMutableArray alloc] init] autorelease];
 	}
 	return self;
 }
 
 - (void) dealloc {
 	self.items = nil;
+	self.backgrounds = nil;
 	[super dealloc];
 }
 
