@@ -17,9 +17,9 @@
 @implementation PatatoneAppDelegate
 
 @synthesize window;
+@synthesize viewController;
 
-- (void) removeStartupFlicker
-{
+- (void) removeStartupFlicker {
 	//
 	// THIS CODE REMOVES THE STARTUP FLICKER
 	//
@@ -39,8 +39,13 @@
 	
 #endif // GAME_AUTOROTATION == kGameAutorotationUIViewController	
 }
-- (void) applicationDidFinishLaunching:(UIApplication*)application
-{
+
+- (void) applicationDidFinishLaunching:(UIApplication*)application {
+#ifdef DEMO
+	NSLog(@"Demo Build");
+#else 
+	NSLog(@"Full Build");
+#endif
 	// Init the window
 	window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 	
@@ -138,13 +143,9 @@
 
 - (void)applicationWillTerminate:(UIApplication *)application {
 	CCDirector *director = [CCDirector sharedDirector];
-	
 	[[director openGLView] removeFromSuperview];
-	
 	[viewController release];
-	
 	[window release];
-	
 	[director end];	
 }
 
