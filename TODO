@@ -4,6 +4,6 @@
 - add a check button for enabling/disabling sounds
 - add more items and sound
 - use sprite sheets					DONE
-- use XML for audio and image resources
-- add LICENSE file
+- use XML for audio and image resources			DONE
+- add LICENSE file					DONE
 - save pictures in photo gallery
