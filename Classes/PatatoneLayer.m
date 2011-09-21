@@ -8,8 +8,8 @@
 
 
 #import "PatatoneLayer.h"
-#import "PItem.h"
-#import "ItemParser.h"
+#import "Item.h"
+#import "XmlParser.h"
 #import "Inventory.h"
 #import "SimpleAudioEngine.h"
 
@@ -44,16 +44,16 @@
 		CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
-        background = [PItem itemWithImage:@"potato.png" sound:@"potato.wav"];
+        background = [CCSprite spriteWithFile:@"potato.png"];
 		// TODO: setup correct position
         background.anchorPoint = ccp(0,0);
         [self addChild:background];
         [CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
 		// load items from XML
-		inventory = [[ItemParser loadItems] retain];
+		inventory = [[XmlParser loadItems] retain];
 		int i = 0;
-		for(PItem* item in inventory.items) {
+		for(Item* item in inventory.items) {
             // TODO: place into a grid
             float offsetFraction = ((float)(i+1))/(inventory.items.count+1);
             item.position = ccp(winSize.width * offsetFraction, winSize.height/2);
@@ -83,8 +83,8 @@
 
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
-    PItem* newSprite = nil;
-    for (PItem* sprite in inventory.items) {
+    Item* newSprite = nil;
+    for (Item* sprite in inventory.items) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;

@@ -9,7 +9,7 @@
 #import "cocos2d.h"
 
 /// A potato item.
-@interface PItem : CCSprite {
+@interface Item : CCSprite {
 	NSString* soundfile;
 }
 /// The sound file associated with this item.

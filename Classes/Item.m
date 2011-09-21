@@ -6,13 +6,13 @@
 //  Copyright 2011 Paolo D'Apice. All rights reserved.
 //
 
-#import "PItem.h"
+#import "Item.h"
 
-@implementation PItem
+@implementation Item
 @synthesize soundfile;
 
 + (id) itemWithImage:(NSString*)image sound:(NSString*)sound {
-	PItem* item = nil;
+	Item* item = nil;
 	if ((item = [[[super alloc] initWithFile:image] autorelease])) {
 		item.soundfile = sound;
 	}

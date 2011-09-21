@@ -14,6 +14,6 @@
  Load the available items from the XML file 
  and store them into an Inventory class.
  */
-@interface ItemParser : NSObject 
+@interface XmlParser : NSObject 
 + (Inventory*) loadItems;
 @end

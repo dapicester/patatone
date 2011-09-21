@@ -6,13 +6,13 @@
 //  Copyright 2011 Paolo D'Apice. All rights reserved.
 //
 
-#import "ItemParser.h"
+#import "XmlParser.h"
 #import "Inventory.h"
-#import "PItem.h"
+#import "Item.h"
 #import "GDataXMLNode.h"
 
 
-@implementation ItemParser
+@implementation XmlParser
 
 /// Get the path to the XML file
 + (NSString*) dataFilePath {
@@ -33,6 +33,7 @@
 	}
 	
 	NSLog(@"doc == %@\n", doc.rootElement);
+	
 	Inventory* inventory = [[[Inventory alloc] init] autorelease];
 #ifdef DEMO
 	NSArray* items = [doc nodesForXPath:@"//Patatone/items/item[@demo]" error:nil];
@@ -63,7 +64,7 @@
 			sound = first.stringValue;
 		} else continue;
 		
-		PItem* item = [PItem itemWithImage:image sound:sound];
+		Item* item = [Item itemWithImage:image sound:sound];
 		[inventory.items addObject:item];
 		NSLog(@"added item: %@(%@,%@)", name, image, sound);
 	}

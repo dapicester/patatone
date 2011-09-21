@@ -10,15 +10,15 @@
 // When you import this file, you import all the cocos2d classes
 #import "cocos2d.h"
 
-@class PItem;
+@class Item;
 @class Inventory;
 
 // PatatoneLayer
 @interface PatatoneLayer : CCLayerColor {
 	CCSpriteBatchNode* batchNode;
 	Inventory* inventory;
-	PItem* background;
-	PItem* selSprite;
+	CCSprite* background;
+	Item* selSprite;
 }
 
 // returns a CCScene that contains the PatatoneLayer as the only child
