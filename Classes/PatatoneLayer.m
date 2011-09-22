@@ -72,11 +72,13 @@
 			[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
 			i++;
         }     		
-		
-		// touch manager
-		[[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
+		self.isTouchEnabled = YES;	
 	}
 	return self;
+}
+
+- (void)registerWithTouchDispatcher {
+    [[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
 }
 
 // on "dealloc" you need to release all your retained objects
