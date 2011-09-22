@@ -6,4 +6,5 @@
 - use sprite sheets					DONE
 - use XML for audio and image resources			DONE
 - add LICENSE file					DONE
-- save pictures in photo gallery
+- support themes (demo has only one theme)
+- save pictures in photo gallery within the app
