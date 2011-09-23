@@ -11,9 +11,11 @@
 @class Inventory;
 
 /**
- Load the available items from the XML file 
+ Load the available themes from the XML file 
  and store them into an Inventory class.
  */
 @interface XmlParser : NSObject 
+
 + (Inventory*) loadData;
+
 @end

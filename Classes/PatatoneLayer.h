@@ -11,14 +11,21 @@
 #import "cocos2d.h"
 
 @class Item;
+@class Theme;
 @class Inventory;
 
-// PatatoneLayer
+/**
+ The main Patatone layer.
+ */
 @interface PatatoneLayer : CCLayerColor {
-	CCSpriteBatchNode* batchNode;
+	//CCSpriteBatchNode* batchNode;
 	Inventory* inventory;
+	Theme* currentTheme;
+	
 	CCSprite* background;
+	Item* character;
 	Item* selSprite;
+	
 	BOOL ipad;
 }
 

@@ -8,7 +8,10 @@
 
 #import "XmlParser.h"
 #import "Inventory.h"
+#import "Theme.h"
 #import "Item.h"
+
+#import "CCSprite.h"
 #import "GDataXMLNode.h"
 
 
@@ -19,14 +22,9 @@
     return [[NSBundle mainBundle] pathForResource:@"PatatoneItems" ofType:@"xml"];
 }
 
-
-/// Load items into inventory
-+ (void) loadItemsFrom:(GDataXMLDocument*)doc to:(Inventory*)inventory {
-#ifdef DEMO
-	NSArray* nodes = [doc nodesForXPath:@"//Patatone/items/item[@demo]" error:nil];
-#else
-	NSArray* nodes = [doc nodesForXPath:@"//Patatone/items/item" error:nil];
-#endif
+/// Load items into theme
++ (void) loadItemsFrom:(GDataXMLElement*)element into:(Theme*)theme {
+	NSArray* nodes = [element nodesForXPath:@"./itemset/item" error:nil];
 	for (GDataXMLElement* current in nodes) {
 		NSString* name;
 		NSString* sound;
@@ -50,19 +48,46 @@
 		} else continue;
 		
 		Item* item = [Item itemWithImage:image sound:sound];
-		[inventory.items addObject:item];
+		[theme.items addObject:item];
 		NSLog(@"added item: %@(%@,%@)", name, image, sound);
 	}	
 }
 
+/// Load character into theme
++ (void) loadCharacterFrom:(GDataXMLElement*)element into:(Theme*)theme {
+	NSArray* nodes = [element nodesForXPath:@"./character" error:nil];
+	for (GDataXMLElement* current in nodes) {
+		NSString* name;
+		NSString* image;
+		NSString* sound;
+		
+		GDataXMLNode* cname = [current attributeForName:@"name"];
+		if (cname != nil) {
+			name = cname.stringValue;
+		} else continue; // skip unnamed nodes
+		
+		NSArray* images = [current elementsForName:@"image"];
+		if (images.count > 0) {
+			GDataXMLElement* first = (GDataXMLElement*) [images objectAtIndex:0];
+			image = first.stringValue;
+		} else continue;
+		
+		NSArray* sounds = [current elementsForName:@"sound"];
+		if (sounds.count > 0) {
+			GDataXMLElement* first = (GDataXMLElement*) [sounds objectAtIndex:0];
+			sound = first.stringValue;
+		} else continue;
+		
+		Item* character = [Item itemWithImage:image sound:sound];
+		NSAssert(character != nil, @"character is nil!");
+		theme.character = character;
+		NSLog(@"loaded character: %@(%@)[%@]", name, image, sound);
+	}
+}
 
-/// Load backrounds into inventory
-+ (void) loadBackgroundsFrom:(GDataXMLDocument*)doc to:(Inventory*)inventory {
-#ifdef DEMO
-	NSArray* nodes = [doc nodesForXPath:@"//Patatone/backgrounds/background[@demo]" error:nil];
-#else
-	NSArray* nodes = [doc nodesForXPath:@"//Patatone/backgrounds/background" error:nil];
-#endif
+/// Load backgrounds into theme
++ (void) loadBackgroundFrom:(GDataXMLElement*)element into:(Theme*)theme {
+	NSArray* nodes = [element nodesForXPath:@"./background" error:nil];
 	for (GDataXMLElement* current in nodes) {
 		NSString* name;
 		NSString* image;
@@ -70,7 +95,7 @@
 		GDataXMLNode* cname = [current attributeForName:@"name"];
 		if (cname != nil) {
 			name = cname.stringValue;
-		} else continue; // no name, no item!
+		} else continue; // skip unnamed nodes
 		
 		NSArray* images = [current elementsForName:@"image"];
 		if (images.count > 0) {
@@ -79,8 +104,35 @@
 		} else continue;
 		
 		CCSprite* background = [CCSprite spriteWithFile:image];
-		[inventory.backgrounds addObject:background];
-		NSLog(@"added background: %@(%@)", name, image);
+		//NSAssert(background != nil, @"background is nil!");
+		theme.background = background;
+		NSLog(@"loaded background: %@(%@)", name, image);
+	}
+}
+
+/// Load backrounds into inventory
++ (void) loadThemesFrom:(GDataXMLDocument*)doc into:(Inventory*)inventory {
+#ifdef DEMO
+	NSArray* nodes = [doc nodesForXPath:@"//Patatone/theme[@demo]" error:nil];
+#else
+	NSArray* nodes = [doc nodesForXPath:@"//Patatone/theme" error:nil];
+#endif
+	for (GDataXMLElement* current in nodes) {
+		NSString* name;
+		
+		GDataXMLNode* cname = [current attributeForName:@"name"];
+		if (cname != nil) {
+			name = cname.stringValue;
+		} else continue; // skip unnamed nodes
+		
+		Theme* theme = [[Theme new] autorelease];
+		theme.name = name;
+		[self loadBackgroundFrom:current into:theme];
+		[self loadCharacterFrom:current into:theme];
+		[self loadItemsFrom:current into:theme];
+		
+		[inventory.themes addObject:theme];
+		NSLog(@"added theme: %@", name);
 	}
 }
 
@@ -100,11 +152,10 @@
 	
 	NSLog(@"doc == %@\n", doc.rootElement);
 	
-	Inventory* inventory = [[[Inventory alloc] init] autorelease];
-	[self loadItemsFrom:doc to:inventory];
-	NSLog(@"loaded (%d) items", inventory.items.count);
-	[self loadBackgroundsFrom:doc to:inventory];
-	NSLog(@"loaded (%d) backgrounds", inventory.backgrounds.count);
+	Inventory* inventory = [[Inventory new] autorelease];
+	
+	[self loadThemesFrom:doc into:inventory];
+	NSLog(@"loaded (%d) themes", inventory.themes.count);
 	
     [doc release];
     [xmlData release];

@@ -9,14 +9,12 @@
 #import <Foundation/Foundation.h>
 
 /**
- Contains all the available items and backgrounds.
+ Contains all the available Patatone themes.
  */
 @interface Inventory : NSObject {
-	NSMutableArray* items;
-	NSMutableArray* backgrounds;
+	NSMutableArray* themes;
 }
 
-@property (nonatomic, retain) NSMutableArray* items;
-@property (nonatomic, retain) NSMutableArray* backgrounds;
+@property (nonatomic, retain) NSMutableArray* themes;
 
 @end

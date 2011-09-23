@@ -10,20 +10,18 @@
 
 
 @implementation Inventory
-@synthesize items;
-@synthesize backgrounds;
+
+@synthesize themes;
 
 - (id) init {
-	if ((self = [super init])) {
-		self.items = [[[NSMutableArray alloc] init] autorelease];
-		self.backgrounds = [[[NSMutableArray alloc] init] autorelease];
+	if ( (self = [super init]) ) {
+		self.themes = [[NSMutableArray new] autorelease];
 	}
 	return self;
 }
 
 - (void) dealloc {
-	self.items = nil;
-	self.backgrounds = nil;
+	self.themes = nil;
 	[super dealloc];
 }
 

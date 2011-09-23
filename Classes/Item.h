@@ -6,9 +6,12 @@
 //  Copyright 2011 Paolo D'Apice. All rights reserved.
 //
 
-#import "cocos2d.h"
+#import <Foundation/Foundation.h>
+#import "CCSprite.h"
 
-/// A potato item.
+/**
+ A Patatone item, i.e. a sprite with a sound.
+ */
 @interface Item : CCSprite {
 	NSString* soundfile;
 }

@@ -8,9 +8,11 @@
 
 
 #import "PatatoneLayer.h"
-#import "Item.h"
 #import "XmlParser.h"
 #import "Inventory.h"
+#import "Theme.h"
+#import "Item.h"
+
 #import "SimpleAudioEngine.h"
 
 
@@ -41,31 +43,40 @@
 		ipad = NO;
 #endif 
 		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
-		
+/*		
 		// cache sprite frames and textures
-		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"PatatoneItems.png"];
+		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"PatatonePics.png"];
 		[self addChild:batchNode];
-		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"PatatoneItems.plist"];
-		
-		// load data from XML
+		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"PatatonePics.plist"];
+*/
+		// load themes from XML
 		inventory = [[XmlParser loadData] retain];
+		currentTheme = [inventory.themes objectAtIndex:0];
 		
 		// ask director the the window size
 		CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
-		// set background
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
-        background = [inventory.backgrounds objectAtIndex:0];
+        
+		// set background
+		background = currentTheme.background;
 		// TODO: setup correct position
         background.anchorPoint = ccp(0,0);
         [self addChild:background];
-        [CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
-		
+        
+		// set character
+		character = currentTheme.character;
+		// TODO: setup correct position
+		character.anchorPoint = ccp(0,0);
+		[self addChild:character];
+
+		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
+								 
 		// set items
 		int i = 0;
-		for(Item* item in inventory.items) {
+		for(Item* item in currentTheme.items) {
             // TODO: place into a grid
-            float offsetFraction = ((float)(i+1))/(inventory.items.count+1);
+            float offsetFraction = ((float)(i+1))/(currentTheme.items.count+1);
             item.position = ccp(winSize.width * offsetFraction, winSize.height/2);
             
 			[self addChild:item];
@@ -96,7 +107,7 @@
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
     Item* newSprite = nil;
-    for (Item* sprite in inventory.items) {
+    for (Item* sprite in currentTheme.items) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;
