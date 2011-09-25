@@ -7,13 +7,32 @@
 //
 
 #import "Item.h"
+#import "CCSpriteFrameCache.h"
 
 @implementation Item
 @synthesize soundfile;
 
-+ (id) itemWithImage:(NSString*)image sound:(NSString*)sound {
++ (Item*) itemWithName:(NSString *)name sound:(NSString *)sound {
+	// load from frame cache
+	Item* item = [self itemWithFrame:name sound:sound];
+	if (item == nil) {
+		// load from image
+		item = [self itemWithImage:name sound:sound];
+	}
+	return item;
+}
+
++ (Item*) itemWithImage:(NSString*)image sound:(NSString*)sound {
 	Item* item = nil;
 	if ((item = [[[super alloc] initWithFile:image] autorelease])) {
+		item.soundfile = sound;
+	}
+	return item;
+}
+
++ (Item*) itemWithFrame:(NSString*)name sound:(NSString*)sound {
+	Item* item = nil;
+	if ((item = [[[super alloc] initWithSpriteFrameName:name] autorelease])) {
 		item.soundfile = sound;
 	}
 	return item;

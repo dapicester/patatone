@@ -43,12 +43,13 @@
 		ipad = NO;
 #endif 
 		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
-/*		
+		
 		// cache sprite frames and textures
-		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"PatatonePics.png"];
+		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"Default-items.plist"];
+		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
+		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"Default-items.png"];
 		[self addChild:batchNode];
-		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"PatatonePics.plist"];
-*/
+		
 		// load themes from XML
 		inventory = [[XmlParser loadData] retain];
 		currentTheme = [inventory.themes objectAtIndex:0];
@@ -56,8 +57,6 @@
 		// ask director the the window size
 		CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
-		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
-        
 		// set background
 		background = currentTheme.background;
 		// TODO: setup correct position

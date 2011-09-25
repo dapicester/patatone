@@ -19,7 +19,7 @@
 
 /// Get the path to the XML file
 + (NSString*) dataFilePath {
-    return [[NSBundle mainBundle] pathForResource:@"PatatoneItems" ofType:@"xml"];
+    return [[NSBundle mainBundle] pathForResource:@"Themes" ofType:@"xml"];
 }
 
 /// Load items into theme
@@ -47,7 +47,8 @@
 			sound = first.stringValue;
 		} else continue;
 		
-		Item* item = [Item itemWithImage:image sound:sound];
+		Item* item = [Item itemWithName:image sound:sound];
+		NSAssert(item != nil, @"item is nil");
 		[theme.items addObject:item];
 		NSLog(@"added item: %@(%@,%@)", name, image, sound);
 	}	
@@ -78,7 +79,7 @@
 			sound = first.stringValue;
 		} else continue;
 		
-		Item* character = [Item itemWithImage:image sound:sound];
+		Item* character = [Item itemWithName:image sound:sound];
 		NSAssert(character != nil, @"character is nil!");
 		theme.character = character;
 		NSLog(@"loaded character: %@(%@)[%@]", name, image, sound);
@@ -104,7 +105,7 @@
 		} else continue;
 		
 		CCSprite* background = [CCSprite spriteWithFile:image];
-		//NSAssert(background != nil, @"background is nil!");
+		NSAssert(background != nil, @"background is nil!");
 		theme.background = background;
 		NSLog(@"loaded background: %@(%@)", name, image);
 	}
@@ -127,7 +128,11 @@
 		
 		Theme* theme = [[Theme new] autorelease];
 		theme.name = name;
+		
+		//[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
 		[self loadBackgroundFrom:current into:theme];
+		
+		//[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
 		[self loadCharacterFrom:current into:theme];
 		[self loadItemsFrom:current into:theme];
 		

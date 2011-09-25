@@ -18,7 +18,7 @@
  The main Patatone layer.
  */
 @interface PatatoneLayer : CCLayerColor {
-	//CCSpriteBatchNode* batchNode;
+	CCSpriteBatchNode* batchNode;
 	Inventory* inventory;
 	Theme* currentTheme;
 	

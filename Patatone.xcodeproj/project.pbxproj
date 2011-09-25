@@ -49,45 +49,11 @@
 		50F414F01069373D002A0D5E /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414EC1069373D002A0D5E /* Default.png */; };
 		50F414F11069373D002A0D5E /* fps_images.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414ED1069373D002A0D5E /* fps_images.png */; };
 		50F414F21069373D002A0D5E /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414EE1069373D002A0D5E /* Icon.png */; };
-		5213C1711429BC050066A32B /* PatatoneItems.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5213C1701429BC050066A32B /* PatatoneItems.xml */; };
+		5213C1711429BC050066A32B /* Themes.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5213C1701429BC050066A32B /* Themes.xml */; };
 		5213C1DC1429C3250066A32B /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
 		5213C1E11429C3890066A32B /* GDataXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C1E01429C3890066A32B /* GDataXMLNode.m */; };
 		5213C2071429C51F0066A32B /* XmlParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2061429C51F0066A32B /* XmlParser.m */; };
 		5213C2191429C7980066A32B /* Inventory.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2181429C7980066A32B /* Inventory.m */; };
-		5253FB17142CD30C00040E81 /* background-sun.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB16142CD30C00040E81 /* background-sun.png */; };
-		5253FB18142CD30C00040E81 /* background-sun.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB16142CD30C00040E81 /* background-sun.png */; };
-		5253FB71142CD6D900040E81 /* ear1-left.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB61142CD6D900040E81 /* ear1-left.png */; };
-		5253FB72142CD6D900040E81 /* ear1-right.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB62142CD6D900040E81 /* ear1-right.png */; };
-		5253FB73142CD6D900040E81 /* earring1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB63142CD6D900040E81 /* earring1.png */; };
-		5253FB74142CD6D900040E81 /* eye1-left.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB64142CD6D900040E81 /* eye1-left.png */; };
-		5253FB75142CD6D900040E81 /* eye1-right.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB65142CD6D900040E81 /* eye1-right.png */; };
-		5253FB76142CD6D900040E81 /* eyebrow1-left.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB66142CD6D900040E81 /* eyebrow1-left.png */; };
-		5253FB77142CD6D900040E81 /* eyebrow1-right.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB67142CD6D900040E81 /* eyebrow1-right.png */; };
-		5253FB78142CD6D900040E81 /* glasses1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB68142CD6D900040E81 /* glasses1.png */; };
-		5253FB79142CD6D900040E81 /* hair1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB69142CD6D900040E81 /* hair1.png */; };
-		5253FB7A142CD6D900040E81 /* hat1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6A142CD6D900040E81 /* hat1.png */; };
-		5253FB7B142CD6D900040E81 /* mouth1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6B142CD6D900040E81 /* mouth1.png */; };
-		5253FB7C142CD6D900040E81 /* mustache1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6C142CD6D900040E81 /* mustache1.png */; };
-		5253FB7D142CD6D900040E81 /* nose1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6D142CD6D900040E81 /* nose1.png */; };
-		5253FB7E142CD6D900040E81 /* potato.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6E142CD6D900040E81 /* potato.png */; };
-		5253FB7F142CD6D900040E81 /* tie1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6F142CD6D900040E81 /* tie1.png */; };
-		5253FB80142CD6D900040E81 /* umbrella1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB70142CD6D900040E81 /* umbrella1.png */; };
-		5253FB81142CD6D900040E81 /* ear1-left.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB61142CD6D900040E81 /* ear1-left.png */; };
-		5253FB82142CD6D900040E81 /* ear1-right.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB62142CD6D900040E81 /* ear1-right.png */; };
-		5253FB83142CD6D900040E81 /* earring1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB63142CD6D900040E81 /* earring1.png */; };
-		5253FB84142CD6D900040E81 /* eye1-left.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB64142CD6D900040E81 /* eye1-left.png */; };
-		5253FB85142CD6D900040E81 /* eye1-right.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB65142CD6D900040E81 /* eye1-right.png */; };
-		5253FB86142CD6D900040E81 /* eyebrow1-left.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB66142CD6D900040E81 /* eyebrow1-left.png */; };
-		5253FB87142CD6D900040E81 /* eyebrow1-right.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB67142CD6D900040E81 /* eyebrow1-right.png */; };
-		5253FB88142CD6D900040E81 /* glasses1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB68142CD6D900040E81 /* glasses1.png */; };
-		5253FB89142CD6D900040E81 /* hair1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB69142CD6D900040E81 /* hair1.png */; };
-		5253FB8A142CD6D900040E81 /* hat1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6A142CD6D900040E81 /* hat1.png */; };
-		5253FB8B142CD6D900040E81 /* mouth1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6B142CD6D900040E81 /* mouth1.png */; };
-		5253FB8C142CD6D900040E81 /* mustache1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6C142CD6D900040E81 /* mustache1.png */; };
-		5253FB8D142CD6D900040E81 /* nose1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6D142CD6D900040E81 /* nose1.png */; };
-		5253FB8E142CD6D900040E81 /* potato.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6E142CD6D900040E81 /* potato.png */; };
-		5253FB8F142CD6D900040E81 /* tie1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB6F142CD6D900040E81 /* tie1.png */; };
-		5253FB90142CD6D900040E81 /* umbrella1.png in Resources */ = {isa = PBXBuildFile; fileRef = 5253FB70142CD6D900040E81 /* umbrella1.png */; };
 		526AD80814288D6200DF7ABE /* Item.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* Item.m */; };
 		5278B016142C88F600172EE8 /* Theme.m in Sources */ = {isa = PBXBuildFile; fileRef = 5278B015142C88F600172EE8 /* Theme.m */; };
 		527C8FEA1428A1A300A41D4A /* TODO in Resources */ = {isa = PBXBuildFile; fileRef = 527C8FE91428A1A300A41D4A /* TODO */; };
@@ -119,6 +85,12 @@
 		52AD737E142CCC6A00D9A58C /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DCCBF1BC0F6022AE0040855A /* QuartzCore.framework */; };
 		52AD73E1142CCC7A00D9A58C /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 506EDB87102F4C4000A389B3 /* libz.dylib */; };
 		52AD73E2142CCC8000D9A58C /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
+		52EADCA3142D9598008CD600 /* Default-items.plist in Resources */ = {isa = PBXBuildFile; fileRef = 52EADCA1142D9598008CD600 /* Default-items.plist */; };
+		52EADCA4142D9598008CD600 /* Default-items.png in Resources */ = {isa = PBXBuildFile; fileRef = 52EADCA2142D9598008CD600 /* Default-items.png */; };
+		52EADCA5142D9598008CD600 /* Default-items.plist in Resources */ = {isa = PBXBuildFile; fileRef = 52EADCA1142D9598008CD600 /* Default-items.plist */; };
+		52EADCA6142D9598008CD600 /* Default-items.png in Resources */ = {isa = PBXBuildFile; fileRef = 52EADCA2142D9598008CD600 /* Default-items.png */; };
+		52EADCA8142D95A6008CD600 /* background-sun.png in Resources */ = {isa = PBXBuildFile; fileRef = 52EADCA7142D95A6008CD600 /* background-sun.png */; };
+		52EADCA9142D95A6008CD600 /* background-sun.png in Resources */ = {isa = PBXBuildFile; fileRef = 52EADCA7142D95A6008CD600 /* background-sun.png */; };
 		DC6640030F83B3EA000B3E49 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */; };
 		DC6640050F83B3EA000B3E49 /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640040F83B3EA000B3E49 /* OpenAL.framework */; };
 		DCCBF1B70F6022AE0040855A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */; };
@@ -370,7 +342,7 @@
 		50F414ED1069373D002A0D5E /* fps_images.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fps_images.png; sourceTree = "<group>"; };
 		50F414EE1069373D002A0D5E /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
 		50F414EF1069373D002A0D5E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		5213C1701429BC050066A32B /* PatatoneItems.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = PatatoneItems.xml; sourceTree = "<group>"; };
+		5213C1701429BC050066A32B /* Themes.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Themes.xml; sourceTree = "<group>"; };
 		5213C1DB1429C3250066A32B /* libxml2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.dylib; path = usr/lib/libxml2.dylib; sourceTree = SDKROOT; };
 		5213C1DF1429C36D0066A32B /* GDataXMLNode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GDataXMLNode.h; sourceTree = "<group>"; };
 		5213C1E01429C3890066A32B /* GDataXMLNode.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GDataXMLNode.m; sourceTree = "<group>"; };
@@ -378,23 +350,6 @@
 		5213C2061429C51F0066A32B /* XmlParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XmlParser.m; sourceTree = "<group>"; };
 		5213C2171429C7980066A32B /* Inventory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Inventory.h; sourceTree = "<group>"; };
 		5213C2181429C7980066A32B /* Inventory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Inventory.m; sourceTree = "<group>"; };
-		5253FB16142CD30C00040E81 /* background-sun.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "background-sun.png"; sourceTree = "<group>"; };
-		5253FB61142CD6D900040E81 /* ear1-left.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ear1-left.png"; sourceTree = "<group>"; };
-		5253FB62142CD6D900040E81 /* ear1-right.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ear1-right.png"; sourceTree = "<group>"; };
-		5253FB63142CD6D900040E81 /* earring1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = earring1.png; sourceTree = "<group>"; };
-		5253FB64142CD6D900040E81 /* eye1-left.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "eye1-left.png"; sourceTree = "<group>"; };
-		5253FB65142CD6D900040E81 /* eye1-right.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "eye1-right.png"; sourceTree = "<group>"; };
-		5253FB66142CD6D900040E81 /* eyebrow1-left.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "eyebrow1-left.png"; sourceTree = "<group>"; };
-		5253FB67142CD6D900040E81 /* eyebrow1-right.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "eyebrow1-right.png"; sourceTree = "<group>"; };
-		5253FB68142CD6D900040E81 /* glasses1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = glasses1.png; sourceTree = "<group>"; };
-		5253FB69142CD6D900040E81 /* hair1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hair1.png; sourceTree = "<group>"; };
-		5253FB6A142CD6D900040E81 /* hat1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hat1.png; sourceTree = "<group>"; };
-		5253FB6B142CD6D900040E81 /* mouth1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mouth1.png; sourceTree = "<group>"; };
-		5253FB6C142CD6D900040E81 /* mustache1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mustache1.png; sourceTree = "<group>"; };
-		5253FB6D142CD6D900040E81 /* nose1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = nose1.png; sourceTree = "<group>"; };
-		5253FB6E142CD6D900040E81 /* potato.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = potato.png; sourceTree = "<group>"; };
-		5253FB6F142CD6D900040E81 /* tie1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tie1.png; sourceTree = "<group>"; };
-		5253FB70142CD6D900040E81 /* umbrella1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = umbrella1.png; sourceTree = "<group>"; };
 		526AD80614288D6200DF7ABE /* Item.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Item.h; sourceTree = "<group>"; };
 		526AD80714288D6200DF7ABE /* Item.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Item.m; sourceTree = "<group>"; };
 		5278B014142C88F600172EE8 /* Theme.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Theme.h; sourceTree = "<group>"; };
@@ -419,6 +374,9 @@
 		52AD7302142CC3A800D9A58C /* LICENSE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		52AD7304142CC3CA00D9A58C /* XmlParserTestCase.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XmlParserTestCase.m; sourceTree = "<group>"; };
 		52AD7306142CC42200D9A58C /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Developer/Library/Frameworks/SenTestingKit.framework; sourceTree = SDKROOT; };
+		52EADCA1142D9598008CD600 /* Default-items.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Default-items.plist"; sourceTree = "<group>"; };
+		52EADCA2142D9598008CD600 /* Default-items.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-items.png"; sourceTree = "<group>"; };
+		52EADCA7142D95A6008CD600 /* background-sun.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "background-sun.png"; path = "background/background-sun.png"; sourceTree = "<group>"; };
 		DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		DC6640040F83B3EA000B3E49 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -808,7 +766,7 @@
 		50F414EB1069373D002A0D5E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				5253FB15142CD2E500040E81 /* Pics */,
+				52EADC9A142D9458008CD600 /* Themes */,
 				5278AFC7142C7AC400172EE8 /* Sounds */,
 				E02BB762126CC1E0006E46A2 /* iTunesArtwork */,
 				E02BB4FE126CA50F006E46A2 /* Icon@2x.png */,
@@ -820,33 +778,9 @@
 				50F414ED1069373D002A0D5E /* fps_images.png */,
 				50F414EE1069373D002A0D5E /* Icon.png */,
 				50F414EF1069373D002A0D5E /* Info.plist */,
-				5213C1701429BC050066A32B /* PatatoneItems.xml */,
+				5213C1701429BC050066A32B /* Themes.xml */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		5253FB15142CD2E500040E81 /* Pics */ = {
-			isa = PBXGroup;
-			children = (
-				5253FB61142CD6D900040E81 /* ear1-left.png */,
-				5253FB62142CD6D900040E81 /* ear1-right.png */,
-				5253FB63142CD6D900040E81 /* earring1.png */,
-				5253FB64142CD6D900040E81 /* eye1-left.png */,
-				5253FB65142CD6D900040E81 /* eye1-right.png */,
-				5253FB66142CD6D900040E81 /* eyebrow1-left.png */,
-				5253FB67142CD6D900040E81 /* eyebrow1-right.png */,
-				5253FB68142CD6D900040E81 /* glasses1.png */,
-				5253FB69142CD6D900040E81 /* hair1.png */,
-				5253FB6A142CD6D900040E81 /* hat1.png */,
-				5253FB6B142CD6D900040E81 /* mouth1.png */,
-				5253FB6C142CD6D900040E81 /* mustache1.png */,
-				5253FB6D142CD6D900040E81 /* nose1.png */,
-				5253FB6E142CD6D900040E81 /* potato.png */,
-				5253FB6F142CD6D900040E81 /* tie1.png */,
-				5253FB70142CD6D900040E81 /* umbrella1.png */,
-				5253FB16142CD30C00040E81 /* background-sun.png */,
-			);
-			path = Pics;
 			sourceTree = "<group>";
 		};
 		5278AFC7142C7AC400172EE8 /* Sounds */ = {
@@ -876,6 +810,24 @@
 				52AD7304142CC3CA00D9A58C /* XmlParserTestCase.m */,
 			);
 			path = Tests;
+			sourceTree = "<group>";
+		};
+		52EADC9A142D9458008CD600 /* Themes */ = {
+			isa = PBXGroup;
+			children = (
+				52EADC9F142D9567008CD600 /* Default */,
+			);
+			path = Themes;
+			sourceTree = "<group>";
+		};
+		52EADC9F142D9567008CD600 /* Default */ = {
+			isa = PBXGroup;
+			children = (
+				52EADCA7142D95A6008CD600 /* background-sun.png */,
+				52EADCA1142D9598008CD600 /* Default-items.plist */,
+				52EADCA2142D9598008CD600 /* Default-items.png */,
+			);
+			path = Default;
 			sourceTree = "<group>";
 		};
 		52F4D868142A01D000D8021C /* Resources-iPad */ = {
@@ -1343,7 +1295,7 @@
 				E02BB508126CA50F006E46A2 /* Icon-72.png in Resources */,
 				E02BB763126CC1E0006E46A2 /* iTunesArtwork in Resources */,
 				527C8FEA1428A1A300A41D4A /* TODO in Resources */,
-				5213C1711429BC050066A32B /* PatatoneItems.xml in Resources */,
+				5213C1711429BC050066A32B /* Themes.xml in Resources */,
 				52AD72ED142CC37D00D9A58C /* ear.wav in Resources */,
 				52AD72EE142CC37D00D9A58C /* earring.wav in Resources */,
 				52AD72EF142CC37D00D9A58C /* eye.wav in Resources */,
@@ -1359,23 +1311,9 @@
 				52AD72F9142CC37D00D9A58C /* tie.wav in Resources */,
 				52AD72FA142CC37D00D9A58C /* umbrella.wav in Resources */,
 				52AD7303142CC3A800D9A58C /* LICENSE in Resources */,
-				5253FB18142CD30C00040E81 /* background-sun.png in Resources */,
-				5253FB81142CD6D900040E81 /* ear1-left.png in Resources */,
-				5253FB82142CD6D900040E81 /* ear1-right.png in Resources */,
-				5253FB83142CD6D900040E81 /* earring1.png in Resources */,
-				5253FB84142CD6D900040E81 /* eye1-left.png in Resources */,
-				5253FB85142CD6D900040E81 /* eye1-right.png in Resources */,
-				5253FB86142CD6D900040E81 /* eyebrow1-left.png in Resources */,
-				5253FB87142CD6D900040E81 /* eyebrow1-right.png in Resources */,
-				5253FB88142CD6D900040E81 /* glasses1.png in Resources */,
-				5253FB89142CD6D900040E81 /* hair1.png in Resources */,
-				5253FB8A142CD6D900040E81 /* hat1.png in Resources */,
-				5253FB8B142CD6D900040E81 /* mouth1.png in Resources */,
-				5253FB8C142CD6D900040E81 /* mustache1.png in Resources */,
-				5253FB8D142CD6D900040E81 /* nose1.png in Resources */,
-				5253FB8E142CD6D900040E81 /* potato.png in Resources */,
-				5253FB8F142CD6D900040E81 /* tie1.png in Resources */,
-				5253FB90142CD6D900040E81 /* umbrella1.png in Resources */,
+				52EADCA5142D9598008CD600 /* Default-items.plist in Resources */,
+				52EADCA6142D9598008CD600 /* Default-items.png in Resources */,
+				52EADCA9142D95A6008CD600 /* background-sun.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1383,23 +1321,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5253FB17142CD30C00040E81 /* background-sun.png in Resources */,
-				5253FB71142CD6D900040E81 /* ear1-left.png in Resources */,
-				5253FB72142CD6D900040E81 /* ear1-right.png in Resources */,
-				5253FB73142CD6D900040E81 /* earring1.png in Resources */,
-				5253FB74142CD6D900040E81 /* eye1-left.png in Resources */,
-				5253FB75142CD6D900040E81 /* eye1-right.png in Resources */,
-				5253FB76142CD6D900040E81 /* eyebrow1-left.png in Resources */,
-				5253FB77142CD6D900040E81 /* eyebrow1-right.png in Resources */,
-				5253FB78142CD6D900040E81 /* glasses1.png in Resources */,
-				5253FB79142CD6D900040E81 /* hair1.png in Resources */,
-				5253FB7A142CD6D900040E81 /* hat1.png in Resources */,
-				5253FB7B142CD6D900040E81 /* mouth1.png in Resources */,
-				5253FB7C142CD6D900040E81 /* mustache1.png in Resources */,
-				5253FB7D142CD6D900040E81 /* nose1.png in Resources */,
-				5253FB7E142CD6D900040E81 /* potato.png in Resources */,
-				5253FB7F142CD6D900040E81 /* tie1.png in Resources */,
-				5253FB80142CD6D900040E81 /* umbrella1.png in Resources */,
+				52EADCA3142D9598008CD600 /* Default-items.plist in Resources */,
+				52EADCA4142D9598008CD600 /* Default-items.png in Resources */,
+				52EADCA8142D95A6008CD600 /* background-sun.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
