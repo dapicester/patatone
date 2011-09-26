@@ -13,16 +13,49 @@
 
 #import "CCSprite.h"
 #import "GDataXMLNode.h"
-
+#import <CoreGraphics/CGGeometry.h>
 
 @implementation XmlParser
 
-/// Get the path to the XML file
+/// Get the path to the XML file.
 + (NSString*) dataFilePath {
     return [[NSBundle mainBundle] pathForResource:@"Themes" ofType:@"xml"];
 }
 
-/// Load items into theme
+/// Read attribute value.
++ (NSString*) getAttribute:(NSString*)name forElement:(GDataXMLElement*)element {
+	GDataXMLNode* cname = [element attributeForName:name];
+	if (cname != nil) {
+		return cname.stringValue;
+	}
+	
+	return nil;
+}
+
+/// Read element value.
++ (NSString*) getValue:(NSString*)name forElement:(GDataXMLElement*)element {
+	NSArray* elements = [element elementsForName:name];
+	if (elements.count > 0) {
+		GDataXMLElement* first = (GDataXMLElement*) [elements objectAtIndex:0];
+		return first.stringValue;
+	}
+	
+	return nil;
+}
+
+/// Read position attributes.
++ (CGPoint) getPositionForElement:(GDataXMLElement*)element {
+	NSArray* elements = [element elementsForName:@"position"];
+	if (elements.count > 0) {
+		GDataXMLElement* first = (GDataXMLElement*) [elements objectAtIndex:0];
+		float x = [self getAttribute:@"x" forElement:first].floatValue;
+		float y = [self getAttribute:@"y" forElement:first].floatValue;
+		return CGPointMake(x, y);
+	}
+	return CGPointMake(0, 0);
+}
+
+/// Load items into theme.
 + (void) loadItemsFrom:(GDataXMLElement*)element into:(Theme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"./itemset/item" error:nil];
 	for (GDataXMLElement* current in nodes) {
@@ -30,31 +63,29 @@
 		NSString* sound;
 		NSString* image;
 		
-		GDataXMLNode* cname = [current attributeForName:@"name"];
-		if (cname != nil) {
-			name = cname.stringValue;
-		} else continue; // no name, no item!
+		name = [self getAttribute:@"name" forElement:current];
+		if (name == nil)
+			continue; // no name, no item!
 		
-		NSArray* images = [current elementsForName:@"image"];
-		if (images.count > 0) {
-			GDataXMLElement* first = (GDataXMLElement*) [images objectAtIndex:0];
-			image = first.stringValue;
-		} else continue;
+		CGPoint position = [self getPositionForElement:current];
 		
-		NSArray* sounds = [current elementsForName:@"sound"];
-		if (sounds.count > 0) {
-			GDataXMLElement* first = (GDataXMLElement*) [sounds objectAtIndex:0];
-			sound = first.stringValue;
-		} else continue;
+		image = [self getValue:@"image" forElement:current];
+		if (image == nil)
+			continue;
+		
+		sound = [self getValue:@"sound" forElement:current];
+		if (sound == nil)
+			continue;
 		
 		Item* item = [Item itemWithName:image sound:sound];
 		NSAssert(item != nil, @"item is nil");
+		item.position = position;
 		[theme.items addObject:item];
 		NSLog(@"added item: %@(%@,%@)", name, image, sound);
 	}	
 }
 
-/// Load character into theme
+/// Load character into theme.
 + (void) loadCharacterFrom:(GDataXMLElement*)element into:(Theme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"./character" error:nil];
 	for (GDataXMLElement* current in nodes) {
@@ -62,47 +93,42 @@
 		NSString* image;
 		NSString* sound;
 		
-		GDataXMLNode* cname = [current attributeForName:@"name"];
-		if (cname != nil) {
-			name = cname.stringValue;
-		} else continue; // skip unnamed nodes
+		name = [self getAttribute:@"name" forElement:current];
+		if (name == nil)
+			continue; // no name, no item!
 		
-		NSArray* images = [current elementsForName:@"image"];
-		if (images.count > 0) {
-			GDataXMLElement* first = (GDataXMLElement*) [images objectAtIndex:0];
-			image = first.stringValue;
-		} else continue;
+		CGPoint position = [self getPositionForElement:current];
 		
-		NSArray* sounds = [current elementsForName:@"sound"];
-		if (sounds.count > 0) {
-			GDataXMLElement* first = (GDataXMLElement*) [sounds objectAtIndex:0];
-			sound = first.stringValue;
-		} else continue;
+		image = [self getValue:@"image" forElement:current];
+		if (image == nil)
+			continue;
+		
+		sound = [self getValue:@"sound" forElement:current];
+		if (sound == nil)
+			continue;
 		
 		Item* character = [Item itemWithName:image sound:sound];
 		NSAssert(character != nil, @"character is nil!");
+		character.position = position;
 		theme.character = character;
 		NSLog(@"loaded character: %@(%@)[%@]", name, image, sound);
 	}
 }
 
-/// Load backgrounds into theme
+/// Load backgrounds into theme.
 + (void) loadBackgroundFrom:(GDataXMLElement*)element into:(Theme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"./background" error:nil];
 	for (GDataXMLElement* current in nodes) {
 		NSString* name;
 		NSString* image;
 		
-		GDataXMLNode* cname = [current attributeForName:@"name"];
-		if (cname != nil) {
-			name = cname.stringValue;
-		} else continue; // skip unnamed nodes
+		name = [self getAttribute:@"name" forElement:current];
+		if (name == nil)
+			continue; // no name, no item!
 		
-		NSArray* images = [current elementsForName:@"image"];
-		if (images.count > 0) {
-			GDataXMLElement* first = (GDataXMLElement*) [images objectAtIndex:0];
-			image = first.stringValue;
-		} else continue;
+		image = [self getValue:@"image" forElement:current];
+		if (image == nil)
+			continue;
 		
 		CCSprite* background = [CCSprite spriteWithFile:image];
 		NSAssert(background != nil, @"background is nil!");
@@ -111,7 +137,7 @@
 	}
 }
 
-/// Load backrounds into inventory
+/// Load themes into inventory.
 + (void) loadThemesFrom:(GDataXMLDocument*)doc into:(Inventory*)inventory {
 #ifdef DEMO
 	NSArray* nodes = [doc nodesForXPath:@"//Patatone/theme[@demo]" error:nil];

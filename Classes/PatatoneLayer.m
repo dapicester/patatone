@@ -37,7 +37,7 @@
 - (id) init { 
 	// always call "super" init
 	// Apple recommends to re-assign "self" with the "super" return value
-	if ((self = [super initWithColor:ccc4(255,255,255,255)])) {
+	if ((self = [super initWithColor:ccc4(206,231,239,255)])) {
 #if (__IPHONE_OS_VERSION_MAX_ALLOWED >= 30200)
 		ipad = (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) ? YES : NO;
 #else
@@ -57,35 +57,27 @@
 		currentTheme = [inventory.themes objectAtIndex:0];
 		
 		// ask director the the window size
-		CGSize winSize = [[CCDirector sharedDirector] winSize];
+		//CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
 		// TODO
 		/*
-		// set background
+		// set background image
 		background = currentTheme.background;
 		background.anchorPoint = ccp(0, 0);
-		background.position = ccp(3, winSize.height - background.height - 3); // TODO: remove magic numbers
 		[self addChild:background];
         */
 		// set character
 		character = currentTheme.character;
-		// TODO: setup correct position
-		character.anchorPoint = ccp(0, 0);
+		character.anchorPoint = ccp(0.5, 0.5);
 		[self addChild:character];
 
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 								 
 		// set items
-		int i = 0;
 		for(Item* item in currentTheme.items) {
-            // TODO: place into a grid
-            float offsetFraction = ((float)(i+1))/(currentTheme.items.count+1);
-            item.position = ccp(winSize.width * offsetFraction, winSize.height/2);
-            
 			[self addChild:item];
 			[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
-			i++;
-        }     		
+	    }     		
 		self.isTouchEnabled = YES;	
 	}
 	return self;
@@ -134,11 +126,12 @@
 
 - (BOOL) ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
-    [self selectSpriteForTouch:touchLocation];      
+    [self selectSpriteForTouch:touchLocation]; 
+	//NSLog(@"pos: x = %f\t y = %f", selSprite.position.x, selSprite.position.y);
     return TRUE;    
 }
 
-- (void)panForTranslation:(CGPoint)translation {    
+- (void) panForTranslation:(CGPoint)translation {    
     if (selSprite) {
         CGPoint newPos = ccpAdd(selSprite.position, translation);
         selSprite.position = newPos;
