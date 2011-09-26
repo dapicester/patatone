@@ -181,7 +181,7 @@
 		return nil; 
 	}
 	
-	NSLog(@"doc == %@\n", doc.rootElement);
+	//NSLog(@"doc == %@\n", doc.rootElement);
 	
 	Inventory* inventory = [[Inventory new] autorelease];
 	

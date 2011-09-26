@@ -18,6 +18,7 @@
 		// load from frame cache
 		item = [self itemWithFrame:name sound:sound];
 	} @catch (NSException * e) {
+		NSLog(@"no item in frame cache, loading from image");
 		// load from image
 		item = [self itemWithImage:name sound:sound];
 	}
