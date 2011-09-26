@@ -59,6 +59,8 @@
 		526AD80814288D6200DF7ABE /* Item.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* Item.m */; };
 		5278B016142C88F600172EE8 /* Theme.m in Sources */ = {isa = PBXBuildFile; fileRef = 5278B015142C88F600172EE8 /* Theme.m */; };
 		527C8FEA1428A1A300A41D4A /* TODO in Resources */ = {isa = PBXBuildFile; fileRef = 527C8FE91428A1A300A41D4A /* TODO */; };
+		5294E36A14309F350094C197 /* MainMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5294E36814309F350094C197 /* MainMenuViewController.m */; };
+		5294E36B14309F350094C197 /* MainMenuViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5294E36914309F350094C197 /* MainMenuViewController.xib */; };
 		52AD72ED142CC37D00D9A58C /* ear.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72DF142CC37D00D9A58C /* ear.wav */; };
 		52AD72EE142CC37D00D9A58C /* earring.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72E0142CC37D00D9A58C /* earring.wav */; };
 		52AD72EF142CC37D00D9A58C /* eye.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72E1142CC37D00D9A58C /* eye.wav */; };
@@ -361,6 +363,9 @@
 		5278B014142C88F600172EE8 /* Theme.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Theme.h; sourceTree = "<group>"; };
 		5278B015142C88F600172EE8 /* Theme.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Theme.m; sourceTree = "<group>"; };
 		527C8FE91428A1A300A41D4A /* TODO */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = TODO; sourceTree = "<group>"; };
+		5294E36714309F350094C197 /* MainMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainMenuViewController.h; sourceTree = "<group>"; };
+		5294E36814309F350094C197 /* MainMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainMenuViewController.m; sourceTree = "<group>"; };
+		5294E36914309F350094C197 /* MainMenuViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainMenuViewController.xib; sourceTree = "<group>"; };
 		52AD72D8142CC34400D9A58C /* UnitTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
 		52AD72D9142CC34400D9A58C /* UnitTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "UnitTests-Info.plist"; sourceTree = "<group>"; };
 		52AD72DF142CC37D00D9A58C /* ear.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ear.wav; sourceTree = "<group>"; };
@@ -708,6 +713,9 @@
 				521EE3B6143017BD00BDCCC7 /* CCSprite+Extras.h */,
 				521EE3B7143017BD00BDCCC7 /* CCSprite+Extras.m */,
 				52B3026114306A15006D369E /* MainWindow.xib */,
+				5294E36714309F350094C197 /* MainMenuViewController.h */,
+				5294E36814309F350094C197 /* MainMenuViewController.m */,
+				5294E36914309F350094C197 /* MainMenuViewController.xib */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -1304,6 +1312,7 @@
 				52D85B3E14303D140038F01C /* potato.png in Resources */,
 				52B3026214306A15006D369E /* MainWindow.xib in Resources */,
 				52AEBAE8143076E300B911D6 /* RootViewController.xib in Resources */,
+				5294E36B14309F350094C197 /* MainMenuViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1350,6 +1359,7 @@
 				5213C2191429C7980066A32B /* Inventory.m in Sources */,
 				5278B016142C88F600172EE8 /* Theme.m in Sources */,
 				521EE3B9143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */,
+				5294E36A14309F350094C197 /* MainMenuViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

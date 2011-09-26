@@ -21,7 +21,7 @@
 @implementation RootViewController
 
 /// Load the cocos2d view
-- (void)setupCocos2D {
+- (void)setupCocos2D {	
 	// there is the problem that the view is not in landscape
 	CGRect frame = self.view.bounds;
 	if (frame.size.width < frame.size.height) {
@@ -152,6 +152,4 @@
     [super dealloc];
 }
 
-
 @end
-
