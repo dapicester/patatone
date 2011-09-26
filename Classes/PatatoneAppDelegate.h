@@ -8,14 +8,9 @@
 
 #import <UIKit/UIKit.h>
 
-@class RootViewController;
-
 @interface PatatoneAppDelegate : NSObject <UIApplicationDelegate> {
 	UIWindow* window;
-	RootViewController* viewController;
 }
-
-@property (nonatomic, retain) UIWindow* window;
-@property (nonatomic, retain) RootViewController* viewController;
+@property (nonatomic, retain) IBOutlet UIWindow* window;
 
 @end

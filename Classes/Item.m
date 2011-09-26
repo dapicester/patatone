@@ -12,10 +12,13 @@
 @implementation Item
 @synthesize soundfile;
 
-+ (Item*) itemWithName:(NSString *)name sound:(NSString *)sound {
-	// load from frame cache
-	Item* item = [self itemWithFrame:name sound:sound];
-	if (item == nil) {
++ (Item*) itemWithName:(NSString *)name sound:(NSString *)sound {	
+	Item* item = nil;
+	@try {
+		// load from frame cache
+		item = [self itemWithFrame:name sound:sound];
+	} @catch (NSException * e) {
+		NSLog(@"no item in frame cache, loading from image");
 		// load from image
 		item = [self itemWithImage:name sound:sound];
 	}

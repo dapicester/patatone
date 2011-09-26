@@ -2,59 +2,72 @@
 <Patatone>
 	<theme name="default" demo="yes">
 		<background name="sun">
-			<image>background-sun.png</image>
+			<!-- da definire -->
 		</background>
 		<character name="potato">
+			<position x="256" y="384"/>
 			<image>potato.png</image>
 			<sound>potato.wav</sound>
 		</character>
 		<itemset name="default">
 			<item name="ear1-left">
+				<position x="902" y="442"/>
 				<image>ear1-left.png</image>
 				<sound>ear.wav</sound>
 			</item>
 			<item name="ear1-right">
+				<position x="970" y="442"/>
 				<image>ear1-right.png</image>
 				<sound>ear.wav</sound>
 			</item>
 			<item name="earring1">
+				<position x="864" y="366"/>
 				<image>earring1.png</image>
 				<sound>earring.wav</sound>
 			</item>
 			<item name="eye1-right">
+				<position x="960" y="714"/>
 				<image>eye1-right.png</image>
 				<sound>eye.wav</sound>
 			</item>
 			<item name="eye1-left">
+				<position x="882" y="714"/>
 				<image>eye1-left.png</image>
 				<sound>eye.wav</sound>
 			</item>
-			<item name="glasses1">
-				<image>glasses1.png</image>
-				<sound>spectacles.wav</sound>
+			<item name="sunglasses">
+				<position x="783" y="534"/>
+				<image>sunglasses.png</image>
+				<sound>sunglasses.wav</sound>
 			</item>
 			<item name="hair1">
+				<position x="765" y="216"/>
 				<image>hair1.png</image>
 				<sound>hair.wav</sound>
 			</item>
 			<item name="hat1">
+				<position x="824" y="96"/>
 				<image>hat1.png</image>
 				<sound>hat.wav</sound>
 			</item>
 			<item name="mouth1">
+				<position x="950" y="626"/>
 				<image>mouth1.png</image>
 				<sound>mouth.wav</sound>
 			</item>
 			<item name="nose1">
+				<position x="965" y="536"/>
 				<image>nose1.png</image>
 				<sound>nose.wav</sound>
 			</item>
 			<item name="tie1">
+				<position x="942" y="366"/>
 				<image>tie1.png</image>
 				<sound>tie.wav</sound>
 			</item>
-			<item name="umbrella1">
-				<image>umbrella1.png</image>
+			<item name="umbrella">
+				<position x="947" y="158"/>
+				<image>umbrella.png</image>
 				<sound>umbrella.wav</sound>
 			</item>
 		</itemset>

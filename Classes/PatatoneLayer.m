@@ -13,6 +13,7 @@
 #import "Theme.h"
 #import "Item.h"
 
+#import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
 
 
@@ -36,7 +37,7 @@
 - (id) init { 
 	// always call "super" init
 	// Apple recommends to re-assign "self" with the "super" return value
-	if ((self = [super initWithColor:ccc4(255,255,255,255)])) {
+	if ((self = [super initWithColor:ccc4(206,231,239,255)])) {
 #if (__IPHONE_OS_VERSION_MAX_ALLOWED >= 30200)
 		ipad = (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) ? YES : NO;
 #else
@@ -45,9 +46,10 @@
 		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
 		
 		// cache sprite frames and textures
-		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"Default-items.plist"];
+		// TODO: define per theme
+		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"items.plist"];
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
-		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"Default-items.png"];
+		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"items.png"];
 		[self addChild:batchNode];
 		
 		// load themes from XML
@@ -55,33 +57,27 @@
 		currentTheme = [inventory.themes objectAtIndex:0];
 		
 		// ask director the the window size
-		CGSize winSize = [[CCDirector sharedDirector] winSize];
+		//CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
-		// set background
+		// TODO
+		/*
+		// set background image
 		background = currentTheme.background;
-		// TODO: setup correct position
-        background.anchorPoint = ccp(0,0);
-        [self addChild:background];
-        
+		background.anchorPoint = ccp(0, 0);
+		[self addChild:background];
+        */
 		// set character
 		character = currentTheme.character;
-		// TODO: setup correct position
-		character.anchorPoint = ccp(0,0);
+		character.anchorPoint = ccp(0.5, 0.5);
 		[self addChild:character];
 
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 								 
 		// set items
-		int i = 0;
 		for(Item* item in currentTheme.items) {
-            // TODO: place into a grid
-            float offsetFraction = ((float)(i+1))/(currentTheme.items.count+1);
-            item.position = ccp(winSize.width * offsetFraction, winSize.height/2);
-            
 			[self addChild:item];
 			[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
-			i++;
-        }     		
+	    }     		
 		self.isTouchEnabled = YES;	
 	}
 	return self;
@@ -130,11 +126,12 @@
 
 - (BOOL) ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
-    [self selectSpriteForTouch:touchLocation];      
+    [self selectSpriteForTouch:touchLocation]; 
+	//NSLog(@"pos: x = %f\t y = %f", selSprite.position.x, selSprite.position.y);
     return TRUE;    
 }
 
-- (void)panForTranslation:(CGPoint)translation {    
+- (void) panForTranslation:(CGPoint)translation {    
     if (selSprite) {
         CGPoint newPos = ccpAdd(selSprite.position, translation);
         selSprite.position = newPos;
