@@ -13,6 +13,7 @@
 #import "Theme.h"
 #import "Item.h"
 
+#import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
 
 
@@ -45,9 +46,10 @@
 		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
 		
 		// cache sprite frames and textures
-		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"Default-items.plist"];
+		// TODO: define per theme
+		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"items.plist"];
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
-		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"Default-items.png"];
+		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"items.png"];
 		[self addChild:batchNode];
 		
 		// load themes from XML
@@ -57,16 +59,18 @@
 		// ask director the the window size
 		CGSize winSize = [[CCDirector sharedDirector] winSize];
 	
+		// TODO
+		/*
 		// set background
 		background = currentTheme.background;
-		// TODO: setup correct position
-        background.anchorPoint = ccp(0,0);
-        [self addChild:background];
-        
+		background.anchorPoint = ccp(0, 0);
+		background.position = ccp(3, winSize.height - background.height - 3); // TODO: remove magic numbers
+		[self addChild:background];
+        */
 		// set character
 		character = currentTheme.character;
 		// TODO: setup correct position
-		character.anchorPoint = ccp(0,0);
+		character.anchorPoint = ccp(0, 0);
 		[self addChild:character];
 
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
