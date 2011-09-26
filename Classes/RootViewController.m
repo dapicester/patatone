@@ -22,13 +22,16 @@
 
 /// Load the cocos2d view
 - (void)setupCocos2D {
-    EAGLView *glView = [EAGLView viewWithFrame:self.view.bounds
+	self.wantsFullScreenLayout = YES;
+	EAGLView* glView = [EAGLView viewWithFrame:self.view.bounds
 								   pixelFormat:kEAGLColorFormatRGB565	// kEAGLColorFormatRGBA8
 								   depthFormat:0                        // GL_DEPTH_COMPONENT16_OES
 						];
-    glView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-    [self.view insertSubview:glView atIndex:0];
     [[CCDirector sharedDirector] setOpenGLView:glView];
+	
+	glView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    [self.view insertSubview:glView atIndex:0];
+	
     [[CCDirector sharedDirector] runWithScene:[PatatoneLayer scene]];
 }
 
