@@ -22,17 +22,25 @@
 
 /// Load the cocos2d view
 - (void)setupCocos2D {
+	// there is the problem that the view is not in landscape
+	CGRect frame = self.view.bounds;
+	if (frame.size.width < frame.size.height) {
+		frame.size = CGSizeMake(frame.size.height, frame.size.width);
+		self.view.bounds = frame;
+	}
+	NSAssert(frame.size.width > frame.size.height, @"frame view is not landscape");
+	
 	self.wantsFullScreenLayout = YES;
 	EAGLView* glView = [EAGLView viewWithFrame:self.view.bounds
 								   pixelFormat:kEAGLColorFormatRGB565	// kEAGLColorFormatRGBA8
 								   depthFormat:0                        // GL_DEPTH_COMPONENT16_OES
 						];
-    [[CCDirector sharedDirector] setOpenGLView:glView];
+	[[CCDirector sharedDirector] setOpenGLView:glView];
 	
 	glView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     [self.view insertSubview:glView atIndex:0];
 	
-    [[CCDirector sharedDirector] runWithScene:[PatatoneLayer scene]];
+	[[CCDirector sharedDirector] runWithScene:[PatatoneLayer scene]];
 }
 
 - (void) viewWillAppear:(BOOL)animated {
