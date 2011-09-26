@@ -46,8 +46,6 @@
 #else 
 	NSLog(@"Full Build");
 #endif
-	// Init the window
-	window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 	
 	// Try to use CADisplayLink director
 	// if it fails (SDK < 3.1) use the default director
