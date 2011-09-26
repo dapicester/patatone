@@ -87,6 +87,7 @@
 		52AD737E142CCC6A00D9A58C /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DCCBF1BC0F6022AE0040855A /* QuartzCore.framework */; };
 		52AD73E1142CCC7A00D9A58C /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 506EDB87102F4C4000A389B3 /* libz.dylib */; };
 		52AD73E2142CCC8000D9A58C /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
+		52AEBAE8143076E300B911D6 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52AEBAE7143076E300B911D6 /* RootViewController.xib */; };
 		52B3026214306A15006D369E /* MainWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52B3026114306A15006D369E /* MainWindow.xib */; };
 		52D85B2E14303B8F0038F01C /* items.plist in Resources */ = {isa = PBXBuildFile; fileRef = 52D85B2C14303B8F0038F01C /* items.plist */; };
 		52D85B2F14303B8F0038F01C /* items.png in Resources */ = {isa = PBXBuildFile; fileRef = 52D85B2D14303B8F0038F01C /* items.png */; };
@@ -379,6 +380,7 @@
 		52AD7302142CC3A800D9A58C /* LICENSE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		52AD7304142CC3CA00D9A58C /* XmlParserTestCase.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XmlParserTestCase.m; sourceTree = "<group>"; };
 		52AD7306142CC42200D9A58C /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Developer/Library/Frameworks/SenTestingKit.framework; sourceTree = SDKROOT; };
+		52AEBAE7143076E300B911D6 /* RootViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		52B3026114306A15006D369E /* MainWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainWindow.xib; sourceTree = "<group>"; };
 		52D85B2C14303B8F0038F01C /* items.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = items.plist; sourceTree = "<group>"; };
 		52D85B2D14303B8F0038F01C /* items.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = items.png; sourceTree = "<group>"; };
@@ -692,6 +694,7 @@
 				506EDC30102F528A00A389B3 /* PatatoneLayer.m */,
 				E0F80F5E120A0182005866B8 /* RootViewController.h */,
 				E0F80F5F120A0182005866B8 /* RootViewController.m */,
+				52AEBAE7143076E300B911D6 /* RootViewController.xib */,
 				1F3B9A2C0EF2145700286867 /* PatatoneAppDelegate.h */,
 				1F3B9A2B0EF2145700286867 /* PatatoneAppDelegate.m */,
 				526AD80614288D6200DF7ABE /* Item.h */,
@@ -1300,6 +1303,7 @@
 				52D85B3114303B8F0038F01C /* items.png in Resources */,
 				52D85B3E14303D140038F01C /* potato.png in Resources */,
 				52B3026214306A15006D369E /* MainWindow.xib in Resources */,
+				52AEBAE8143076E300B911D6 /* RootViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

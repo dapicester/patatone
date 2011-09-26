@@ -11,38 +11,31 @@
 // If you want to support iAd, use this class as the controller of your iAd
 //
 
+#import "RootViewController.h"
+#import "PatatoneLayer.h"
+#import "GameConfig.h"
+
 #import "cocos2d.h"
 
-#import "RootViewController.h"
-#import "GameConfig.h"
 
 @implementation RootViewController
 
-/*
- // The designated initializer.  
- // Override if you create the controller programmatically 
- // and want to perform customization that is not appropriate for viewDidLoad.
- - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil {
-	if ((self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil])) {
-	// Custom initialization
-	}
-	return self;
- }
- */
+/// Load the cocos2d view
+- (void)setupCocos2D {
+    EAGLView *glView = [EAGLView viewWithFrame:self.view.bounds
+								   pixelFormat:kEAGLColorFormatRGB565	// kEAGLColorFormatRGBA8
+								   depthFormat:0                        // GL_DEPTH_COMPONENT16_OES
+						];
+    glView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    [self.view insertSubview:glView atIndex:0];
+    [[CCDirector sharedDirector] setOpenGLView:glView];
+    [[CCDirector sharedDirector] runWithScene:[PatatoneLayer scene]];
+}
 
-/*
- // Implement loadView to create a view hierarchy programmatically, without using a nib.
- - (void)loadView {
- }
- */
-
-/*
- // Implement viewDidLoad to do additional setup after loading the view, typically from a nib.
- - (void)viewDidLoad {
-	[super viewDidLoad];
- }
- */
-
+- (void) viewWillAppear:(BOOL)animated {
+    [self.navigationController setNavigationBarHidden:YES animated:NO];
+    [super viewWillAppear:animated];
+}
 
 // Override to allow orientations other than the default portrait orientation.
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
@@ -130,16 +123,18 @@
 #endif // GAME_AUTOROTATION == kGameAutorotationUIViewController
 
 - (void)didReceiveMemoryWarning {
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
+	[super didReceiveMemoryWarning];
     
-    // Release any cached data, images, etc that aren't in use.
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];    
+    [self setupCocos2D];
 }
 
 - (void)viewDidUnload {
     [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
+    [[CCDirector sharedDirector] end];
 }
 
 - (void)dealloc {
