@@ -20,16 +20,20 @@
 
 @implementation RootViewController
 
+@synthesize backButton;
+
 /// Load the cocos2d view
 - (void)setupCocos2D {	
+/*	
 	// there is the problem that the view is not in landscape
+	// SOLVED: fix view size in Interface Builder!
 	CGRect frame = self.view.bounds;
 	if (frame.size.width < frame.size.height) {
 		frame.size = CGSizeMake(frame.size.height, frame.size.width);
 		self.view.bounds = frame;
 	}
 	NSAssert(frame.size.width > frame.size.height, @"frame view is not landscape");
-	
+*/	
 	self.wantsFullScreenLayout = YES;
 	EAGLView* glView = [EAGLView viewWithFrame:self.view.bounds
 								   pixelFormat:kEAGLColorFormatRGB565	// kEAGLColorFormatRGBA8
@@ -46,6 +50,10 @@
 - (void) viewWillAppear:(BOOL)animated {
     [self.navigationController setNavigationBarHidden:YES animated:NO];
     [super viewWillAppear:animated];
+}
+
+- (IBAction) backTapped:(id)sender { 
+	[self.navigationController popViewControllerAnimated:YES];
 }
 
 // Override to allow orientations other than the default portrait orientation.
