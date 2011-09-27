@@ -50,6 +50,9 @@
 
 - (IBAction) clearTapped:(id)sender {
 	CCLOG(@"clear tapped");
+	CCScene* scene = [[CCDirector sharedDirector] runningScene];
+	PatatoneLayer* layer = [scene.children objectAtIndex:0];
+	[layer orderItems];
 }
 
 // Override to allow orientations other than the default portrait orientation.

@@ -10,7 +10,9 @@
 #import "CCSpriteFrameCache.h"
 
 @implementation Item
+
 @synthesize soundfile;
+//@synthesize initialPosition;
 
 + (Item*) itemWithName:(NSString *)name sound:(NSString *)sound {	
 	Item* item = nil;
@@ -39,6 +41,15 @@
 		item.soundfile = sound;
 	}
 	return item;
+}
+
+- (CGPoint) initialPosition {
+	return initialPosition;
+}
+
+- (void) setInitialPosition:(CGPoint)pos {
+	initialPosition = pos;
+	self.position = initialPosition;
 }
 
 - (void) dealloc {

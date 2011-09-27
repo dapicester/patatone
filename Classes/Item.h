@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <CoreGraphics/CGGeometry.h>
 #import "CCSprite.h"
 
 /**
@@ -14,8 +15,11 @@
  */
 @interface Item : CCSprite {
 	NSString* soundfile;
+	CGPoint initialPosition;
 }
+
 @property (nonatomic, copy) NSString* soundfile;
+@property (assign) CGPoint initialPosition;
 
 /**
  Factory method for items.

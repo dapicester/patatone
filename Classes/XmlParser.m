@@ -126,7 +126,7 @@
 	Item* character = [Item itemWithName:image sound:sound];
 	NSAssert(character != nil, @"character is nil!");
 	
-	character.position = position;
+	character.initialPosition = position;
 	theme.character = character;
 	NSLog(@"loaded character: %@ (%@, %@) [%.f,%.f]", name, image, sound, position.x, position.y);
 }
@@ -144,7 +144,7 @@
 		Item* item = [Item itemWithName:image sound:sound];
 		NSAssert(item != nil, @"item is nil");
 		
-		item.position = position;
+		item.initialPosition = position;
 		[theme.items addObject:item];
 		NSLog(@"added item: %@ (%@, %@) [%.f,%.f]", name, image, sound, position.x, position.y);
 	}	

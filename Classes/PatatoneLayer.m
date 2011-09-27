@@ -83,9 +83,18 @@
 }
 
 - (void) setItems:(NSArray *)items {
-	for(Item* item in items) {
+	for (Item* item in items) {
 		[self addChild:item];
 		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
+	}
+}
+
+- (void) orderItems {
+	for (Item* item in inventory.theme.items) {
+		[item stopAllActions];
+		CCMoveTo* move = [CCMoveTo actionWithDuration:0.2 position:item.initialPosition];
+		CCSequence* seq = [CCSequence actions:move, nil];
+		[item runAction:seq];
 	}
 }
 

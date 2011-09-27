@@ -27,4 +27,6 @@
 
 - (void) setItems:(NSArray*)items;
 
+- (void) orderItems;
+
 @end
