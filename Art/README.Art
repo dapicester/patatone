@@ -1,2 +1,9 @@
 This directory contains themes and their source images.
 It under version control but it is not imported into Xcode.
+
+For each theme there is:
+- the folder containing sprites in PNG format 
+- the Zwotptex (.zwd) file used for generation of:
+- the spritesheet in PNG format
+- the spritesheet index (.plist)
+- the XML theme file
