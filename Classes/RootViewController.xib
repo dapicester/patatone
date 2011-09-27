@@ -37,22 +37,23 @@
 				<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 			</object>
 			<object class="IBUIView" id="662463350">
-				<nil key="NSNextResponder"/>
+				<reference key="NSNextResponder"/>
 				<int key="NSvFlags">292</int>
 				<object class="NSMutableArray" key="NSSubviews">
 					<bool key="EncodedWithXMLCoder">YES</bool>
 					<object class="IBUIButton" id="3419475">
 						<reference key="NSNextResponder" ref="662463350"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{39, 50}, {72, 37}}</string>
+						<string key="NSFrame">{{39, 44}, {73, 48}}</string>
 						<reference key="NSSuperview" ref="662463350"/>
+						<reference key="NSWindow"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
 						<int key="IBUIContentVerticalAlignment">0</int>
-						<object class="NSFont" key="IBUIFont" id="983716373">
-							<string key="NSName">Helvetica-Bold</string>
-							<double key="NSSize">15</double>
+						<object class="NSFont" key="IBUIFont" id="681716698">
+							<string key="NSName">MarkerFelt-Wide</string>
+							<double key="NSSize">24</double>
 							<int key="NSfFlags">16</int>
 						</object>
 						<int key="IBUIButtonType">1</int>
@@ -73,13 +74,14 @@
 					<object class="IBUIButton" id="387327105">
 						<reference key="NSNextResponder" ref="662463350"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{150, 50}, {72, 37}}</string>
+						<string key="NSFrame">{{148, 44}, {76, 48}}</string>
 						<reference key="NSSuperview" ref="662463350"/>
+						<reference key="NSWindow"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
 						<int key="IBUIContentVerticalAlignment">0</int>
-						<reference key="IBUIFont" ref="983716373"/>
+						<reference key="IBUIFont" ref="681716698"/>
 						<int key="IBUIButtonType">1</int>
 						<string key="IBUINormalTitle">Clear</string>
 						<reference key="IBUIHighlightedTitleColor" ref="169100142"/>
@@ -91,6 +93,8 @@
 					</object>
 				</object>
 				<string key="NSFrameSize">{1024, 768}</string>
+				<reference key="NSSuperview"/>
+				<reference key="NSWindow"/>
 				<object class="NSColor" key="IBUIBackgroundColor">
 					<int key="NSColorSpace">3</int>
 					<bytes key="NSWhite">MQA</bytes>
@@ -198,7 +202,7 @@
 					<object class="NSAffineTransform">
 						<bytes key="NSTransformStruct">P4AAAL+AAABCMAAAwrQAAA</bytes>
 					</object>
-					<string>{{400, 61}, {1039, 695}}</string>
+					<string>{{353, 57}, {1039, 695}}</string>
 					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 					<object class="NSAffineTransform">
 						<bytes key="NSTransformStruct">P4AAAL+AAAAAAAAAxD+AAA</bytes>
