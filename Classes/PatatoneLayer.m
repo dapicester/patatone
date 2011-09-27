@@ -16,7 +16,6 @@
 #import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
 
-
 @implementation PatatoneLayer
 
 + (CCScene*) scene {
@@ -33,6 +32,7 @@
 	return scene;
 }
 
+
 // on "init" you need to initialize your instance
 - (id) init { 
 	// always call "super" init
@@ -43,44 +43,50 @@
 #else
 		ipad = NO;
 #endif 
-		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
-		
-		// cache sprite frames and textures
-		// TODO: define per theme
-		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"items.plist"];
-		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
-		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"items.png"];
-		[self addChild:batchNode];
+		CCLOG(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
 		
 		// load themes from XML
-		inventory = [[XmlParser loadData] retain];
-		currentTheme = [inventory.themes objectAtIndex:0];
+		inventory = [[Inventory alloc] initWithLayerDelegate:self];
+		CCLOG(@"inventory loaded");
 		
-		// ask director the the window size
-		//CGSize winSize = [[CCDirector sharedDirector] winSize];
-	
-		// TODO
-		/*
-		// set background image
-		background = currentTheme.background;
-		background.anchorPoint = ccp(0, 0);
-		[self addChild:background];
-        */
-		// set character
-		character = currentTheme.character;
-		character.anchorPoint = ccp(0.5, 0.5);
-		[self addChild:character];
-
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
-								 
-		// set items
-		for(Item* item in currentTheme.items) {
-			[self addChild:item];
-			[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
-	    }     		
+		
 		self.isTouchEnabled = YES;	
 	}
 	return self;
+}
+
+- (void) setThemeBatchNode:(CCSpriteBatchNode*)node {
+	itemsNode = node;
+	[self addChild:itemsNode];
+	CCLOG(@"theme sprites loaded");
+}
+
+- (void) setCharactersBatchNode:(CCSpriteBatchNode*)node {
+	charactersNode = node;
+	[self addChild:charactersNode];
+	CCLOG(@"character sprites loaded");
+}
+
+- (void) setBackground:(CCSprite *)sprite {
+	background = sprite;
+	background.anchorPoint = CGPointZero;
+	[self addChild:background];
+	CCLOG(@"background set");
+}
+
+- (void) setCharacter:(Item*)item {
+	character = item;
+	character.anchorPoint = ccp(0.5, 0.5);
+	[self addChild:character];
+	CCLOG(@"character set");
+}
+
+- (void) setItems:(NSArray *)items {
+	for(Item* item in items) {
+		[self addChild:item];
+		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
+	}
 }
 
 - (void)registerWithTouchDispatcher {
@@ -90,14 +96,13 @@
 - (void) dealloc {
 	[inventory release];
 	inventory = nil;
-	
 	[super dealloc];
 }
 
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
     Item* newSprite = nil;
-    for (Item* sprite in currentTheme.items) {
+    for (Item* sprite in inventory.theme.items) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;
