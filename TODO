@@ -11,6 +11,7 @@
 - use XML for audio and image resources			DONE
 - add LICENSE file					DONE
 - support themes (demo has only one theme)		DONE
-- refactor loading themes
+- refactor loading themes				DONE
+- photo gallery screen
 - save pictures in photo gallery within the app
 - document definition and namespace for XML theme files
