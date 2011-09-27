@@ -13,3 +13,4 @@
 - support themes (demo has only one theme)		DONE
 - refactor loading themes
 - save pictures in photo gallery within the app
+- document definition and namespace for XML theme files
