@@ -87,15 +87,10 @@
     [[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
 }
 
-// on "dealloc" you need to release all your retained objects
 - (void) dealloc {
-	// in case you have something to dealloc, do it in this method
-	// in this particular example nothing needs to be released.
-	// cocos2d will automatically release all the children (Label)
 	[inventory release];
 	inventory = nil;
 	
-	// don't forget to call "super dealloc"
 	[super dealloc];
 }
 
@@ -109,6 +104,11 @@
         }
     }
 	
+	// TODO: make the character speak!
+	
+	if (newSprite != nil)
+		[[SimpleAudioEngine sharedEngine] playEffect:newSprite.soundfile];
+	
     if (newSprite != selSprite) {
         [selSprite stopAllActions];
         [selSprite runAction:[CCRotateTo actionWithDuration:0.1 angle:0]];
@@ -118,7 +118,6 @@
 			CCRotateTo* rotRight = [CCRotateBy actionWithDuration:0.1 angle:4.0];
 			CCSequence* rotSeq = [CCSequence actions:rotLeft, rotCenter, rotRight, rotCenter, nil];
 			[newSprite runAction:[CCRepeatForever actionWithAction:rotSeq]];     
-			[[SimpleAudioEngine sharedEngine] playEffect:newSprite.soundfile];
 		}
         selSprite = newSprite;
     }
