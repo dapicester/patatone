@@ -1,8 +1,13 @@
 Patatone - Mr.Potato for iPad
-version 0.2 (2011-9-21)
+version 0.3 (2011-9-27)
 
 History
 --
+0.3	added main menu, with possibility to swith forth and back
+	the play view (Patatone) and the menu;
+	iPad support only.
+
 0.2	first executable version, with some items and sounds; 
-	support for iPhone/iPod and iPad
-0.1	initial version
+	support for iPhone/iPod and iPad.
+
+0.1	initial version.
