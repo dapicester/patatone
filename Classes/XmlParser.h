@@ -16,6 +16,9 @@
  */
 @interface XmlParser : NSObject 
 
+/// Get the list of alla available themes
++ (NSArray*) getThemeList;
+
 + (Inventory*) loadData;
 
 @end

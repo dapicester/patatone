@@ -54,6 +54,9 @@
 		5203A3C6143176840056B6C6 /* default-items.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C1143176840056B6C6 /* default-items.plist */; };
 		5203A3C7143176840056B6C6 /* default-items.png in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C2143176840056B6C6 /* default-items.png */; };
 		5203A3C8143176840056B6C6 /* default.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C3143176840056B6C6 /* default.xml */; };
+		5203A3E914317C630056B6C6 /* XmlParser+GDataXML.m in Sources */ = {isa = PBXBuildFile; fileRef = 5203A3E814317C630056B6C6 /* XmlParser+GDataXML.m */; };
+		5203A3EA14317C630056B6C6 /* XmlParser+GDataXML.m in Sources */ = {isa = PBXBuildFile; fileRef = 5203A3E814317C630056B6C6 /* XmlParser+GDataXML.m */; };
+		5203A42A143180550056B6C6 /* Themes.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5213C1701429BC050066A32B /* Themes.xml */; };
 		5213C1711429BC050066A32B /* Themes.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5213C1701429BC050066A32B /* Themes.xml */; };
 		5213C1DC1429C3250066A32B /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
 		5213C1E11429C3890066A32B /* GDataXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C1E01429C3890066A32B /* GDataXMLNode.m */; };
@@ -352,6 +355,8 @@
 		5203A3C1143176840056B6C6 /* default-items.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "default-items.plist"; sourceTree = "<group>"; };
 		5203A3C2143176840056B6C6 /* default-items.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default-items.png"; sourceTree = "<group>"; };
 		5203A3C3143176840056B6C6 /* default.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = default.xml; sourceTree = "<group>"; };
+		5203A3E714317C630056B6C6 /* XmlParser+GDataXML.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "XmlParser+GDataXML.h"; sourceTree = "<group>"; };
+		5203A3E814317C630056B6C6 /* XmlParser+GDataXML.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "XmlParser+GDataXML.m"; sourceTree = "<group>"; };
 		5213C1701429BC050066A32B /* Themes.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Themes.xml; sourceTree = "<group>"; };
 		5213C1DB1429C3250066A32B /* libxml2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.dylib; path = usr/lib/libxml2.dylib; sourceTree = SDKROOT; };
 		5213C1DF1429C36D0066A32B /* GDataXMLNode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GDataXMLNode.h; sourceTree = "<group>"; };
@@ -707,6 +712,8 @@
 				526AD80714288D6200DF7ABE /* Item.m */,
 				5213C2051429C51F0066A32B /* XmlParser.h */,
 				5213C2061429C51F0066A32B /* XmlParser.m */,
+				5203A3E714317C630056B6C6 /* XmlParser+GDataXML.h */,
+				5203A3E814317C630056B6C6 /* XmlParser+GDataXML.m */,
 				5213C2171429C7980066A32B /* Inventory.h */,
 				5213C2181429C7980066A32B /* Inventory.m */,
 				5278B014142C88F600172EE8 /* Theme.h */,
@@ -1246,7 +1253,6 @@
 				52AD72D3142CC34400D9A58C /* Resources */,
 				52AD72D4142CC34400D9A58C /* Sources */,
 				52AD72D5142CC34400D9A58C /* Frameworks */,
-				52AD72D6142CC34400D9A58C /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -1333,26 +1339,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5203A42A143180550056B6C6 /* Themes.xml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		52AD72D6142CC34400D9A58C /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1D60588E0D05DD3D006BFB54 /* Sources */ = {
@@ -1370,6 +1361,7 @@
 				5278B016142C88F600172EE8 /* Theme.m in Sources */,
 				521EE3B9143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */,
 				5294E36A14309F350094C197 /* MainMenuViewController.m in Sources */,
+				5203A3E914317C630056B6C6 /* XmlParser+GDataXML.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1484,6 +1476,7 @@
 				52AD7327142CC4BD00D9A58C /* Theme.m in Sources */,
 				52AD7351142CC50C00D9A58C /* GDataXMLNode.m in Sources */,
 				521EE3B8143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */,
+				5203A3EA14317C630056B6C6 /* XmlParser+GDataXML.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

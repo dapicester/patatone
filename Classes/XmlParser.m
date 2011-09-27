@@ -7,6 +7,8 @@
 //
 
 #import "XmlParser.h"
+#import "XmlParser+GDataXML.h"
+
 #import "Inventory.h"
 #import "Theme.h"
 #import "Item.h"
@@ -15,35 +17,75 @@
 #import "GDataXMLNode.h"
 #import <CoreGraphics/CGGeometry.h>
 
-@implementation XmlParser
+//@class GDataXMLDocument;
+//@class GDataXMLElement;
 
-/// Get the path to the XML file.
-+ (NSString*) dataFilePath {
-    return [[NSBundle mainBundle] pathForResource:@"Themes" ofType:@"xml"];
-}
+#pragma mark XmlParser Extension
 
-/// Read attribute value.
-+ (NSString*) getAttribute:(NSString*)name forElement:(GDataXMLElement*)element {
-	GDataXMLNode* cname = [element attributeForName:name];
-	if (cname != nil) {
-		return cname.stringValue;
-	}
-	
-	return nil;
-}
+@interface XmlParser()
 
-/// Read element value.
-+ (NSString*) getValue:(NSString*)name forElement:(GDataXMLElement*)element {
-	NSArray* elements = [element elementsForName:name];
-	if (elements.count > 0) {
-		GDataXMLElement* first = (GDataXMLElement*) [elements objectAtIndex:0];
-		return first.stringValue;
-	}
-	
-	return nil;
-}
+/// Get the path to the XML index file.
++ (NSString*) indexFilePath;
+
+/// Get the path to the XML theme file.
++ (NSString*) dataFilePath;
 
 /// Read position attributes.
++ (CGPoint) getPositionForElement:(GDataXMLElement*)element;
+/// Load items into theme.
++ (void) loadItemsFrom:(GDataXMLElement*)element into:(Theme*)theme;
+/// Load character into theme.
++ (void) loadCharacterFrom:(GDataXMLElement*)element into:(Theme*)theme;
+/// Load backgrounds into theme.
++ (void) loadBackgroundFrom:(GDataXMLElement*)element into:(Theme*)theme;
+/// Load themes into inventory.
++ (void) loadThemesFrom:(GDataXMLDocument*)doc into:(Inventory*)inventory;
+@end
+
+#pragma mark -
+#pragma mark XmlParser Implementation
+
+@implementation XmlParser
+
++ (NSString*) indexFilePath {
+    //return [[NSBundle mainBundle] pathForResource:@"Themes" ofType:@"xml"];
+	return [[NSBundle bundleForClass:[self class]] pathForResource:@"Themes" ofType:@"xml"];
+}
+
++ (NSString*) dataFilePath {
+    //return [[NSBundle mainBundle] pathForResource:@"Themes" ofType:@"xml"];
+	return [[NSBundle bundleForClass:[self class]] pathForResource:@"Themes" ofType:@"xml"];
+}
+
++ (NSArray*) getThemeList {
+	NSMutableArray* retval = [[NSMutableArray new] autorelease];
+	
+	// load XML document
+	NSString* filePath = [self indexFilePath];
+	GDataXMLDocument* doc = [self loadDocument:filePath];
+	
+	// get theme elements
+#ifdef DEMO
+	NSArray* themes = [doc.rootElement nodesForXPath:@"//Patatone/themes/theme[@demo]" error:nil];
+#else
+	NSArray* themes = [doc.rootElement nodesForXPath:@"//Patatone/themes/theme" error:nil];	
+#endif
+	for (GDataXMLElement* theme in themes) {
+		NSString* name = [self getAttribute:@"name" forElement:theme];
+		if (name != nil) {
+			[retval addObject:name];
+		}
+	}
+	NSLog(@"found (%d) themes", retval.count);
+	
+	[doc release];
+	return [NSArray arrayWithArray:retval];
+}
+
+
+
+
+
 + (CGPoint) getPositionForElement:(GDataXMLElement*)element {
 	NSArray* elements = [element elementsForName:@"position"];
 	if (elements.count > 0) {
@@ -55,7 +97,6 @@
 	return CGPointMake(0, 0);
 }
 
-/// Load items into theme.
 + (void) loadItemsFrom:(GDataXMLElement*)element into:(Theme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"./itemset/item" error:nil];
 	for (GDataXMLElement* current in nodes) {
@@ -85,7 +126,6 @@
 	}	
 }
 
-/// Load character into theme.
 + (void) loadCharacterFrom:(GDataXMLElement*)element into:(Theme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"./character" error:nil];
 	for (GDataXMLElement* current in nodes) {
@@ -115,7 +155,6 @@
 	}
 }
 
-/// Load backgrounds into theme.
 + (void) loadBackgroundFrom:(GDataXMLElement*)element into:(Theme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"./background" error:nil];
 	for (GDataXMLElement* current in nodes) {
@@ -137,7 +176,6 @@
 	}
 }
 
-/// Load themes into inventory.
 + (void) loadThemesFrom:(GDataXMLDocument*)doc into:(Inventory*)inventory {
 #ifdef DEMO
 	NSArray* nodes = [doc nodesForXPath:@"//Patatone/theme[@demo]" error:nil];
@@ -169,19 +207,7 @@
 
 + (Inventory*) loadData {
     NSString* filePath = [self dataFilePath];
-    NSData* xmlData = [[NSMutableData alloc] initWithContentsOfFile:filePath];
-    NSError* error;
-    GDataXMLDocument* doc = [[GDataXMLDocument alloc] initWithData:xmlData 
-														   options:0 
-															 error:&error];
-    if (doc == nil) { 
-		NSLog(@"doc == nil");
-		// use error for details
-		[xmlData release];
-		return nil; 
-	}
-	
-	//NSLog(@"doc == %@\n", doc.rootElement);
+    GDataXMLDocument* doc = [self loadDocument:filePath];	
 	
 	Inventory* inventory = [[Inventory new] autorelease];
 	
@@ -189,7 +215,6 @@
 	NSLog(@"loaded (%d) themes", inventory.themes.count);
 	
     [doc release];
-    [xmlData release];
     return inventory;
 }
 
