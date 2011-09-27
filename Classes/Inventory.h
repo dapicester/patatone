@@ -26,6 +26,9 @@
 
 - (id) initWithLayerDelegate:(id<LayerDelegate>)ldelegate;
 
+/// Load the characters
+- (void) loadCharacters;
+
 /// Change the current theme.
 - (void) changeTheme:(NSString*)name;
 

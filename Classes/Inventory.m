@@ -13,6 +13,7 @@
 
 @class CCSpriteBatchNode;
 
+
 @implementation Inventory
 
 @synthesize themeList;
@@ -21,8 +22,13 @@
 - (id) initWithLayerDelegate:(id<LayerDelegate>)ldelegate {
 	if ( (self = [super init]) ) {
 		delegate = ldelegate;
+		
 		// load theme list from XML
 		self.themeList = [XmlParser loadThemeList];
+		
+		// load characters sprites
+		[self loadCharacters];
+		
 		// load the first theme
 		[self changeTheme:[themeList objectAtIndex:0]];
 	}
@@ -37,12 +43,26 @@
 	[super dealloc];
 }
 
+- (void) loadCharacters {
+	// preload characters sprite sheets
+	NSString* imageFile = @"characters.png";
+	NSString* listFile = @"characters.plist";
+	CCSpriteBatchNode* charactersNode = [SpriteSheetLoader loadSpritesWithFile:listFile 
+																	  andImage:imageFile];
+	[delegate setCharactersBatchNode:charactersNode];
+}
+
 - (void) changeTheme:(NSString*)name {
+	// preload theme sprite sheets
 	NSString* imageFile = [NSString stringWithFormat:@"%@-items.png", name];
 	NSString* listFile = [NSString stringWithFormat:@"%@-items.plist", name];
 	CCSpriteBatchNode* themeNode = [SpriteSheetLoader loadSpritesWithFile:listFile andImage:imageFile];
 	[delegate setThemeBatchNode:themeNode];
+	
 	self.theme = [XmlParser loadTheme:name];
+	//[delegate setBackground:theme.background];
+	[delegate setCharacter:theme.character];
+	[delegate setItems:theme.items];
 }
 
 @end

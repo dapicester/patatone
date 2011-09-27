@@ -27,8 +27,6 @@
 	BOOL ipad;
 }
 
-@property (nonatomic, retain) CCSpriteBatchNode* itemsNode;
-
 // returns a CCScene that contains the PatatoneLayer as the only child
 + (CCScene*) scene;
 

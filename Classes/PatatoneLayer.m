@@ -18,8 +18,6 @@
 
 @implementation PatatoneLayer
 
-@synthesize itemsNode;
-
 + (CCScene*) scene {
 	// 'scene' is an autorelease object.
 	CCScene* scene = [CCScene node];
@@ -45,44 +43,50 @@
 #else
 		ipad = NO;
 #endif 
-		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
-		
-		// cache sprite frames and textures
-		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"characters.plist"];
-		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
-		charactersNode = [CCSpriteBatchNode batchNodeWithFile:@"characters.png"];
-		[self addChild:charactersNode];
+		CCLOG(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
 		
 		// load themes from XML
 		inventory = [[Inventory alloc] initWithLayerDelegate:self];
+		CCLOG(@"inventory loaded");
 		
-		// TODO
-		/*
-		// set background image
-		background = currentTheme.background;
-		background.anchorPoint = ccp(0, 0);
-		[self addChild:background];
-        */
-		// set character
-		character = inventory.theme.character;
-		character.anchorPoint = ccp(0.5, 0.5);
-		[self addChild:character];
-
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
-								 
-		// set items
-		for(Item* item in inventory.theme.items) {
-			[self addChild:item];
-			[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
-	    }     		
+		
 		self.isTouchEnabled = YES;	
 	}
 	return self;
 }
 
-- (void) setThemeBatchNode:(CCSpriteBatchNode* )node {
-	self.itemsNode = node;
-	[self addChild:node];
+- (void) setThemeBatchNode:(CCSpriteBatchNode*)node {
+	itemsNode = node;
+	[self addChild:itemsNode];
+	CCLOG(@"theme sprites loaded");
+}
+
+- (void) setCharactersBatchNode:(CCSpriteBatchNode*)node {
+	charactersNode = node;
+	[self addChild:charactersNode];
+	CCLOG(@"character sprites loaded");
+}
+
+- (void) setBackground:(CCSprite *)sprite {
+	background = sprite;
+	background.anchorPoint = CGPointZero;
+	[self addChild:background];
+	CCLOG(@"background set");
+}
+
+- (void) setCharacter:(Item*)item {
+	character = item;
+	character.anchorPoint = ccp(0.5, 0.5);
+	[self addChild:character];
+	CCLOG(@"character set");
+}
+
+- (void) setItems:(NSArray *)items {
+	for(Item* item in items) {
+		[self addChild:item];
+		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
+	}
 }
 
 - (void)registerWithTouchDispatcher {

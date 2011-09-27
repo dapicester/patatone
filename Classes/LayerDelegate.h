@@ -9,10 +9,22 @@
 #import <UIKit/UIKit.h>
 
 @class CCSpriteBatchNode;
+@class CCSprite;
+@class Item;
 
 /**
  Delegate protocol for cocos2d layer.
  */
 @protocol LayerDelegate
+
+- (void) setCharactersBatchNode:(CCSpriteBatchNode*)node;
+
 - (void) setThemeBatchNode:(CCSpriteBatchNode*)node;
+
+- (void) setBackground:(CCSprite*)sprite;
+
+- (void) setCharacter:(Item*)item;
+
+- (void) setItems:(NSArray*)items;
+
 @end
