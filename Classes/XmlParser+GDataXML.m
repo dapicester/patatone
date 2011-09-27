@@ -10,6 +10,7 @@
 
 @implementation XmlParser (GDataXML)
 
+
 + (GDataXMLDocument*) loadDocument:(NSString*)filePath {
 	NSLog(@"filePath = %@", filePath);
 	
@@ -29,7 +30,53 @@
 	return doc;
 }
 
-+ (NSString*) getAttribute:(NSString*)name forElement:(GDataXMLElement*)element {
+
++ (NSString*) getElementValueForXPath:(NSString*)xpath withElement:(GDataXMLElement*)element {
+	GDataXMLElement* e = [self getElementForXPath:xpath withElement:element];
+	if (e != nil)
+		return e.stringValue;
+	return nil;
+}
+
+
++ (GDataXMLElement*) getElementForXPath:(NSString*)xpath withElement:(GDataXMLElement*)element {
+	NSArray* elements = [element nodesForXPath:xpath error:nil];
+	if (elements.count > 0) {
+		if (elements.count > 1)
+			NSLog(@"WARNING: found more than 1 element at path \"%@\"", xpath);
+		
+		GDataXMLElement* first = (GDataXMLElement*) [elements objectAtIndex:0];
+		return first;
+	}
+	
+	return nil;
+}
+
+
++ (NSString*) getElementValue:(NSString*)name withElement:(GDataXMLElement*)element {
+	GDataXMLElement* e = [self getElement:name withElement:element];
+	if (e != nil)
+		return e.stringValue;
+	return nil;
+}
+
+
++ (GDataXMLElement*) getElement:(NSString*)name withElement:(GDataXMLElement*)element {
+	NSArray* elements = [element elementsForName:name];
+	if (elements.count > 0) {
+		if (elements.count > 1)
+			NSLog(@"WARNING: found more than 1 element with name \"%@\"", name);
+		
+		GDataXMLElement* first = (GDataXMLElement*) [elements objectAtIndex:0];
+		return first;
+	}
+	
+	return nil;	
+}
+
+
+
++ (NSString*) getAttribute:(NSString*)name withElement:(GDataXMLElement*)element {
 	GDataXMLNode* cname = [element attributeForName:name];
 	if (cname != nil) {
 		return cname.stringValue;
@@ -38,17 +85,5 @@
 	return nil;
 }
 
-+ (NSString*) getValue:(NSString*)name forElement:(GDataXMLElement*)element {
-	NSArray* elements = [element elementsForName:name];
-	if (elements.count > 0) {
-		if (elements.count > 1)
-			NSLog(@"WARNING: found more than 1 element with name \"%@\"", name);
-		
-		GDataXMLElement* first = (GDataXMLElement*) [elements objectAtIndex:0];
-		return first.stringValue;
-	}
-	
-	return nil;
-}
 
 @end

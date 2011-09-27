@@ -16,9 +16,9 @@
 #import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
 
-static const NSString* DEFAULT_THEME = @"Default";
-
 @implementation PatatoneLayer
+
+@synthesize itemsNode;
 
 + (CCScene*) scene {
 	// 'scene' is an autorelease object.
@@ -34,13 +34,6 @@ static const NSString* DEFAULT_THEME = @"Default";
 	return scene;
 }
 
-- (void) loadSpritesWithFile:(NSString*)list andImage:(NSString*)image {
-	// TODO: define per theme
-	[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:list];
-	[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
-	batchNode = [CCSpriteBatchNode batchNodeWithFile:image];
-	[self addChild:batchNode];
-}
 
 // on "init" you need to initialize your instance
 - (id) init { 
@@ -55,15 +48,14 @@ static const NSString* DEFAULT_THEME = @"Default";
 		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
 		
 		// cache sprite frames and textures
-		[self loadSpritesWithFile:@"items.plist" andImage:@"items.plist"];
-		 
-		// load themes from XML
-		inventory = [[XmlParser loadData] retain];
-		currentTheme = [inventory.themes objectAtIndex:0];
+		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"characters.plist"];
+		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
+		charactersNode = [CCSpriteBatchNode batchNodeWithFile:@"characters.png"];
+		[self addChild:charactersNode];
 		
-		// ask director the the window size
-		//CGSize winSize = [[CCDirector sharedDirector] winSize];
-	
+		// load themes from XML
+		inventory = [[Inventory alloc] initWithLayerDelegate:self];
+		
 		// TODO
 		/*
 		// set background image
@@ -72,20 +64,25 @@ static const NSString* DEFAULT_THEME = @"Default";
 		[self addChild:background];
         */
 		// set character
-		character = currentTheme.character;
+		character = inventory.theme.character;
 		character.anchorPoint = ccp(0.5, 0.5);
 		[self addChild:character];
 
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 								 
 		// set items
-		for(Item* item in currentTheme.items) {
+		for(Item* item in inventory.theme.items) {
 			[self addChild:item];
 			[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
 	    }     		
 		self.isTouchEnabled = YES;	
 	}
 	return self;
+}
+
+- (void) setThemeBatchNode:(CCSpriteBatchNode* )node {
+	self.itemsNode = node;
+	[self addChild:node];
 }
 
 - (void)registerWithTouchDispatcher {
@@ -95,14 +92,13 @@ static const NSString* DEFAULT_THEME = @"Default";
 - (void) dealloc {
 	[inventory release];
 	inventory = nil;
-	
 	[super dealloc];
 }
 
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
     Item* newSprite = nil;
-    for (Item* sprite in currentTheme.items) {
+    for (Item* sprite in inventory.theme.items) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;

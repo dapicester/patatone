@@ -15,6 +15,9 @@
 #import "Inventory.h"
 #import "Theme.h"
 
+#import "SpriteSheetLoader.h"
+#import "cocos2d.h"
+
 @interface XmlParserTestCase : SenTestCase 
 @end
 
@@ -30,16 +33,24 @@
 	STAssertTrue(ko_doc == nil, nil);
 }
 
-- (void) testGetThemeList {
-	NSArray* list = [XmlParser getThemeList];
+- (void) testLoadThemeList {
+	NSArray* list = [XmlParser loadThemeList];
 	STAssertTrue(list.count > 0, nil);
 }
 
 /*
-- (void) testParser {
-	Inventory* inventory = [XmlParser loadData];
-	STAssertTrue(inventory.themes.count == 1, @"Theme not loaded");
+- (void) testLoadTheme {
+	CCSpriteBatchNode* character = [SpriteSheetLoader loadSpritesWithFile:@"characters.plist"
+																 andImage:@"characters.png"];
+	CCSpriteBatchNode* items = [SpriteSheetLoader loadSpritesWithFile:@"default-items.plist" 
+															andImage:@"default-items.png"];
+	
+	Theme* theme = [XmlParser loadTheme:@"default"];
+	STAssertTrue(theme != nil, nil);
+	
+	[items release];
+	[character release];
 }
- */
+*/
 
 @end

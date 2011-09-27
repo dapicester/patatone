@@ -99,6 +99,13 @@
 		52AD73E2142CCC8000D9A58C /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
 		52AEBAE8143076E300B911D6 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52AEBAE7143076E300B911D6 /* RootViewController.xib */; };
 		52B3026214306A15006D369E /* MainWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52B3026114306A15006D369E /* MainWindow.xib */; };
+		52DA395014319E5B0053AA42 /* default.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C3143176840056B6C6 /* default.xml */; };
+		52DA39A01431AB800053AA42 /* SpriteSheetLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */; };
+		52DA39A11431AB800053AA42 /* SpriteSheetLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */; };
+		52DA39AA1431ACAD0053AA42 /* characters.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3BF143176840056B6C6 /* characters.plist */; };
+		52DA39AB1431ACAD0053AA42 /* characters.png in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C0143176840056B6C6 /* characters.png */; };
+		52DA39AC1431ACAD0053AA42 /* default-items.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C1143176840056B6C6 /* default-items.plist */; };
+		52DA39AD1431ACAD0053AA42 /* default-items.png in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C2143176840056B6C6 /* default-items.png */; };
 		DC6640030F83B3EA000B3E49 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */; };
 		DC6640050F83B3EA000B3E49 /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640040F83B3EA000B3E49 /* OpenAL.framework */; };
 		DCCBF1B70F6022AE0040855A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */; };
@@ -396,6 +403,9 @@
 		52AD7306142CC42200D9A58C /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Developer/Library/Frameworks/SenTestingKit.framework; sourceTree = SDKROOT; };
 		52AEBAE7143076E300B911D6 /* RootViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		52B3026114306A15006D369E /* MainWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainWindow.xib; sourceTree = "<group>"; };
+		52DA399E1431AB800053AA42 /* SpriteSheetLoader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpriteSheetLoader.h; sourceTree = "<group>"; };
+		52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpriteSheetLoader.m; sourceTree = "<group>"; };
+		52DA3A4A1431C2E50053AA42 /* LayerDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LayerDelegate.h; sourceTree = "<group>"; };
 		DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		DC6640040F83B3EA000B3E49 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -724,6 +734,9 @@
 				5294E36714309F350094C197 /* MainMenuViewController.h */,
 				5294E36814309F350094C197 /* MainMenuViewController.m */,
 				5294E36914309F350094C197 /* MainMenuViewController.xib */,
+				52DA399E1431AB800053AA42 /* SpriteSheetLoader.h */,
+				52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */,
+				52DA3A4A1431C2E50053AA42 /* LayerDelegate.h */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -1340,6 +1353,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				5203A42A143180550056B6C6 /* Themes.xml in Resources */,
+				52DA395014319E5B0053AA42 /* default.xml in Resources */,
+				52DA39AA1431ACAD0053AA42 /* characters.plist in Resources */,
+				52DA39AB1431ACAD0053AA42 /* characters.png in Resources */,
+				52DA39AC1431ACAD0053AA42 /* default-items.plist in Resources */,
+				52DA39AD1431ACAD0053AA42 /* default-items.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1362,6 +1380,7 @@
 				521EE3B9143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */,
 				5294E36A14309F350094C197 /* MainMenuViewController.m in Sources */,
 				5203A3E914317C630056B6C6 /* XmlParser+GDataXML.m in Sources */,
+				52DA39A11431AB800053AA42 /* SpriteSheetLoader.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1477,6 +1496,7 @@
 				52AD7351142CC50C00D9A58C /* GDataXMLNode.m in Sources */,
 				521EE3B8143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */,
 				5203A3EA14317C630056B6C6 /* XmlParser+GDataXML.m in Sources */,
+				52DA39A01431AB800053AA42 /* SpriteSheetLoader.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

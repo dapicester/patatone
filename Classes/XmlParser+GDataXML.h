@@ -17,10 +17,19 @@
 /// Load an XML document.
 + (GDataXMLDocument*) loadDocument:(NSString*)filePath;
 
-/// Read attribute value.
-+ (NSString*) getAttribute:(NSString*)name forElement:(GDataXMLElement*)element;
+/// Read element value at given xpath.
++ (NSString*) getElementValueForXPath:(NSString*)xpath withElement:(GDataXMLElement*)element;
 
-/// Read element value.
-+ (NSString*) getValue:(NSString*)name forElement:(GDataXMLElement*)element;
+/// Read element at given xpath.
++ (GDataXMLElement*) getElementForXPath:(NSString*)xpath withElement:(GDataXMLElement*)element;
+
+/// Read element value with given name.
++ (NSString*) getElementValue:(NSString*)name withElement:(GDataXMLElement*)element;
+
+/// Read element at with given name.
++ (GDataXMLElement*) getElement:(NSString*)name withElement:(GDataXMLElement*)element;
+
+/// Read attribute value.
++ (NSString*) getAttribute:(NSString*)name withElement:(GDataXMLElement*)element;
 
 @end
