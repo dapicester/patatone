@@ -16,6 +16,7 @@
 #import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
 
+static const NSString* DEFAULT_THEME = @"Default";
 
 @implementation PatatoneLayer
 
@@ -33,6 +34,14 @@
 	return scene;
 }
 
+- (void) loadSpritesWithFile:(NSString*)list andImage:(NSString*)image {
+	// TODO: define per theme
+	[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:list];
+	[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
+	batchNode = [CCSpriteBatchNode batchNodeWithFile:image];
+	[self addChild:batchNode];
+}
+
 // on "init" you need to initialize your instance
 - (id) init { 
 	// always call "super" init
@@ -46,12 +55,8 @@
 		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
 		
 		// cache sprite frames and textures
-		// TODO: define per theme
-		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"items.plist"];
-		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
-		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"items.png"];
-		[self addChild:batchNode];
-		
+		[self loadSpritesWithFile:@"items.plist" andImage:@"items.plist"];
+		 
 		// load themes from XML
 		inventory = [[XmlParser loadData] retain];
 		currentTheme = [inventory.themes objectAtIndex:0];
