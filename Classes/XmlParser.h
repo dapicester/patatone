@@ -8,12 +8,18 @@
 
 #import <Foundation/Foundation.h>
 
-@class Inventory;
+@class Theme;
 
 /**
- Load the available items from the XML file 
+ Load the available themes from the XML file 
  and store them into an Inventory class.
  */
 @interface XmlParser : NSObject 
-+ (Inventory*) loadData;
+
+/// Load the list of available themes.
++ (NSArray*) loadThemeList;
+
+/// Load the given theme.
++ (Theme*) loadTheme:(NSString*)name;
+
 @end

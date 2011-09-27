@@ -10,14 +10,11 @@
 
 #import "PatatoneAppDelegate.h"
 #import "GameConfig.h"
-#import "PatatoneLayer.h"
-#import "RootViewController.h"
 #import "SimpleAudioEngine.h"
 
 @implementation PatatoneAppDelegate
 
 @synthesize window;
-@synthesize viewController;
 
 - (void) removeStartupFlicker {
 	//
@@ -46,8 +43,6 @@
 #else 
 	NSLog(@"Full Build");
 #endif
-	// Init the window
-	window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 	
 	// Try to use CADisplayLink director
 	// if it fails (SDK < 3.1) use the default director
@@ -56,24 +51,6 @@
 	}
 	
 	CCDirector* director = [CCDirector sharedDirector];
-	
-	// Init the View Controller
-	viewController = [[RootViewController alloc] initWithNibName:nil bundle:nil];
-	viewController.wantsFullScreenLayout = YES;
-	
-	//
-	// Create the EAGLView manually
-	//  1. Create a RGB565 format. Alternative: RGBA8
-	//	2. depth format of 0 bit. Use 16 or 24 bit for 3d effects, like CCPageTurnTransition
-	//
-	//
-	EAGLView* glView = [EAGLView viewWithFrame:[window bounds]
-								   pixelFormat:kEAGLColorFormatRGB565	// kEAGLColorFormatRGBA8
-								   depthFormat:0						// GL_DEPTH_COMPONENT16_OES
-						];
-	
-	// attach the openglView to the director
-	[director setOpenGLView:glView];
 	
 //	// Enables High Res mode (Retina Display) on iPhone 4 and maintains low res on all other devices
 //	if( ! [director enableRetinaDisplay:YES] )
@@ -93,16 +70,9 @@
 #else
 	[director setDeviceOrientation:kCCDeviceOrientationLandscapeLeft];
 #endif
-	
 	[director setAnimationInterval:1.0/60];
-	[director setDisplayFPS:YES];
+	[director setDisplayFPS:NO];
 	
-	
-	// make the OpenGLView a child of the view controller
-	[viewController setView:glView];
-	
-	// make the View Controller a child of the main window
-	[window addSubview: viewController.view];
 	
 	[window makeKeyAndVisible];
 	
@@ -116,9 +86,6 @@
 
 	// Removes the startup flicker
 	[self removeStartupFlicker];
-	
-	// Run the intro Scene
-	[[CCDirector sharedDirector] runWithScene:[PatatoneLayer scene]];
 }
 
 - (void)applicationWillResignActive:(UIApplication*)application {
@@ -144,7 +111,6 @@
 - (void)applicationWillTerminate:(UIApplication*)application {
 	CCDirector* director = [CCDirector sharedDirector];
 	[[director openGLView] removeFromSuperview];
-	[viewController release];
 	[window release];
 	[director end];	
 }

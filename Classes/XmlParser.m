@@ -7,108 +7,162 @@
 //
 
 #import "XmlParser.h"
-#import "Inventory.h"
-#import "Item.h"
-#import "GDataXMLNode.h"
+#import "XmlParser+GDataXML.h"
 
+#import "Theme.h"
+#import "Item.h"
+
+#import "CCSprite.h"
+#import "GDataXMLNode.h"
+#import <CoreGraphics/CGGeometry.h>
+
+//@class GDataXMLDocument;
+//@class GDataXMLElement;
+
+#pragma mark XmlParser Extension
+
+@interface XmlParser()
+
+/// Load background into theme.
++ (void) loadBackgroundFrom:(GDataXMLElement*)rootElement into:(Theme*)theme;
+
+/// Load character into theme.
++ (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme;
+
+/// Load items into theme.
++ (void) loadItemsFrom:(GDataXMLElement*)element into:(Theme*)theme;
+
+/// Read item/character position.
++ (CGPoint) getPositionForElement:(GDataXMLElement*)element;
+
+@end
+
+#pragma mark -
+#pragma mark XmlParser Implementation
 
 @implementation XmlParser
 
-/// Get the path to the XML file
-+ (NSString*) dataFilePath {
-    return [[NSBundle mainBundle] pathForResource:@"PatatoneItems" ofType:@"xml"];
+/// Get the path to the XML index file.
++ (NSString*) indexFilePath {
+    //return [[NSBundle mainBundle] pathForResource:@"Themes" ofType:@"xml"];
+	return [[NSBundle bundleForClass:[self class]] pathForResource:@"Themes" ofType:@"xml"];
+}
+
+/// Get the path to the XML theme file.
++ (NSString*) themeFilePath:(NSString*)name {
+	//return [[NSBundle mainBundle] pathForResource:name ofType:@"xml"];
+	return [[NSBundle bundleForClass:[self class]] pathForResource:name ofType:@"xml"];
+}
+
++ (NSArray*) loadThemeList {
+	NSMutableArray* retval = [[NSMutableArray new] autorelease];
+	
+	// load XML document
+	NSString* filePath = [self indexFilePath];
+	GDataXMLDocument* doc = [self loadDocument:filePath];
+	
+	// get theme elements
+#ifdef DEMO
+	NSArray* themes = [doc.rootElement nodesForXPath:@"//Patatone/themes/theme[@demo]" error:nil];
+#else
+	NSArray* themes = [doc.rootElement nodesForXPath:@"//Patatone/themes/theme" error:nil];	
+#endif
+	for (GDataXMLElement* theme in themes) {
+		NSString* name = [self getAttribute:@"name" withElement:theme];
+		if (name != nil) {
+			[retval addObject:name];
+		}
+	}
+	NSLog(@"found (%d) themes", retval.count);
+	
+	[doc release];
+	return [NSArray arrayWithArray:retval];
+}
+
++ (Theme*) loadTheme:(NSString*)name {
+	// load XML document
+	NSString* filePath = [self themeFilePath:name];
+	GDataXMLDocument* doc = [self loadDocument:filePath];
+	
+	// load theme
+	Theme* theme = [[Theme new] autorelease];
+	
+	NSLog(@"loading theme %@ ...", name);
+	//[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
+	//[self loadBackgroundFrom:doc.rootElement into:theme];
+	
+	//[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
+	[self loadCharacterFrom:doc.rootElement into:theme];
+	[self loadItemsFrom:doc.rootElement into:theme];
+	
+	[doc release];
+	return theme;
+}
+
++ (void) loadBackgroundFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
+	GDataXMLElement* bg = [self getElementForXPath:@"//Patatone/theme/background" withElement:rootElement];
+	
+	NSString* name = [self getAttribute:@"name" withElement:bg];
+	NSString* image = [self getElementValue:@"image" withElement:bg];
+	NSLog(@"loading background: %@ ...", name);
+	
+	CCSprite* background = [CCSprite spriteWithFile:image];
+	NSAssert(background != nil, @"background is nil!");
+	
+	theme.background = background;
+	NSLog(@"loaded background: %@ (%@)", name, image);
 }
 
 
-/// Load items into inventory
-+ (void) loadItemsFrom:(GDataXMLDocument*)doc to:(Inventory*)inventory {
-#ifdef DEMO
-	NSArray* nodes = [doc nodesForXPath:@"//Patatone/items/item[@demo]" error:nil];
-#else
-	NSArray* nodes = [doc nodesForXPath:@"//Patatone/items/item" error:nil];
-#endif
++ (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
+	GDataXMLElement* ch = [self getElementForXPath:@"//Patatone/theme/character" withElement:rootElement];
+	
+	NSString* name = [self getAttribute:@"name" withElement:ch];
+	NSString* image = [self getElementValue:@"image" withElement:ch];
+	NSString* sound = [self getElementValue:@"sound" withElement:ch];
+	CGPoint position = [self getPositionForElement:ch];
+	NSLog(@"loading character: %@ ...", name);
+	
+	Item* character = [Item itemWithName:image sound:sound];
+	NSAssert(character != nil, @"character is nil!");
+	
+	character.initialPosition = position;
+	theme.character = character;
+	NSLog(@"loaded character: %@ (%@, %@) [%.f,%.f]", name, image, sound, position.x, position.y);
+}
+
+
++ (void) loadItemsFrom:(GDataXMLElement*)element into:(Theme*)theme {
+	NSArray* nodes = [element nodesForXPath:@"//Patatone/theme/itemset/item" error:nil];
 	for (GDataXMLElement* current in nodes) {
-		NSString* name;
-		NSString* sound;
-		NSString* image;
+		NSString* name = [self getAttribute:@"name" withElement:current];
+		NSString* image = [self getElementValue:@"image" withElement:current];
+		NSString* sound  = [self getElementValue:@"sound" withElement:current];
+		CGPoint position = [self getPositionForElement:current];
+		NSLog(@"loading item: %@ ...", name);
 		
-		GDataXMLNode* cname = [current attributeForName:@"name"];
-		if (cname != nil) {
-			name = cname.stringValue;
-		} else continue; // no name, no item!
+		Item* item = [Item itemWithName:image sound:sound];
+		NSAssert(item != nil, @"item is nil");
 		
-		NSArray* images = [current elementsForName:@"image"];
-		if (images.count > 0) {
-			GDataXMLElement* first = (GDataXMLElement*) [images objectAtIndex:0];
-			image = first.stringValue;
-		} else continue;
-		
-		NSArray* sounds = [current elementsForName:@"sound"];
-		if (sounds.count > 0) {
-			GDataXMLElement* first = (GDataXMLElement*) [sounds objectAtIndex:0];
-			sound = first.stringValue;
-		} else continue;
-		
-		Item* item = [Item itemWithImage:image sound:sound];
-		[inventory.items addObject:item];
-		NSLog(@"added item: %@(%@,%@)", name, image, sound);
+		item.initialPosition = position;
+		[theme.items addObject:item];
+		NSLog(@"added item: %@ (%@, %@) [%.f,%.f]", name, image, sound, position.x, position.y);
 	}	
 }
 
 
-/// Load backrounds into inventory
-+ (void) loadBackgroundsFrom:(GDataXMLDocument*)doc to:(Inventory*)inventory {
-#ifdef DEMO
-	NSArray* nodes = [doc nodesForXPath:@"//Patatone/backgrounds/background[@demo]" error:nil];
-#else
-	NSArray* nodes = [doc nodesForXPath:@"//Patatone/backgrounds/background" error:nil];
-#endif
-	for (GDataXMLElement* current in nodes) {
-		NSString* name;
-		NSString* image;
-		
-		GDataXMLNode* cname = [current attributeForName:@"name"];
-		if (cname != nil) {
-			name = cname.stringValue;
-		} else continue; // no name, no item!
-		
-		NSArray* images = [current elementsForName:@"image"];
-		if (images.count > 0) {
-			GDataXMLElement* first = (GDataXMLElement*) [images objectAtIndex:0];
-			image = first.stringValue;
-		} else continue;
-		
-		CCSprite* background = [CCSprite spriteWithFile:image];
-		[inventory.backgrounds addObject:background];
-		NSLog(@"added background: %@(%@)", name, image);
++ (CGPoint) getPositionForElement:(GDataXMLElement*)element {
+	//NSLog(@"element: %@", element);
+	GDataXMLElement* position = [self getElement:@"position" withElement:element];
+	
+	NSString* px = [self getAttribute:@"x" withElement:position];
+	NSString* py = [self getAttribute:@"y" withElement:position];
+	
+	if (px != nil && py != nil) {
+		return CGPointMake(px.floatValue, py.floatValue);
 	}
+	return CGPointZero;
 }
 
-+ (Inventory*) loadData {
-    NSString* filePath = [self dataFilePath];
-    NSData* xmlData = [[NSMutableData alloc] initWithContentsOfFile:filePath];
-    NSError* error;
-    GDataXMLDocument* doc = [[GDataXMLDocument alloc] initWithData:xmlData 
-														   options:0 
-															 error:&error];
-    if (doc == nil) { 
-		NSLog(@"doc == nil");
-		// use error for details
-		[xmlData release];
-		return nil; 
-	}
-	
-	NSLog(@"doc == %@\n", doc.rootElement);
-	
-	Inventory* inventory = [[[Inventory alloc] init] autorelease];
-	[self loadItemsFrom:doc to:inventory];
-	NSLog(@"loaded (%d) items", inventory.items.count);
-	[self loadBackgroundsFrom:doc to:inventory];
-	NSLog(@"loaded (%d) backgrounds", inventory.backgrounds.count);
-	
-    [doc release];
-    [xmlData release];
-    return inventory;
-}
 
 @end

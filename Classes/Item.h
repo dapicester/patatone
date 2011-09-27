@@ -6,16 +6,31 @@
 //  Copyright 2011 Paolo D'Apice. All rights reserved.
 //
 
-#import "cocos2d.h"
+#import <Foundation/Foundation.h>
+#import <CoreGraphics/CGGeometry.h>
+#import "CCSprite.h"
 
-/// A potato item.
+/**
+ A Patatone item, i.e. a sprite with a sound.
+ */
 @interface Item : CCSprite {
 	NSString* soundfile;
+	CGPoint initialPosition;
 }
-/// The sound file associated with this item.
-@property (nonatomic, copy) NSString* soundfile;
 
-/// Factory method for items.
-+ (id) itemWithImage:(NSString*)image sound:(NSString*)sound;
+@property (nonatomic, copy) NSString* soundfile;
+@property (assign) CGPoint initialPosition;
+
+/**
+ Factory method for items.
+ Try to load from sprite frame cache and from image.
+ */
++ (Item*) itemWithName:(NSString *)name sound:(NSString *)sound;
+
+/// Factory method for items using image.
++ (Item*) itemWithImage:(NSString*)image sound:(NSString*)sound;
+
+/// Factory method for items using sprite frame.
++ (Item*) itemWithFrame:(NSString*)name sound:(NSString*)sound;
 
 @end

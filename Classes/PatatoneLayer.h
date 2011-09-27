@@ -6,19 +6,24 @@
 //  Copyright Paolo D'Apice 2011. All rights reserved.
 //
 
-
-// When you import this file, you import all the cocos2d classes
 #import "cocos2d.h"
+#import "LayerDelegate.h"
 
 @class Item;
 @class Inventory;
 
-// PatatoneLayer
-@interface PatatoneLayer : CCLayerColor {
-	CCSpriteBatchNode* batchNode;
+/**
+ The main Patatone layer.
+ */
+@interface PatatoneLayer : CCLayerColor <LayerDelegate> {
+	CCSpriteBatchNode* itemsNode;
+	CCSpriteBatchNode* charactersNode;
 	Inventory* inventory;
+	
 	CCSprite* background;
+	Item* character;
 	Item* selSprite;
+	
 	BOOL ipad;
 }
 

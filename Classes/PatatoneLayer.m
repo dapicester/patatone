@@ -8,11 +8,13 @@
 
 
 #import "PatatoneLayer.h"
-#import "Item.h"
 #import "XmlParser.h"
 #import "Inventory.h"
-#import "SimpleAudioEngine.h"
+#import "Theme.h"
+#import "Item.h"
 
+#import "CCSprite+Extras.h"
+#import "SimpleAudioEngine.h"
 
 @implementation PatatoneLayer
 
@@ -30,76 +32,96 @@
 	return scene;
 }
 
+
 // on "init" you need to initialize your instance
 - (id) init { 
 	// always call "super" init
 	// Apple recommends to re-assign "self" with the "super" return value
-	if ((self = [super initWithColor:ccc4(255,255,255,255)])) {
+	if ((self = [super initWithColor:ccc4(206,231,239,255)])) {
 #if (__IPHONE_OS_VERSION_MAX_ALLOWED >= 30200)
 		ipad = (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) ? YES : NO;
 #else
 		ipad = NO;
 #endif 
-		NSLog(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
+		CCLOG(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
 		
-		// cache sprite frames and textures
-		batchNode = [CCSpriteBatchNode batchNodeWithFile:@"PatatoneItems.png"];
-		[self addChild:batchNode];
-		[[CCSpriteFrameCache sharedSpriteFrameCache] addSpriteFramesWithFile:@"PatatoneItems.plist"];
+		// load themes from XML
+		inventory = [[Inventory alloc] initWithLayerDelegate:self];
+		CCLOG(@"inventory loaded");
 		
-		// load data from XML
-		inventory = [[XmlParser loadData] retain];
+		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
-		// ask director the the window size
-		CGSize winSize = [[CCDirector sharedDirector] winSize];
-	
-		// set background
-		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
-        background = [inventory.backgrounds objectAtIndex:0];
-		// TODO: setup correct position
-        background.anchorPoint = ccp(0,0);
-        [self addChild:background];
-        [CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
-		
-		// set items
-		int i = 0;
-		for(Item* item in inventory.items) {
-            // TODO: place into a grid
-            float offsetFraction = ((float)(i+1))/(inventory.items.count+1);
-            item.position = ccp(winSize.width * offsetFraction, winSize.height/2);
-            
-			[self addChild:item];
-			[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
-			i++;
-        }     		
-		
-		// touch manager
-		[[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
+		self.isTouchEnabled = YES;	
 	}
 	return self;
 }
 
-// on "dealloc" you need to release all your retained objects
+- (void) setThemeBatchNode:(CCSpriteBatchNode*)node {
+	itemsNode = node;
+	[self addChild:itemsNode];
+	CCLOG(@"theme sprites loaded");
+}
+
+- (void) setCharactersBatchNode:(CCSpriteBatchNode*)node {
+	charactersNode = node;
+	[self addChild:charactersNode];
+	CCLOG(@"character sprites loaded");
+}
+
+- (void) setBackground:(CCSprite *)sprite {
+	background = sprite;
+	background.anchorPoint = CGPointZero;
+	[self addChild:background];
+	CCLOG(@"background set");
+}
+
+- (void) setCharacter:(Item*)item {
+	character = item;
+	character.anchorPoint = ccp(0.5, 0.5);
+	[self addChild:character];
+	CCLOG(@"character set");
+}
+
+- (void) setItems:(NSArray *)items {
+	for (Item* item in items) {
+		[self addChild:item];
+		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
+	}
+}
+
+- (void) orderItems {
+	for (Item* item in inventory.theme.items) {
+		[item stopAllActions];
+		CCMoveTo* move = [CCMoveTo actionWithDuration:0.2 position:item.initialPosition];
+		CCSequence* seq = [CCSequence actions:move, nil];
+		[item runAction:seq];
+	}
+}
+
+- (void)registerWithTouchDispatcher {
+    [[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
+}
+
 - (void) dealloc {
-	// in case you have something to dealloc, do it in this method
-	// in this particular example nothing needs to be released.
-	// cocos2d will automatically release all the children (Label)
 	[inventory release];
 	inventory = nil;
-	
-	// don't forget to call "super dealloc"
 	[super dealloc];
 }
 
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
     Item* newSprite = nil;
-    for (Item* sprite in inventory.items) {
+    for (Item* sprite in inventory.theme.items) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;
         }
     }
+	
+	// TODO: make the character speak!
+	
+	if (newSprite != nil)
+		[[SimpleAudioEngine sharedEngine] playEffect:newSprite.soundfile];
 	
     if (newSprite != selSprite) {
         [selSprite stopAllActions];
@@ -110,7 +132,6 @@
 			CCRotateTo* rotRight = [CCRotateBy actionWithDuration:0.1 angle:4.0];
 			CCSequence* rotSeq = [CCSequence actions:rotLeft, rotCenter, rotRight, rotCenter, nil];
 			[newSprite runAction:[CCRepeatForever actionWithAction:rotSeq]];     
-			[[SimpleAudioEngine sharedEngine] playEffect:newSprite.soundfile];
 		}
         selSprite = newSprite;
     }
@@ -118,11 +139,12 @@
 
 - (BOOL) ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
-    [self selectSpriteForTouch:touchLocation];      
+    [self selectSpriteForTouch:touchLocation]; 
+	//NSLog(@"pos: x = %f\t y = %f", selSprite.position.x, selSprite.position.y);
     return TRUE;    
 }
 
-- (void)panForTranslation:(CGPoint)translation {    
+- (void) panForTranslation:(CGPoint)translation {    
     if (selSprite) {
         CGPoint newPos = ccpAdd(selSprite.position, translation);
         selSprite.position = newPos;
