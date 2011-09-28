@@ -8,16 +8,15 @@
 
 #import "MainMenuViewController.h"
 #import "RootViewController.h"
+#import "AboutViewController.h"
 
 @implementation MainMenuViewController
 
 @synthesize rootViewController;
+@synthesize aboutViewController;
 
-- (void) displayRootViewController {
-	if (self.rootViewController == nil) {
-		self.rootViewController = [[[RootViewController alloc] initWithNibName:nil bundle:nil] autorelease];
-	}
-	[self.navigationController pushViewController:rootViewController animated:YES];
+- (void) showViewController:(UIViewController*)controller {
+	[self.navigationController pushViewController:controller animated:YES];
 }
 
 - (IBAction) howtoTapped:(id)sender {
@@ -25,7 +24,10 @@
 }
 
 - (IBAction) playTapped:(id)sender {
-	[self displayRootViewController];
+	if (self.rootViewController == nil) {
+		self.rootViewController = [[[RootViewController alloc] initWithNibName:nil bundle:nil] autorelease];
+	}
+	[self showViewController:rootViewController];
 }
 
 - (IBAction) changeThemeTapped:(id)sender {
@@ -37,7 +39,10 @@
 }
 
 - (IBAction) aboutTapped:(id)sender {
-	NSLog(@"aboutTapped");
+	if (self.aboutViewController == nil) {
+		self.aboutViewController = [[[AboutViewController alloc] initWithNibName:nil bundle:nil] autorelease];
+	}
+	[self showViewController:aboutViewController];
 }
 
 - (IBAction) galleryTapped:(id)sender {
@@ -64,6 +69,8 @@
 - (void)dealloc {
 	[rootViewController release];
 	self.rootViewController = nil;
+	[aboutViewController release];
+	self.aboutViewController = nil;
 	
     [super dealloc];
 }

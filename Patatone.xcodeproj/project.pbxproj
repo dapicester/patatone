@@ -49,6 +49,8 @@
 		50F414F01069373D002A0D5E /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414EC1069373D002A0D5E /* Default.png */; };
 		50F414F11069373D002A0D5E /* fps_images.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414ED1069373D002A0D5E /* fps_images.png */; };
 		50F414F21069373D002A0D5E /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414EE1069373D002A0D5E /* Icon.png */; };
+		5200D1F81432BAB800E33E2B /* AboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5200D1F61432BAB800E33E2B /* AboutViewController.m */; };
+		5200D1F91432BAB800E33E2B /* AboutViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5200D1F71432BAB800E33E2B /* AboutViewController.xib */; };
 		5203A3C4143176840056B6C6 /* characters.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3BF143176840056B6C6 /* characters.plist */; };
 		5203A3C5143176840056B6C6 /* characters.png in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C0143176840056B6C6 /* characters.png */; };
 		5203A3C6143176840056B6C6 /* default-items.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C1143176840056B6C6 /* default-items.plist */; };
@@ -357,6 +359,9 @@
 		50F414ED1069373D002A0D5E /* fps_images.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fps_images.png; sourceTree = "<group>"; };
 		50F414EE1069373D002A0D5E /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
 		50F414EF1069373D002A0D5E /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5200D1F51432BAB800E33E2B /* AboutViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutViewController.h; sourceTree = "<group>"; };
+		5200D1F61432BAB800E33E2B /* AboutViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AboutViewController.m; sourceTree = "<group>"; };
+		5200D1F71432BAB800E33E2B /* AboutViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AboutViewController.xib; sourceTree = "<group>"; };
 		5203A3BF143176840056B6C6 /* characters.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = characters.plist; sourceTree = "<group>"; };
 		5203A3C0143176840056B6C6 /* characters.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = characters.png; sourceTree = "<group>"; };
 		5203A3C1143176840056B6C6 /* default-items.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "default-items.plist"; sourceTree = "<group>"; };
@@ -720,6 +725,9 @@
 				5294E36714309F350094C197 /* MainMenuViewController.h */,
 				5294E36814309F350094C197 /* MainMenuViewController.m */,
 				5294E36914309F350094C197 /* MainMenuViewController.xib */,
+				5200D1F51432BAB800E33E2B /* AboutViewController.h */,
+				5200D1F61432BAB800E33E2B /* AboutViewController.m */,
+				5200D1F71432BAB800E33E2B /* AboutViewController.xib */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -1361,6 +1369,7 @@
 				5203A3C6143176840056B6C6 /* default-items.plist in Resources */,
 				5203A3C7143176840056B6C6 /* default-items.png in Resources */,
 				5203A3C8143176840056B6C6 /* default.xml in Resources */,
+				5200D1F91432BAB800E33E2B /* AboutViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1397,6 +1406,7 @@
 				5294E36A14309F350094C197 /* MainMenuViewController.m in Sources */,
 				5203A3E914317C630056B6C6 /* XmlParser+GDataXML.m in Sources */,
 				52DA39A11431AB800053AA42 /* SpriteSheetLoader.m in Sources */,
+				5200D1F81432BAB800E33E2B /* AboutViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

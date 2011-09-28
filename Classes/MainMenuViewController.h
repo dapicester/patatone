@@ -9,11 +9,14 @@
 #import <UIKit/UIKit.h>
 
 @class RootViewController;
+@class AboutViewController;
 
 @interface MainMenuViewController : UIViewController {
 	RootViewController* rootViewController;
+	AboutViewController* aboutViewController;
 }
 @property (nonatomic, retain) RootViewController* rootViewController;
+@property (nonatomic, retain) AboutViewController* aboutViewController;
 
 - (IBAction) howtoTapped:(id)sender;
 - (IBAction) playTapped:(id)sender;
