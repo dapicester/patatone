@@ -15,6 +15,11 @@
 }
 @property (nonatomic, retain) RootViewController* rootViewController;
 
+- (IBAction) howtoTapped:(id)sender;
 - (IBAction) playTapped:(id)sender;
+- (IBAction) changeThemeTapped:(id)sender;
+- (IBAction) settingsTapped:(id)sender;
+- (IBAction) aboutTapped:(id)sender;
+- (IBAction) galleryTapped:(id)sender;
 
 @end

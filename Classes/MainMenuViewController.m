@@ -20,8 +20,28 @@
 	[self.navigationController pushViewController:rootViewController animated:YES];
 }
 
+- (IBAction) howtoTapped:(id)sender {
+	NSLog(@"howtoTapped");
+}
+
 - (IBAction) playTapped:(id)sender {
 	[self displayRootViewController];
+}
+
+- (IBAction) changeThemeTapped:(id)sender {
+	NSLog(@"changeThemeTapped");
+}
+
+- (IBAction) settingsTapped:(id)sender {
+	NSLog(@"settingsTapped");
+}
+
+- (IBAction) aboutTapped:(id)sender {
+	NSLog(@"aboutTapped");
+}
+
+- (IBAction) galleryTapped:(id)sender {
+	NSLog(@"galleryTapped");
 }
 
 - (void) viewWillAppear:(BOOL)animated {
