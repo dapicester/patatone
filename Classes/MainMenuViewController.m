@@ -9,11 +9,13 @@
 #import "MainMenuViewController.h"
 #import "RootViewController.h"
 #import "AboutViewController.h"
+#import "SettingsViewController.h"
 
 @implementation MainMenuViewController
 
 @synthesize rootViewController;
 @synthesize aboutViewController;
+@synthesize settingsViewController;
 
 - (void) showViewController:(UIViewController*)controller {
 	[self.navigationController pushViewController:controller animated:YES];
@@ -35,7 +37,10 @@
 }
 
 - (IBAction) settingsTapped:(id)sender {
-	NSLog(@"settingsTapped");
+	if (self.settingsViewController == nil) {
+		self.settingsViewController = [[[SettingsViewController alloc] initWithNibName:nil bundle:nil] autorelease];
+	}
+	[self showViewController:settingsViewController];
 }
 
 - (IBAction) aboutTapped:(id)sender {

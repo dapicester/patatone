@@ -10,7 +10,7 @@
 
 #import "PatatoneAppDelegate.h"
 #import "GameConfig.h"
-#import "SimpleAudioEngine.h"
+#import "AudioEngineHelper.h"
 
 @implementation PatatoneAppDelegate
 
@@ -77,7 +77,8 @@
 	[window makeKeyAndVisible];
 	
 	// init sound system
-	[SimpleAudioEngine sharedEngine];
+	[AudioEngineHelper initialize];
+	[AudioEngineHelper startBackgroundMusic];
 	
 	// Default texture format for PNG/BMP/TIFF/JPEG/GIF images
 	// It can be RGBA8888, RGBA4444, RGB5_A1, RGB565
