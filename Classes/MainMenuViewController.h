@@ -12,6 +12,7 @@
 @class AboutViewController;
 @class HelpViewController;
 @class SettingsViewController;
+@class GalleryViewController;
 #ifndef DEMO
 @class ChangeThemeViewController;
 #endif
@@ -21,8 +22,9 @@
 	AboutViewController* aboutViewController;
 	HelpViewController* helpViewController;
 	SettingsViewController* settingsViewController;
+	GalleryViewController* galleryViewController;
 #ifndef DEMO
-	ChangeThemeViewController* changeThemeViewController
+	ChangeThemeViewController* changeThemeViewController;
 #endif
 }
 
@@ -30,8 +32,9 @@
 @property (nonatomic, retain) AboutViewController* aboutViewController;
 @property (nonatomic, retain) HelpViewController* helpViewController;
 @property (nonatomic, retain) SettingsViewController* settingsViewController;
+@property (nonatomic, retain) GalleryViewController* galleryViewController;
 #ifndef DEMO
-@property (nonatomic, retain) ChangeThemeViewController* changeThemeViewController
+@property (nonatomic, retain) ChangeThemeViewController* changeThemeViewController;
 #endif
 
 - (IBAction) howtoTapped:(id)sender;
