@@ -9,6 +9,7 @@
   * check button for enabling/disabling sounds/music	DONE
   * artwork
 - add more items and sound
+- fade out/in music on application quit/resume
 - use sprite sheets					DONE
 - use XML for audio and image resources			DONE
 - add LICENSE file					DONE
