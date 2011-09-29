@@ -14,6 +14,9 @@
 - add LICENSE file					DONE
 - support themes (demo has only one theme)		DONE
 - refactor loading themes				DONE
-- photo gallery screen
+- photo gallery screen artwork
 - save pictures in photo gallery within the app
+- localization
+  * it
+  * zh
 - document definition and namespace for XML theme files

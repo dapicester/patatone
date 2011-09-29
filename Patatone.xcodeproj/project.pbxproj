@@ -416,7 +416,7 @@
 		529DBE0B14342AEB0072B737 /* GalleryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GalleryViewController.m; sourceTree = "<group>"; };
 		529DBE0C14342AEB0072B737 /* GalleryViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GalleryViewController.xib; sourceTree = "<group>"; };
 		52AD72D8142CC34400D9A58C /* UnitTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
-		52AD72D9142CC34400D9A58C /* UnitTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "UnitTests-Info.plist"; sourceTree = "<group>"; };
+		52AD72D9142CC34400D9A58C /* UnitTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "UnitTests-Info.plist"; path = "../UnitTests-Info.plist"; sourceTree = "<group>"; };
 		52AD72DF142CC37D00D9A58C /* ear.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ear.wav; sourceTree = "<group>"; };
 		52AD72E0142CC37D00D9A58C /* earring.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = earring.wav; sourceTree = "<group>"; };
 		52AD72E1142CC37D00D9A58C /* eye.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = eye.wav; sourceTree = "<group>"; };
@@ -706,7 +706,6 @@
 				29B97323FDCFA39411CA2CEA /* Frameworks */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
 				527C8FE91428A1A300A41D4A /* TODO */,
-				52AD72D9142CC34400D9A58C /* UnitTests-Info.plist */,
 			);
 			name = CustomTemplate;
 			sourceTree = "<group>";
@@ -853,6 +852,7 @@
 				50F414ED1069373D002A0D5E /* fps_images.png */,
 				50F414EE1069373D002A0D5E /* Icon.png */,
 				50F414EF1069373D002A0D5E /* Info.plist */,
+				52AD72D9142CC34400D9A58C /* UnitTests-Info.plist */,
 				5213C1701429BC050066A32B /* Themes.xml */,
 			);
 			path = Resources;
