@@ -9,12 +9,14 @@
 #import "MainMenuViewController.h"
 #import "RootViewController.h"
 #import "AboutViewController.h"
+#import "HelpViewController.h"
 #import "SettingsViewController.h"
 
 @implementation MainMenuViewController
 
 @synthesize rootViewController;
 @synthesize aboutViewController;
+@synthesize helpViewController;
 @synthesize settingsViewController;
 
 - (void) showViewController:(UIViewController*)controller {
@@ -22,7 +24,10 @@
 }
 
 - (IBAction) howtoTapped:(id)sender {
-	NSLog(@"howtoTapped");
+	if (self.helpViewController == nil) {
+		self.helpViewController = [[HelpViewController new] autorelease];
+	}
+	[self showViewController:helpViewController];
 }
 
 - (IBAction) playTapped:(id)sender {
@@ -76,6 +81,10 @@
 	self.rootViewController = nil;
 	[aboutViewController release];
 	self.aboutViewController = nil;
+	[helpViewController release];
+	self.helpViewController = nil;
+	[settingsViewController release];
+	self.helpViewController = nil;
 	
     [super dealloc];
 }

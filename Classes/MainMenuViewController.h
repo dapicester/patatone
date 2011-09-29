@@ -10,15 +10,19 @@
 
 @class RootViewController;
 @class AboutViewController;
+@class HelpViewController;
 @class SettingsViewController;
 
 @interface MainMenuViewController : UIViewController {
 	RootViewController* rootViewController;
 	AboutViewController* aboutViewController;
+	HelpViewController* helpViewController;
 	SettingsViewController* settingsViewController;
 }
+
 @property (nonatomic, retain) RootViewController* rootViewController;
 @property (nonatomic, retain) AboutViewController* aboutViewController;
+@property (nonatomic, retain) HelpViewController* helpViewController;
 @property (nonatomic, retain) SettingsViewController* settingsViewController;
 
 - (IBAction) howtoTapped:(id)sender;
