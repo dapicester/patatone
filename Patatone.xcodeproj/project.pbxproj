@@ -82,6 +82,8 @@
 		529DBDF01434276B0072B737 /* ChangeThemeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */; };
 		529DBE0D14342AEB0072B737 /* GalleryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBE0B14342AEB0072B737 /* GalleryViewController.m */; };
 		529DBE0E14342AEB0072B737 /* GalleryViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 529DBE0C14342AEB0072B737 /* GalleryViewController.xib */; };
+		529DBE73143469400072B737 /* AWScreenshot.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBE72143469400072B737 /* AWScreenshot.m */; };
+		529DBEED1434846B0072B737 /* SaveImageHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBEEC1434846B0072B737 /* SaveImageHelper.m */; };
 		52AD72ED142CC37D00D9A58C /* ear.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72DF142CC37D00D9A58C /* ear.wav */; };
 		52AD72EE142CC37D00D9A58C /* earring.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72E0142CC37D00D9A58C /* earring.wav */; };
 		52AD72EF142CC37D00D9A58C /* eye.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72E1142CC37D00D9A58C /* eye.wav */; };
@@ -415,6 +417,10 @@
 		529DBE0A14342AEB0072B737 /* GalleryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GalleryViewController.h; sourceTree = "<group>"; };
 		529DBE0B14342AEB0072B737 /* GalleryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GalleryViewController.m; sourceTree = "<group>"; };
 		529DBE0C14342AEB0072B737 /* GalleryViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GalleryViewController.xib; sourceTree = "<group>"; };
+		529DBE71143469400072B737 /* AWScreenshot.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AWScreenshot.h; sourceTree = "<group>"; };
+		529DBE72143469400072B737 /* AWScreenshot.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AWScreenshot.m; sourceTree = "<group>"; };
+		529DBEEB1434846B0072B737 /* SaveImageHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SaveImageHelper.h; sourceTree = "<group>"; };
+		529DBEEC1434846B0072B737 /* SaveImageHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SaveImageHelper.m; sourceTree = "<group>"; };
 		52AD72D8142CC34400D9A58C /* UnitTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
 		52AD72D9142CC34400D9A58C /* UnitTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "UnitTests-Info.plist"; path = "../UnitTests-Info.plist"; sourceTree = "<group>"; };
 		52AD72DF142CC37D00D9A58C /* ear.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ear.wav; sourceTree = "<group>"; };
@@ -713,6 +719,8 @@
 		29B97315FDCFA39411CA2CEA /* Other Sources */ = {
 			isa = PBXGroup;
 			children = (
+				529DBE71143469400072B737 /* AWScreenshot.h */,
+				529DBE72143469400072B737 /* AWScreenshot.m */,
 				5213C1DF1429C36D0066A32B /* GDataXMLNode.h */,
 				5213C1E01429C3890066A32B /* GDataXMLNode.m */,
 				1F3B9A820EF2151B00286867 /* Patatone_Prefix.pch */,
@@ -771,6 +779,8 @@
 				529DBE0A14342AEB0072B737 /* GalleryViewController.h */,
 				529DBE0B14342AEB0072B737 /* GalleryViewController.m */,
 				529DBE0C14342AEB0072B737 /* GalleryViewController.xib */,
+				529DBEEB1434846B0072B737 /* SaveImageHelper.h */,
+				529DBEEC1434846B0072B737 /* SaveImageHelper.m */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -1463,6 +1473,8 @@
 				529DBD3B14341F020072B737 /* MenuViewController.m in Sources */,
 				529DBDEF1434276B0072B737 /* ChangeThemeViewController.m in Sources */,
 				529DBE0D14342AEB0072B737 /* GalleryViewController.m in Sources */,
+				529DBE73143469400072B737 /* AWScreenshot.m in Sources */,
+				529DBEED1434846B0072B737 /* SaveImageHelper.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

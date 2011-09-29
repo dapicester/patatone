@@ -60,7 +60,6 @@
 										  otherButtonTitles:nil];
 	[alert show];
 	[alert release];
-	return;
 #endif
 }
 
