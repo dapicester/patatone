@@ -78,6 +78,8 @@
 		529DBD2814341CAE0072B737 /* HelpViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBD2614341CAE0072B737 /* HelpViewController.m */; };
 		529DBD2914341CAE0072B737 /* HelpViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 529DBD2714341CAE0072B737 /* HelpViewController.xib */; };
 		529DBD3B14341F020072B737 /* MenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBD3914341F020072B737 /* MenuViewController.m */; };
+		529DBDEF1434276B0072B737 /* ChangeThemeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBDED1434276B0072B737 /* ChangeThemeViewController.m */; };
+		529DBDF01434276B0072B737 /* ChangeThemeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */; };
 		52AD72ED142CC37D00D9A58C /* ear.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72DF142CC37D00D9A58C /* ear.wav */; };
 		52AD72EE142CC37D00D9A58C /* earring.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72E0142CC37D00D9A58C /* earring.wav */; };
 		52AD72EF142CC37D00D9A58C /* eye.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72E1142CC37D00D9A58C /* eye.wav */; };
@@ -405,6 +407,9 @@
 		529DBD2714341CAE0072B737 /* HelpViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HelpViewController.xib; sourceTree = "<group>"; };
 		529DBD3814341F020072B737 /* MenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MenuViewController.h; sourceTree = "<group>"; };
 		529DBD3914341F020072B737 /* MenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuViewController.m; sourceTree = "<group>"; };
+		529DBDEC1434276B0072B737 /* ChangeThemeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ChangeThemeViewController.h; sourceTree = "<group>"; };
+		529DBDED1434276B0072B737 /* ChangeThemeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ChangeThemeViewController.m; sourceTree = "<group>"; };
+		529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChangeThemeViewController.xib; sourceTree = "<group>"; };
 		52AD72D8142CC34400D9A58C /* UnitTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
 		52AD72D9142CC34400D9A58C /* UnitTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "UnitTests-Info.plist"; sourceTree = "<group>"; };
 		52AD72DF142CC37D00D9A58C /* ear.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ear.wav; sourceTree = "<group>"; };
@@ -756,6 +761,9 @@
 				529DBD2514341CAE0072B737 /* HelpViewController.h */,
 				529DBD2614341CAE0072B737 /* HelpViewController.m */,
 				529DBD2714341CAE0072B737 /* HelpViewController.xib */,
+				529DBDEC1434276B0072B737 /* ChangeThemeViewController.h */,
+				529DBDED1434276B0072B737 /* ChangeThemeViewController.m */,
+				529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -1402,6 +1410,7 @@
 				5200D2301432BF3300E33E2B /* SettingsViewController.xib in Resources */,
 				529DBD0A143419A20072B737 /* music.mp3 in Resources */,
 				529DBD2914341CAE0072B737 /* HelpViewController.xib in Resources */,
+				529DBDF01434276B0072B737 /* ChangeThemeViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1443,6 +1452,7 @@
 				529DBCD8143415BC0072B737 /* AudioEngineHelper.m in Sources */,
 				529DBD2814341CAE0072B737 /* HelpViewController.m in Sources */,
 				529DBD3B14341F020072B737 /* MenuViewController.m in Sources */,
+				529DBDEF1434276B0072B737 /* ChangeThemeViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

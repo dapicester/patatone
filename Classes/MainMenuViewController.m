@@ -18,6 +18,9 @@
 @synthesize aboutViewController;
 @synthesize helpViewController;
 @synthesize settingsViewController;
+#ifndef DEMO
+@synthesize changeThemeViewController;
+#endif
 
 - (void) showViewController:(UIViewController*)controller {
 	[self.navigationController pushViewController:controller animated:YES];
@@ -38,7 +41,22 @@
 }
 
 - (IBAction) changeThemeTapped:(id)sender {
-	NSLog(@"changeThemeTapped");
+#ifndef DEMO
+	if (self.changeThemeViewController == nil) {
+		self.changeThemeViewController = [[[ChangeThemeViewController alloc] initWithNibName:nil bundle:nil] autorelease];
+	}
+	[self showViewController:changeThemeViewController];
+#else
+	// TODO: display message and eventually allow to buy full version
+	UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"DEMO Version", @"")
+													message:NSLocalizedString(@"Themes are available in the full version.", @"") 
+												   delegate:self 
+										  cancelButtonTitle:NSLocalizedString(@"OK", @"")
+										  otherButtonTitles:nil];
+	[alert show];
+	[alert release];
+	return;
+#endif
 }
 
 - (IBAction) settingsTapped:(id)sender {
@@ -59,6 +77,15 @@
 	NSLog(@"galleryTapped");
 }
 
+- (void) viewWillAppear:(BOOL)animated {
+	[self.navigationController setNavigationBarHidden:YES animated:animated];
+	[super viewWillAppear:animated];
+}
+
+- (BOOL) shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
+    return UIInterfaceOrientationIsLandscape(interfaceOrientation);
+}
+
 - (void)dealloc {
 	[rootViewController release];
 	self.rootViewController = nil;
@@ -68,7 +95,10 @@
 	self.helpViewController = nil;
 	[settingsViewController release];
 	self.helpViewController = nil;
-	
+#ifndef DEMO
+	[changeThemeViewController release];
+	self.changeThemeViewController = nil;
+#endif
     [super dealloc];
 }
 
