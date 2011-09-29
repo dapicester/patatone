@@ -1,11 +1,14 @@
 - build setup for iPad target 				DONE
 - layout items and background
-  (potato background image, fancy labels, and grid)
+  (potato background image, fancy labels, and grid)     DONE
 - splash screen
+  * artwork						
 - about screen
+  * artwork
 - help screen
 - settings screen
-  check button for enabling/disabling sounds/music
+  * check button for enabling/disabling sounds/music	DONE
+  * artwork
 - add more items and sound
 - use sprite sheets					DONE
 - use XML for audio and image resources			DONE
