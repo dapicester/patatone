@@ -6,9 +6,9 @@
 //  Copyright 2011 Paolo D'Apice. All rights reserved.
 //
 
-#import <UIKit/UIKit.h>
+#import "MenuViewController.h"
 
-@interface SettingsViewController : UIViewController {
+@interface SettingsViewController : MenuViewController {
 	IBOutlet UISwitch* soundSwitch;
 	IBOutlet UISwitch* musicSwitch;
 	IBOutlet UISlider* volumeSlider;

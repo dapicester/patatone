@@ -6,14 +6,14 @@
 //  Copyright 2011 Paolo D'Apice. All rights reserved.
 //
 
-#import <UIKit/UIKit.h>
+#import "MenuViewController.h"
 
 @class RootViewController;
 @class AboutViewController;
 @class HelpViewController;
 @class SettingsViewController;
 
-@interface MainMenuViewController : UIViewController {
+@interface MainMenuViewController : MenuViewController {
 	RootViewController* rootViewController;
 	AboutViewController* aboutViewController;
 	HelpViewController* helpViewController;

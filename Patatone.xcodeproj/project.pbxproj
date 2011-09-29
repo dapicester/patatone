@@ -77,6 +77,7 @@
 		529DBD0A143419A20072B737 /* music.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 529DBD09143419A20072B737 /* music.mp3 */; };
 		529DBD2814341CAE0072B737 /* HelpViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBD2614341CAE0072B737 /* HelpViewController.m */; };
 		529DBD2914341CAE0072B737 /* HelpViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 529DBD2714341CAE0072B737 /* HelpViewController.xib */; };
+		529DBD3B14341F020072B737 /* MenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBD3914341F020072B737 /* MenuViewController.m */; };
 		52AD72ED142CC37D00D9A58C /* ear.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72DF142CC37D00D9A58C /* ear.wav */; };
 		52AD72EE142CC37D00D9A58C /* earring.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72E0142CC37D00D9A58C /* earring.wav */; };
 		52AD72EF142CC37D00D9A58C /* eye.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72E1142CC37D00D9A58C /* eye.wav */; };
@@ -402,6 +403,8 @@
 		529DBD2514341CAE0072B737 /* HelpViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HelpViewController.h; sourceTree = "<group>"; };
 		529DBD2614341CAE0072B737 /* HelpViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HelpViewController.m; sourceTree = "<group>"; };
 		529DBD2714341CAE0072B737 /* HelpViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HelpViewController.xib; sourceTree = "<group>"; };
+		529DBD3814341F020072B737 /* MenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MenuViewController.h; sourceTree = "<group>"; };
+		529DBD3914341F020072B737 /* MenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuViewController.m; sourceTree = "<group>"; };
 		52AD72D8142CC34400D9A58C /* UnitTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
 		52AD72D9142CC34400D9A58C /* UnitTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "UnitTests-Info.plist"; sourceTree = "<group>"; };
 		52AD72DF142CC37D00D9A58C /* ear.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ear.wav; sourceTree = "<group>"; };
@@ -739,6 +742,8 @@
 				521EE3B6143017BD00BDCCC7 /* CCSprite+Extras.h */,
 				521EE3B7143017BD00BDCCC7 /* CCSprite+Extras.m */,
 				52B3026114306A15006D369E /* MainWindow.xib */,
+				529DBD3814341F020072B737 /* MenuViewController.h */,
+				529DBD3914341F020072B737 /* MenuViewController.m */,
 				5294E36714309F350094C197 /* MainMenuViewController.h */,
 				5294E36814309F350094C197 /* MainMenuViewController.m */,
 				5294E36914309F350094C197 /* MainMenuViewController.xib */,
@@ -1437,6 +1442,7 @@
 				5200D22F1432BF3300E33E2B /* SettingsViewController.m in Sources */,
 				529DBCD8143415BC0072B737 /* AudioEngineHelper.m in Sources */,
 				529DBD2814341CAE0072B737 /* HelpViewController.m in Sources */,
+				529DBD3B14341F020072B737 /* MenuViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
