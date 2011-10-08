@@ -80,8 +80,6 @@
 		529DBD3B14341F020072B737 /* MenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBD3914341F020072B737 /* MenuViewController.m */; };
 		529DBDEF1434276B0072B737 /* ChangeThemeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBDED1434276B0072B737 /* ChangeThemeViewController.m */; };
 		529DBDF01434276B0072B737 /* ChangeThemeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */; };
-		529DBE0D14342AEB0072B737 /* GalleryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBE0B14342AEB0072B737 /* GalleryViewController.m */; };
-		529DBE0E14342AEB0072B737 /* GalleryViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 529DBE0C14342AEB0072B737 /* GalleryViewController.xib */; };
 		529DBE73143469400072B737 /* AWScreenshot.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBE72143469400072B737 /* AWScreenshot.m */; };
 		529DBEED1434846B0072B737 /* SaveImageHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBEEC1434846B0072B737 /* SaveImageHelper.m */; };
 		52AD72ED142CC37D00D9A58C /* ear.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52AD72DF142CC37D00D9A58C /* ear.wav */; };
@@ -414,9 +412,6 @@
 		529DBDEC1434276B0072B737 /* ChangeThemeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ChangeThemeViewController.h; sourceTree = "<group>"; };
 		529DBDED1434276B0072B737 /* ChangeThemeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ChangeThemeViewController.m; sourceTree = "<group>"; };
 		529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChangeThemeViewController.xib; sourceTree = "<group>"; };
-		529DBE0A14342AEB0072B737 /* GalleryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GalleryViewController.h; sourceTree = "<group>"; };
-		529DBE0B14342AEB0072B737 /* GalleryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GalleryViewController.m; sourceTree = "<group>"; };
-		529DBE0C14342AEB0072B737 /* GalleryViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GalleryViewController.xib; sourceTree = "<group>"; };
 		529DBE71143469400072B737 /* AWScreenshot.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AWScreenshot.h; sourceTree = "<group>"; };
 		529DBE72143469400072B737 /* AWScreenshot.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AWScreenshot.m; sourceTree = "<group>"; };
 		529DBEEB1434846B0072B737 /* SaveImageHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SaveImageHelper.h; sourceTree = "<group>"; };
@@ -776,9 +771,6 @@
 				529DBDEC1434276B0072B737 /* ChangeThemeViewController.h */,
 				529DBDED1434276B0072B737 /* ChangeThemeViewController.m */,
 				529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */,
-				529DBE0A14342AEB0072B737 /* GalleryViewController.h */,
-				529DBE0B14342AEB0072B737 /* GalleryViewController.m */,
-				529DBE0C14342AEB0072B737 /* GalleryViewController.xib */,
 				529DBEEB1434846B0072B737 /* SaveImageHelper.h */,
 				529DBEEC1434846B0072B737 /* SaveImageHelper.m */,
 			);
@@ -1429,7 +1421,6 @@
 				529DBD0A143419A20072B737 /* music.mp3 in Resources */,
 				529DBD2914341CAE0072B737 /* HelpViewController.xib in Resources */,
 				529DBDF01434276B0072B737 /* ChangeThemeViewController.xib in Resources */,
-				529DBE0E14342AEB0072B737 /* GalleryViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1472,7 +1463,6 @@
 				529DBD2814341CAE0072B737 /* HelpViewController.m in Sources */,
 				529DBD3B14341F020072B737 /* MenuViewController.m in Sources */,
 				529DBDEF1434276B0072B737 /* ChangeThemeViewController.m in Sources */,
-				529DBE0D14342AEB0072B737 /* GalleryViewController.m in Sources */,
 				529DBE73143469400072B737 /* AWScreenshot.m in Sources */,
 				529DBEED1434846B0072B737 /* SaveImageHelper.m in Sources */,
 			);

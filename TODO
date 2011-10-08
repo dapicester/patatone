@@ -14,8 +14,8 @@
 - add LICENSE file					DONE
 - support themes (demo has only one theme)		DONE
 - refactor loading themes				DONE
-- photo gallery screen artwork
-- save pictures in photo gallery within the app
+- photo gallery 					NO (using photo roll)
+- save pictures in photo gallery within the app		NO (idem)
 - localization
   * it
   * zh
