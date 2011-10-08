@@ -18,9 +18,11 @@
 }
 
 - (BOOL) shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
+	// only landscape orientation is supported
     return UIInterfaceOrientationIsLandscape(interfaceOrientation);
 }
 
+/*
 - (void) didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
 }
@@ -32,5 +34,6 @@
 - (void) dealloc {
     [super dealloc];
 }
+ */
 
 @end

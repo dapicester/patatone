@@ -11,6 +11,7 @@
 @interface PatatoneAppDelegate : NSObject <UIApplicationDelegate> {
 	UIWindow* window;
 }
+
 @property (nonatomic, retain) IBOutlet UIWindow* window;
 
 @end
