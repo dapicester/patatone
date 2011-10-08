@@ -56,7 +56,18 @@
 }
 					  
 - (IBAction) photoTapped:(id)sender {
+#ifndef LITE_VERSION
 	[SaveImageHelper saveScreenshot];
+#else
+	// TODO: display message and eventually allow to buy full version
+	UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Lite Version", @"")
+													message:NSLocalizedString(@"Saving photos is available in the full version only.", @"") 
+												   delegate:self 
+										  cancelButtonTitle:NSLocalizedString(@"OK", @"")
+										  otherButtonTitles:nil];
+	[alert show];
+	[alert release];
+#endif
 }
 
 // Override to allow orientations other than the default portrait orientation.

@@ -12,7 +12,7 @@
 @class AboutViewController;
 @class HelpViewController;
 @class SettingsViewController;
-#ifndef DEMO
+#ifndef LITE_VERSION
 @class ChangeThemeViewController;
 #endif
 
@@ -21,7 +21,7 @@
 	AboutViewController* aboutViewController;
 	HelpViewController* helpViewController;
 	SettingsViewController* settingsViewController;
-#ifndef DEMO
+#ifndef LITE_VERSION
 	ChangeThemeViewController* changeThemeViewController;
 #endif
 }
@@ -30,7 +30,7 @@
 @property (nonatomic, retain) AboutViewController* aboutViewController;
 @property (nonatomic, retain) HelpViewController* helpViewController;
 @property (nonatomic, retain) SettingsViewController* settingsViewController;
-#ifndef DEMO
+#ifndef LITE_VERSION
 @property (nonatomic, retain) ChangeThemeViewController* changeThemeViewController;
 #endif
 

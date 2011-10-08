@@ -38,10 +38,10 @@
 }
 
 - (void) applicationDidFinishLaunching:(UIApplication*)application {
-#ifdef DEMO
-	NSLog(@"Demo Build");
+#ifdef LITE_VERSION
+	NSLog(@"Lite Version Build");
 #else 
-	NSLog(@"Full Build");
+	NSLog(@"Full Version Build");
 #endif
 	
 	// Try to use CADisplayLink director

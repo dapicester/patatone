@@ -11,7 +11,7 @@
 #import "AboutViewController.h"
 #import "HelpViewController.h"
 #import "SettingsViewController.h"
-#ifndef DEMO
+#ifndef LITE_VERSION
 #import "ChangeThemeViewController.h"
 #endif
 
@@ -21,7 +21,7 @@
 @synthesize aboutViewController;
 @synthesize helpViewController;
 @synthesize settingsViewController;
-#ifndef DEMO
+#ifndef LITE_VERSION
 @synthesize changeThemeViewController;
 #endif
 
@@ -44,15 +44,15 @@
 }
 
 - (IBAction) changeThemeTapped:(id)sender {
-#ifndef DEMO
+#ifndef LITE_VERSION
 	if (self.changeThemeViewController == nil) {
 		self.changeThemeViewController = [[[ChangeThemeViewController alloc] initWithNibName:nil bundle:nil] autorelease];
 	}
 	[self showViewController:changeThemeViewController];
 #else
 	// TODO: display message and eventually allow to buy full version
-	UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"DEMO Version", @"")
-													message:NSLocalizedString(@"Themes are available in the full version.", @"") 
+	UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Lite Version", @"")
+													message:NSLocalizedString(@"Themes are available in the full version only.", @"") 
 												   delegate:self 
 										  cancelButtonTitle:NSLocalizedString(@"OK", @"")
 										  otherButtonTitles:nil];
@@ -93,7 +93,7 @@
 	self.helpViewController = nil;
 	[settingsViewController release];
 	self.helpViewController = nil;
-#ifndef DEMO
+#ifndef LITE_VERSION
 	[changeThemeViewController release];
 	self.changeThemeViewController = nil;
 #endif
