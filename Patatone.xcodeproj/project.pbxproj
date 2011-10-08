@@ -477,7 +477,7 @@
 		5278B014142C88F600172EE8 /* Theme.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Theme.h; sourceTree = "<group>"; };
 		5278B015142C88F600172EE8 /* Theme.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Theme.m; sourceTree = "<group>"; };
 		527C8FE91428A1A300A41D4A /* TODO */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = TODO; sourceTree = "<group>"; };
-		528288DF144037E500857BBB /* Patatone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Patatone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		528288DF144037E500857BBB /* Patatone Lite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Patatone Lite.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		528288F2144038CC00857BBB /* PatatoneLite-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "PatatoneLite-Info.plist"; sourceTree = "<group>"; };
 		5294E36714309F350094C197 /* MainMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainMenuViewController.h; sourceTree = "<group>"; };
 		5294E36814309F350094C197 /* MainMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainMenuViewController.m; sourceTree = "<group>"; };
@@ -788,7 +788,7 @@
 				1D6058910D05DD3D006BFB54 /* Patatone.app */,
 				506EE05E10304ED200A389B3 /* libcocos2d libraries.a */,
 				52AD72D8142CC34400D9A58C /* UnitTests.octest */,
-				528288DF144037E500857BBB /* Patatone.app */,
+				528288DF144037E500857BBB /* Patatone Lite.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1446,7 +1446,7 @@
 			);
 			name = PatatoneLite;
 			productName = Patatone;
-			productReference = 528288DF144037E500857BBB /* Patatone.app */;
+			productReference = 528288DF144037E500857BBB /* Patatone Lite.app */;
 			productType = "com.apple.product-type.application";
 		};
 		52AD72D7142CC34400D9A58C /* UnitTests */ = {
@@ -1914,7 +1914,7 @@
 					"-ObjC",
 				);
 				PREBINDING = NO;
-				PRODUCT_NAME = Patatone;
+				PRODUCT_NAME = "Patatone Lite";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 2;
 				WARNING_CFLAGS = "-Wall";
