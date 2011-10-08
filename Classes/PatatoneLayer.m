@@ -140,7 +140,7 @@
 - (BOOL) ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
     [self selectSpriteForTouch:touchLocation]; 
-	//NSLog(@"pos: x = %f\t y = %f", selSprite.position.x, selSprite.position.y);
+	NSLog(@"pos: x = %f\t y = %f", selSprite.position.x, selSprite.position.y);
     return TRUE;    
 }
 
