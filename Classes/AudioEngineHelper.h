@@ -31,4 +31,7 @@
 // Set background music volume.
 + (void) setMusicVolume:(float)volume;
 
+/// Get the background music volume.
++ (float) musicVolume;
+
 @end

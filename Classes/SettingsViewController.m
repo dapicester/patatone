@@ -30,6 +30,7 @@
 		NSLog(@"turning on music ...");
 		[AudioEngineHelper startBackgroundMusic];
 		volumeSlider.enabled = YES;
+		volumeSlider.value = [AudioEngineHelper musicVolume];
 	} else {
 		NSLog(@"turning off music ...");
 		[AudioEngineHelper stopBackgroundMusic];
@@ -40,6 +41,11 @@
 - (IBAction) setVolume:(id)sender {
 	float value = volumeSlider.value;
 	[AudioEngineHelper setMusicVolume:value];
+}
+
+- (void) viewWillAppear:(BOOL)animated {
+	volumeSlider.value = [AudioEngineHelper musicVolume];
+	[super viewWillAppear:animated];
 }
 
 - (void)dealloc {
