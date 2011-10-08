@@ -14,14 +14,20 @@
 @interface RootViewController : UIViewController {
 	IBOutlet UIButton* backButton;
 	IBOutlet UIButton* clearButton;
+	IBOutlet UIButton* photoButton;
 }
+
 @property (nonatomic, retain) UIButton* backButton;
 @property (nonatomic, retain) UIButton* clearButton;
+@property (nonatomic, retain) UIButton* photoButton;
 
 /// Action performed on tapping the "Back" button.
 - (IBAction) backTapped:(id)sender;
 
 /// Action performed on tapping the "Clear" button.
 - (IBAction) clearTapped:(id)sender;
+
+/// Action performed on tapping the "Make Photo" button.
+- (IBAction) photoTapped:(id)sender;
 
 @end

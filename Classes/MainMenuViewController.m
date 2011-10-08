@@ -1,4 +1,4 @@
-    //
+//
 //  MainMenuViewController.m
 //  Patatone
 //
@@ -11,7 +11,6 @@
 #import "AboutViewController.h"
 #import "HelpViewController.h"
 #import "SettingsViewController.h"
-#import "GalleryViewController.h"
 #ifndef DEMO
 #import "ChangeThemeViewController.h"
 #endif
@@ -22,7 +21,6 @@
 @synthesize aboutViewController;
 @synthesize helpViewController;
 @synthesize settingsViewController;
-@synthesize galleryViewController;
 #ifndef DEMO
 @synthesize changeThemeViewController;
 #endif
@@ -60,7 +58,6 @@
 										  otherButtonTitles:nil];
 	[alert show];
 	[alert release];
-	return;
 #endif
 }
 
@@ -76,13 +73,6 @@
 		self.aboutViewController = [[[AboutViewController alloc] initWithNibName:nil bundle:nil] autorelease];
 	}
 	[self showViewController:aboutViewController];
-}
-
-- (IBAction) galleryTapped:(id)sender {
-	if (self.galleryViewController == nil) {
-		self.galleryViewController = [[[GalleryViewController alloc] initWithNibName:nil bundle:nil] autorelease];
-	}
-	[self showViewController:galleryViewController];
 }
 
 - (void) viewWillAppear:(BOOL)animated {
@@ -103,8 +93,6 @@
 	self.helpViewController = nil;
 	[settingsViewController release];
 	self.helpViewController = nil;
-	[galleryViewController release];
-	self.galleryViewController = nil;
 #ifndef DEMO
 	[changeThemeViewController release];
 	self.changeThemeViewController = nil;

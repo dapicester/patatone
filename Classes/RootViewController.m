@@ -16,12 +16,14 @@
 #import "GameConfig.h"
 
 #import "cocos2d.h"
+#import "SaveImageHelper.h"
 
 
 @implementation RootViewController
 
 @synthesize backButton;
 @synthesize clearButton;
+@synthesize photoButton;
 
 /// Load the cocos2d view
 - (void)setupCocos2D {	
@@ -44,15 +46,17 @@
 }
 
 - (IBAction) backTapped:(id)sender { 
-	CCLOG(@"back tapped");
 	[self.navigationController popViewControllerAnimated:YES];
 }
 
 - (IBAction) clearTapped:(id)sender {
-	CCLOG(@"clear tapped");
 	CCScene* scene = [[CCDirector sharedDirector] runningScene];
 	PatatoneLayer* layer = [scene.children objectAtIndex:0];
 	[layer orderItems];
+}
+					  
+- (IBAction) photoTapped:(id)sender {
+	[SaveImageHelper saveScreenshot];
 }
 
 // Override to allow orientations other than the default portrait orientation.
