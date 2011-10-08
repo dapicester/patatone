@@ -12,6 +12,7 @@
 		</object>
 		<object class="NSMutableArray" key="IBDocument.EditedObjectIDs">
 			<bool key="EncodedWithXMLCoder">YES</bool>
+			<integer value="5"/>
 		</object>
 		<object class="NSArray" key="IBDocument.PluginDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
@@ -44,9 +45,8 @@
 					<object class="IBUIButton" id="3419475">
 						<reference key="NSNextResponder" ref="662463350"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{39, 44}, {73, 48}}</string>
+						<string key="NSFrame">{{39, 44}, {88, 48}}</string>
 						<reference key="NSSuperview" ref="662463350"/>
-						<reference key="NSWindow"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
@@ -74,9 +74,8 @@
 					<object class="IBUIButton" id="387327105">
 						<reference key="NSNextResponder" ref="662463350"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{148, 44}, {76, 48}}</string>
+						<string key="NSFrame">{{39, 689}, {88, 48}}</string>
 						<reference key="NSSuperview" ref="662463350"/>
-						<reference key="NSWindow"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
@@ -94,16 +93,15 @@
 					<object class="IBUIButton" id="788853506">
 						<reference key="NSNextResponder" ref="662463350"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{257, 44}, {146, 48}}</string>
+						<string key="NSFrame">{{228, 689}, {88, 48}}</string>
 						<reference key="NSSuperview" ref="662463350"/>
-						<reference key="NSWindow"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
 						<int key="IBUIContentVerticalAlignment">0</int>
 						<reference key="IBUIFont" ref="681716698"/>
 						<int key="IBUIButtonType">1</int>
-						<string key="IBUINormalTitle">Make Photo</string>
+						<string key="IBUINormalTitle">Save</string>
 						<reference key="IBUIHighlightedTitleColor" ref="169100142"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
@@ -114,7 +112,6 @@
 				</object>
 				<string key="NSFrameSize">{1024, 768}</string>
 				<reference key="NSSuperview"/>
-				<reference key="NSWindow"/>
 				<object class="NSColor" key="IBUIBackgroundColor">
 					<int key="NSColorSpace">3</int>
 					<bytes key="NSWhite">MQA</bytes>
@@ -237,11 +234,11 @@
 					<string>UIResponder</string>
 					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 					<object class="NSAffineTransform">
-						<bytes key="NSTransformStruct">AUMUAABCMAAAA</bytes>
+						<bytes key="NSTransformStruct">P4AAAL+AAABC0gAAxDfAAA</bytes>
 					</object>
 					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 					<object class="NSAffineTransform">
-						<bytes key="NSTransformStruct">P4AAAL+AAABDGQAAwr4AAA</bytes>
+						<bytes key="NSTransformStruct">P4AAAL+AAABDnAAAxDfAAA</bytes>
 					</object>
 					<string>{{241, 61}, {1039, 695}}</string>
 					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
