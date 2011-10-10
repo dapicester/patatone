@@ -52,9 +52,9 @@
 #pragma mark Theme
 
 @interface InventoryTheme : InventoryObject {
-	NSMutableSet* items;
+	NSMutableArray* items;
 }
 
-@property (nonatomic, retain) NSMutableSet* items;
+@property (nonatomic, retain) NSMutableArray* items;
 
 @end

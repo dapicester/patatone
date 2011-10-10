@@ -17,11 +17,11 @@
  */
 @interface Theme : NSObject {
 	NSString* name;
-	NSMutableSet* items;
+	NSMutableArray* items;
 }
 
 @property (nonatomic, retain) NSString* name;
-@property (nonatomic, retain, readonly) NSMutableSet* items;
+@property (nonatomic, retain, readonly) NSMutableArray* items;
 
 /// Add an item to the set.
 - (void) addItem:(Item*)item;

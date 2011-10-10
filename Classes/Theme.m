@@ -15,7 +15,7 @@
 
 - (id) init {
 	if ( (self = [super init]) ) {
-		items = [NSMutableSet new];
+		items = [NSMutableArray new];
 	} 
 	return self;
 }

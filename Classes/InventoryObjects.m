@@ -54,9 +54,14 @@
 
 - (id) init {
 	if ( (self = [super init]) ) {
-		self.items = [[NSMutableSet new] autorelease];
+		self.items = [NSMutableArray new];
 	} 
 	return self;
+}
+
+- (void) dealloc {
+	[items release];
+	[super dealloc];
 }
 
 @end
