@@ -26,6 +26,7 @@
 
 @end
 
+
 #pragma mark -
 #pragma mark XmlParser Implementation
 
@@ -54,10 +55,11 @@ static XmlParser* instance;
 		//if (ic.onlyLite) NSLog(@"%@ is lite only!", name);
 		[retval addObject:ic];
 	}
-	NSLog(@"found (%d) characters", retval.count);
+	NSLog(@"XmlParser: found (%d) characters", retval.count);
 	
 	return [NSArray arrayWithArray:retval];
 }
+
 
 - (NSArray*) themeList {
 	NSMutableArray* retval = [[NSMutableArray new] autorelease];
@@ -80,13 +82,14 @@ static XmlParser* instance;
 		
 		[retval addObject:it];
 	}
-	NSLog(@"found (%d) themes", retval.count);
+	NSLog(@"XmlParser: found (%d) themes", retval.count);
 	
 	return [NSArray arrayWithArray:retval];
 }
 
+
 - (InventoryTheme*) loadTheme:(InventoryObject*)otheme {
-	NSLog(@"loading theme \"%@\" from XML ...", otheme.name);
+	NSLog(@"XmlParser: loading theme '%@' from XML ...", otheme.name);
 	
 	// load XML theme document
 	GDataXMLDocument* doc = [XmlParser loadDocument:otheme.name];
@@ -100,40 +103,24 @@ static XmlParser* instance;
 	[doc release];
 	return theme;
 }
-/*
-- (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
-	GDataXMLElement* ch = [self getElementForXPath:@"//Patatone/theme/character" withElement:rootElement];
-	
-	NSString* name = [self getAttribute:@"name" withElement:ch];
-	NSString* image = [self getElementValue:@"image" withElement:ch];
-	NSString* sound = [self getElementValue:@"sound" withElement:ch];
-	CGPoint position = [self getPositionForElement:ch];
-	NSLog(@"loading character: %@ ...", name);
-	
-	Item* character = [Item itemWithName:image sound:sound];
-	NSAssert(character != nil, @"character is nil!");
-	
-	character.initialPosition = position;
-	theme.character = character;
-	NSLog(@"loaded character: %@ (%@, %@) [%.f,%.f]", name, image, sound, position.x, position.y);
-}
-*/
+
 
 - (void) loadItemsFrom:(GDataXMLElement*)element into:(InventoryTheme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"//Patatone/theme/itemset/item" error:nil];
 	for (GDataXMLElement* current in nodes) {
-		InventoryItem* item = [InventoryItem new];
+		InventoryItem* item = [[InventoryItem new] autorelease];
 		item.name = [self getAttribute:@"name" withElement:current];
 		item.imageFile = [self getElementValue:@"image" withElement:current];
 		item.soundFile = [self getElementValue:@"sound" withElement:current];
 		item.position = [self getPositionForElement:current];
-		NSLog(@"read item: %@ (%@, %@) [%.f,%.f]", item.name, item.imageFile, item.soundFile, item.position.x, item.position.y);
+		//NSLog(@"XmlParser: read item: %@ (%@, %@) [%.f,%.f]", item.name, item.imageFile, item.soundFile, item.position.x, item.position.y);
 		
 		// add item to theme
 		[theme.items addObject:item];
 	}	
-	NSLog(@"read (%d) items for theme \"%@\"", theme.items.count, theme.name);
+	NSLog(@"XmlParser: read (%d) items for theme '%@'", theme.items.count, theme.name);
 }
+
 
 - (CGPoint) getPositionForElement:(GDataXMLElement*)element {
 	GDataXMLElement* position = [self getElement:@"position" withElement:element];
@@ -147,6 +134,7 @@ static XmlParser* instance;
 	return CGPointZero;
 }
 
+
 #pragma mark -
 #pragma mark Singleton Methods
 
@@ -156,7 +144,7 @@ static XmlParser* instance;
             instance = [[super allocWithZone:NULL] init];
             
 			instance.indexDoc = [self loadDocument:INDEX_FILE];
-			NSAssert(instance.indexDoc != nil, @"Error loading index file");
+			NSAssert(instance.indexDoc != nil, @"XmlParser: Error loading index file");
         }
     }
     return instance;

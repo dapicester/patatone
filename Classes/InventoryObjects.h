@@ -22,6 +22,7 @@
 
 @end
 
+
 #pragma mark Character
 
 @interface InventoryCharacter : InventoryObject {
@@ -31,6 +32,7 @@
 @property (nonatomic, assign) CGPoint position;
 
 @end
+
 
 #pragma mark Item
 
@@ -45,7 +47,6 @@
 @property (nonatomic, assign) CGPoint position;
 
 @end
-
 
 
 #pragma mark Theme

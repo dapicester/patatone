@@ -29,7 +29,7 @@
 														   options:0 
 															 error:&error];
     if (doc == nil) { 
-		NSLog(@"doc == nil");
+		NSLog(@"XmlParser: doc == nil");
 		// use error for details
 		[xmlData release];
 		return nil; 
@@ -52,7 +52,7 @@
 	NSArray* elements = [element nodesForXPath:xpath error:nil];
 	if (elements.count > 0) {
 		if (elements.count > 1)
-			NSLog(@"WARNING: found more than 1 element at path \"%@\"", xpath);
+			NSLog(@"XmlParser: WARNING: found more than 1 element at path \"%@\"", xpath);
 		
 		GDataXMLElement* first = (GDataXMLElement*) [elements objectAtIndex:0];
 		return first;
@@ -74,7 +74,7 @@
 	NSArray* elements = [element elementsForName:name];
 	if (elements.count > 0) {
 		if (elements.count > 1)
-			NSLog(@"WARNING: found more than 1 element with name \"%@\"", name);
+			NSLog(@"XmlParser: WARNING: found more than 1 element with name \"%@\"", name);
 		
 		GDataXMLElement* first = (GDataXMLElement*) [elements objectAtIndex:0];
 		return first;

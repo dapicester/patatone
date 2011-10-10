@@ -19,16 +19,20 @@
 	Inventory* inventory;
 	
 	CCSpriteBatchNode* itemsNode;
-	CCSpriteBatchNode* charactersNode;
-	
-	CCSprite* background;
+	//CCSprite* background; // TODO: cornicetta per le foto
 	Item* character;
 	Theme* theme;
 	
 	Item* selSprite;
 }
 
+@property (nonatomic, retain) Inventory* inventory;
+@property (nonatomic, retain) Item* character;
+@property (nonatomic, retain) Theme* theme;
+
 // returns a CCScene that contains the PatatoneLayer as the only child
 + (CCScene*) scene;
+
+- (void) orderItems; // TODO: non mi piace esporre questo metodo qui
 
 @end

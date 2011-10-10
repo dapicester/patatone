@@ -8,23 +8,25 @@
 
 #import <Foundation/Foundation.h>
 
-@class CCSprite;
+// FIXME: rename into ItemSet
+
 @class Item;
 
 /**
- A Patatone theme.
- Each theme is composed of a background, a character and a set of items.
+ A Patatone item set.
  */
 @interface Theme : NSObject {
 	NSString* name;
-	CCSprite* background;
-	Item* character;
-	NSMutableArray* items;
+	NSMutableSet* items;
 }
 
 @property (nonatomic, retain) NSString* name;
-@property (nonatomic, retain) CCSprite* background;
-@property (nonatomic, retain) Item* character;
-@property (nonatomic, retain) NSMutableArray* items;
+@property (nonatomic, retain, readonly) NSMutableSet* items;
+
+/// Add an item to the set.
+- (void) addItem:(Item*)item;
+
+/// Remove all the items in the set;
+- (void) clear;
 
 @end

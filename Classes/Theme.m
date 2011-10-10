@@ -7,32 +7,31 @@
 //
 
 #import "Theme.h"
-#import "CCSprite.h"
-#import "Item.h"
 
 @implementation Theme
 
 @synthesize name;
-@synthesize background;
-@synthesize character;
 @synthesize items;
 
 - (id) init {
 	if ( (self = [super init]) ) {
-		self.items = [[NSMutableArray new] autorelease];
+		items = [NSMutableSet new];
 	} 
 	return self;
 }
 
 - (void) dealloc {
 	[self.name release];
-	self.name = nil;
-	
-	self.background = nil;
-	self.character = nil;
-	self.items = nil;
-	
+	[self.items release];
 	[super dealloc];
+}
+
+- (void) addItem:(Item*)item {
+	[items addObject:item];
+}
+
+- (void) clear {
+	[items removeAllObjects];
 }
 
 @end

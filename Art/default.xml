@@ -64,12 +64,12 @@
 			</item>
             <item name="eye4-right">
 				<position x="980" y="656"/>
-				<image>eye9-right.png</image>
+				<image>eye9.png</image>
 				<sound>eye.wav</sound>
 			</item>
 			<item name="eye4-left">
 				<position x="906" y="656"/>
-				<image>eye9-left.png</image>
+				<image>eye9.png</image>
 				<sound>eye.wav</sound>
 			</item>
             <item name="eyebrow1-right">
@@ -149,7 +149,7 @@
 			</item>
 			<item name="sunglasses">
 				<position x="667" y="558"/>
-				<image>sunglasses.png</image>
+				<image>sunglasses1.png</image>
 				<sound>sunglasses.wav</sound>
 			</item>
 			<item name="tie1">

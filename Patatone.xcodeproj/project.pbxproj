@@ -156,6 +156,10 @@
 		52912D541442E52000EAE650 /* carrot.png in Resources */ = {isa = PBXBuildFile; fileRef = 52912D4B1442E52000EAE650 /* carrot.png */; };
 		52912D551442E52000EAE650 /* onion.png in Resources */ = {isa = PBXBuildFile; fileRef = 52912D4C1442E52000EAE650 /* onion.png */; };
 		52912D561442E52000EAE650 /* potato.png in Resources */ = {isa = PBXBuildFile; fileRef = 52912D4D1442E52000EAE650 /* potato.png */; };
+		52912FAB14433B3500EAE650 /* star.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52912FA914433B3500EAE650 /* star.wav */; };
+		52912FAC14433B3500EAE650 /* tear.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52912FAA14433B3500EAE650 /* tear.wav */; };
+		52912FAD14433B3500EAE650 /* star.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52912FA914433B3500EAE650 /* star.wav */; };
+		52912FAE14433B3500EAE650 /* tear.wav in Resources */ = {isa = PBXBuildFile; fileRef = 52912FAA14433B3500EAE650 /* tear.wav */; };
 		5294E36A14309F350094C197 /* MainMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5294E36814309F350094C197 /* MainMenuViewController.m */; };
 		5294E36B14309F350094C197 /* MainMenuViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5294E36914309F350094C197 /* MainMenuViewController.xib */; };
 		529DBCD8143415BC0072B737 /* AudioEngineHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 529DBCD7143415BC0072B737 /* AudioEngineHelper.m */; };
@@ -498,6 +502,8 @@
 		52912D4B1442E52000EAE650 /* carrot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = carrot.png; sourceTree = "<group>"; };
 		52912D4C1442E52000EAE650 /* onion.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = onion.png; sourceTree = "<group>"; };
 		52912D4D1442E52000EAE650 /* potato.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = potato.png; sourceTree = "<group>"; };
+		52912FA914433B3500EAE650 /* star.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = star.wav; sourceTree = "<group>"; };
+		52912FAA14433B3500EAE650 /* tear.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = tear.wav; sourceTree = "<group>"; };
 		5294E36714309F350094C197 /* MainMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainMenuViewController.h; sourceTree = "<group>"; };
 		5294E36814309F350094C197 /* MainMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainMenuViewController.m; sourceTree = "<group>"; };
 		5294E36914309F350094C197 /* MainMenuViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainMenuViewController.xib; sourceTree = "<group>"; };
@@ -986,11 +992,15 @@
 				E0F80F5D120A0182005866B8 /* GameConfig.h */,
 				526AD80614288D6200DF7ABE /* Item.h */,
 				526AD80714288D6200DF7ABE /* Item.m */,
+				5278B014142C88F600172EE8 /* Theme.h */,
+				5278B015142C88F600172EE8 /* Theme.m */,
 				506EDC2F102F528A00A389B3 /* PatatoneLayer.h */,
 				506EDC30102F528A00A389B3 /* PatatoneLayer.m */,
 				E0F80F5E120A0182005866B8 /* RootViewController.h */,
 				E0F80F5F120A0182005866B8 /* RootViewController.m */,
 				52AEBAE7143076E300B911D6 /* RootViewController.xib */,
+				52DA399E1431AB800053AA42 /* SpriteSheetLoader.h */,
+				52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */,
 			);
 			name = Game;
 			sourceTree = "<group>";
@@ -1002,10 +1012,6 @@
 				52912CDE1442D56D00EAE650 /* InventoryObjects.m */,
 				5213C2171429C7980066A32B /* Inventory.h */,
 				5213C2181429C7980066A32B /* Inventory.m */,
-				5278B014142C88F600172EE8 /* Theme.h */,
-				5278B015142C88F600172EE8 /* Theme.m */,
-				52DA399E1431AB800053AA42 /* SpriteSheetLoader.h */,
-				52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */,
 				5213C2051429C51F0066A32B /* XmlParser.h */,
 				5213C2061429C51F0066A32B /* XmlParser.m */,
 				5203A3E714317C630056B6C6 /* XmlParser+GDataXML.h */,
@@ -1039,7 +1045,9 @@
 				52AD72E7142CC37D00D9A58C /* nose.wav */,
 				52AD72E8142CC37D00D9A58C /* potato.wav */,
 				52AD72E9142CC37D00D9A58C /* spectacles.wav */,
+				52912FA914433B3500EAE650 /* star.wav */,
 				52AD72EA142CC37D00D9A58C /* sunglasses.wav */,
+				52912FAA14433B3500EAE650 /* tear.wav */,
 				52AD72EB142CC37D00D9A58C /* tie.wav */,
 				52AD72EC142CC37D00D9A58C /* umbrella.wav */,
 			);
@@ -1576,6 +1584,8 @@
 				52912D4E1442E52000EAE650 /* carrot.png in Resources */,
 				52912D4F1442E52000EAE650 /* onion.png in Resources */,
 				52912D501442E52000EAE650 /* potato.png in Resources */,
+				52912FAB14433B3500EAE650 /* star.wav in Resources */,
+				52912FAC14433B3500EAE650 /* tear.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1625,6 +1635,8 @@
 				52912D511442E52000EAE650 /* carrot.png in Resources */,
 				52912D521442E52000EAE650 /* onion.png in Resources */,
 				52912D531442E52000EAE650 /* potato.png in Resources */,
+				52912FAD14433B3500EAE650 /* star.wav in Resources */,
+				52912FAE14433B3500EAE650 /* tear.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

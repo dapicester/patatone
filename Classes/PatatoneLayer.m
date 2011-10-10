@@ -19,14 +19,20 @@
 
 #import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
+#import "SpriteSheetLoader.h"
 
 
 @interface PatatoneLayer ()
 - (void) loadCharacter:(NSInteger)index;
+- (void) loadItems;
 @end
 
 
 @implementation PatatoneLayer
+
+@synthesize inventory;
+@synthesize character;
+@synthesize theme;
 
 + (CCScene*) scene {
 	// 'scene' is an autorelease object.
@@ -43,20 +49,20 @@
 }
 
 
-// on "init" you need to initialize your instance
 - (id) init { 
 	if ( (self = [super initWithColor:ccc4(206,231,239,255)]) ) {
-		CCLOG(@"Running as an %@ application", IS_IPAD() ? @"iPad" : @"iPhone/iPod");
+		CCLOG(@"PatatoneLayer: Running as an %@ application", IS_IPAD() ? @"iPad" : @"iPhone/iPod");
 		
 		// load inventory from XML files
-		inventory = [Inventory new];
-		CCLOG(@"inventory loaded");
+		self.inventory = [Inventory new];
+		CCLOG(@"PatatoneLayer: inventory loaded");
 		
 		// load character
 		[self loadCharacter:inventory.currentCharacterId];
 		
 		// load items
-		//[self loadItems:inventory.currentThemeId];
+		self.theme = [Theme new];
+		[self loadItems];
 		
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
@@ -64,10 +70,22 @@
 	}
 	return self;
 }
-		 
+
+/*
+- (void) setBackground:(CCSprite *)sprite {
+	background = sprite;
+	background.anchorPoint = CGPointZero;
+	[self addChild:background];
+	CCLOG(@"background set");
+} 
+ */
+
 - (void) loadCharacter:(NSInteger)index {
+	// unload current character
 	[self removeChild:character cleanup:YES];
+	CCLOG(@"PatatoneLayer: unloaded current character");
 	
+	// load new character from the inventory
 	InventoryCharacter* c = [inventory.characterList objectAtIndex:index];
 	
 	// file name defaults to [name].png
@@ -77,43 +95,35 @@
 	character.anchorPoint = ccp(0.5, 0.5);
 	
 	[self addChild:character];
-	CCLOG(@"character set");
+	CCLOG(@"PatatoneLayer: character loaded");
 }
 
-/*
-- (void) setThemeBatchNode:(CCSpriteBatchNode*)node {
-	itemsNode = node;
+- (void) loadItems {
+	// unload current items
+	for (Item* i in theme.items) {
+		[self removeChild:i cleanup:YES];
+	}
+	[theme clear];
+	[self removeChild:itemsNode cleanup:YES];
+	CCLOG(@"PatatoneLayer: unloaded current items");
+	
+	// preload theme sprite sheets
+	itemsNode = [SpriteSheetLoader loadSpritesForTheme:inventory.currentTheme];
 	[self addChild:itemsNode];
-	CCLOG(@"theme sprites loaded");
-}
-
-- (void) setCharactersBatchNode:(CCSpriteBatchNode*)node {
-	charactersNode = node;
-	[self addChild:charactersNode];
-	CCLOG(@"character sprites loaded");
-}
-
-- (void) setBackground:(CCSprite *)sprite {
-	background = sprite;
-	background.anchorPoint = CGPointZero;
-	[self addChild:background];
-	CCLOG(@"background set");
-}
-
-- (void) setCharacter:(Item*)item {
-	character = item;
-	character.anchorPoint = ccp(0.5, 0.5);
-	[self addChild:character];
-	CCLOG(@"character set");
-}
-
-- (void) setItems:(NSArray *)items {
-	for (Item* item in items) {
+	CCLOG(@"PatatoneLayer: preloaded sprite sheets");
+	
+	// load new items from the inventory
+	for (InventoryItem* i in inventory.theme.items) {
+		Item* item = [Item itemWithFrame:i.imageFile sound:i.soundFile];
+		item.initialPosition = i.position;
+		[theme addItem:item];
+	
 		[self addChild:item];
 		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
 	}
+	CCLOG(@"PatatoneLayer: theme loaded");
 }
-*/
+
 - (void) orderItems {
 	for (Item* item in theme.items) {
 		[item stopAllActions];
@@ -129,7 +139,7 @@
 
 - (void) dealloc {
 	[inventory release];
-	inventory = nil;
+	[theme release];
 	[super dealloc];
 }
 
@@ -164,8 +174,9 @@
 
 - (BOOL) ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
+	CCLOG(@"PatatoneLayer: touch location: (%4.f, %4.f)", touchLocation.x, touchLocation.y);
     [self selectSpriteForTouch:touchLocation]; 
-	NSLog(@"pos: x = %f\t y = %f", selSprite.position.x, selSprite.position.y);
+	CCLOG(@"PatatoneLayer: sprite position: (%4.f, %4f)", selSprite.position.x, selSprite.position.y);
     return TRUE;    
 }
 
