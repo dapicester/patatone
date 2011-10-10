@@ -58,14 +58,12 @@ static XmlParser* instance;
 		}
 		
 		NSString* lite = [self getAttribute:@"lite" withElement:theme];
-		if (lite != nil) {
-			NSLog(@"%@ is lite only!", name);
-		}
 		
 		// add character to the list
 		InventoryObject* ic = [[InventoryObject new] autorelease];
 		ic.name = name;
 		ic.onlyLite = [lite boolValue];
+		//if (ic.onlyLite) NSLog(@"%@ is lite only!", name);
 		
 		[retval addObject:ic];
 	}
@@ -86,14 +84,13 @@ static XmlParser* instance;
 		}
 		
 		NSString* lite = [self getAttribute:@"lite" withElement:theme];
-		if (lite != nil) {
-			NSLog(@"%@ is lite only!", name);
-		}
 		
 		// add theme to the list
 		InventoryObject* it = [[InventoryObject new] autorelease];
 		it.name = name;
 		it.onlyLite = [lite boolValue];
+		//if (it.onlyLite) NSLog(@"%@ is lite only!", name);
+		
 		[retval addObject:it];
 	}
 	NSLog(@"found (%d) themes", retval.count);
@@ -102,14 +99,15 @@ static XmlParser* instance;
 }
 
 - (InventoryTheme*) loadTheme:(InventoryObject*)otheme {
-	NSLog(@"loading theme %@ ...", otheme.name);
+	NSLog(@"loading theme \"%@\" from XML ...", otheme.name);
 	
 	// load XML theme document
 	GDataXMLDocument* doc = [XmlParser loadDocument:otheme.name];
 	
 	// load theme
 	InventoryTheme* theme = [[InventoryTheme new] autorelease];
-	
+	theme.name = otheme.name;
+	theme.onlyLite = otheme.onlyLite;
 	[self loadItemsFrom:doc.rootElement into:theme];
 	
 	[doc release];
@@ -152,17 +150,17 @@ static XmlParser* instance;
 - (void) loadItemsFrom:(GDataXMLElement*)element into:(InventoryTheme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"//Patatone/theme/itemset/item" error:nil];
 	for (GDataXMLElement* current in nodes) {
-		InventoryItem* item = [[InventoryItem new] autorelease];
+		InventoryItem* item = [InventoryItem new];
 		item.name = [self getAttribute:@"name" withElement:current];
 		item.imageFile = [self getElementValue:@"image" withElement:current];
 		item.soundFile = [self getElementValue:@"sound" withElement:current];
 		item.position = [self getPositionForElement:current];
-		NSLog(@"loaded item: %@ (%@, %@) [%.f,%.f]", item.name, item.imageFile, item.soundFile, item.position.x, item.position.y);
+		NSLog(@"read item: %@ (%@, %@) [%.f,%.f]", item.name, item.imageFile, item.soundFile, item.position.x, item.position.y);
 		
 		// add item to theme
 		[theme.items addObject:item];
 	}	
-	NSLog(@"loaded (%d) items for theme %@", theme.items.count, theme.name);
+	NSLog(@"read (%d) items for theme \"%@\"", theme.items.count, theme.name);
 }
 
 - (CGPoint) getPositionForElement:(GDataXMLElement*)element {

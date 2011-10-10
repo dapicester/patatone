@@ -14,14 +14,14 @@
 
 /// Get the path to the XML theme file.
 + (NSString*) xmlFilePath:(NSString*)fileName {
-	NSLog(@"fileName = %@", fileName);
+	//NSLog(@"fileName = %@", fileName);
 	return [[NSBundle bundleForClass:[self class]] pathForResource:fileName ofType:@"xml"];
 }
 
 
 + (GDataXMLDocument*) loadDocument:(NSString*)fileName {
 	NSString* filePath = [self xmlFilePath:fileName];
-	NSLog(@"filePath = %@", filePath);
+	//NSLog(@"filePath = %@", filePath);
 	
 	NSData* xmlData = [[NSMutableData alloc] initWithContentsOfFile:filePath];
     NSError* error;
@@ -35,7 +35,7 @@
 		return nil; 
 	}
 	
-	NSLog(@"doc == %@\n", doc.rootElement);
+	//NSLog(@"doc == %@\n", doc.rootElement);
 	return doc;
 }
 

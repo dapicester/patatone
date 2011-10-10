@@ -36,6 +36,13 @@
 @synthesize imageFile;
 @synthesize soundFile;
 @synthesize position;
+
+- (void) dealloc {
+	[imageFile release];
+	[soundFile release];
+	[super dealloc];
+}
+
 @end
 
 
@@ -43,5 +50,13 @@
 
 @implementation InventoryTheme
 @synthesize items;
+
+- (id) init {
+	if ( (self = [super init]) ) {
+		self.items = [[NSMutableSet new] autorelease];
+	} 
+	return self;
+}
+
 @end
 

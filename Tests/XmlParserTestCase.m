@@ -13,6 +13,7 @@
 #import "XmlParser+GDataXML.h"
 
 #import "Inventory.h"
+#import "InventoryObjects.h"
 #import "Theme.h"
 
 #import "SpriteSheetLoader.h"
@@ -62,7 +63,10 @@ static const int NUM_THEMES = 1;
 - (void) testLoadTheme {
 	NSArray* list = [[XmlParser sharedInstance] themeList];
 	InventoryObject* otheme = [list objectAtIndex:0];
-	STAssertNotNil([[XmlParser sharedInstance] loadTheme:otheme], nil);
+	InventoryTheme* theme = [[XmlParser sharedInstance] loadTheme:otheme];
+	STAssertNotNil(theme, nil);
+	STAssertTrue(theme.items.count > 0, nil);
+	//for (InventoryItem* item in theme.
 }
 
 @end
