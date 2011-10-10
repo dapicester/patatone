@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Patatone>
 	<theme name="default" demo="yes">
-		<background name="sun">
-			<!-- da definire -->
-		</background>
-		<character name="potato">
-			<position x="256" y="384"/>
-			<image>potato.png</image>
-			<sound>potato.wav</sound>
-		</character>
 		<itemset name="default">
 			<item name="ear1-left">
 				<position x="978" y="564"/>
@@ -30,15 +22,15 @@
 				<image>ear2-right.png</image>
 				<sound>ear.wav</sound>
 			</item>
-			<item name="earring1">
+			<item name="tear">
 				<position x="734" y="452"/>
-				<image>earring1.png</image>
-				<sound>earring.wav</sound>
+				<image>tear1.png</image>
+				<sound>tear.wav</sound>
 			</item>
-			<item name="earring2">
+			<item name="star">
 				<position x="788" y="452"/>
 				<image>earring3.png</image>
-				<sound>earring.wav</sound>
+				<sound>star.wav</sound>
 			</item>
 			<item name="eye1-right">
 				<position x="676" y="646"/>
@@ -68,6 +60,16 @@
 			<item name="eye3-left">
 				<position x="906" y="656"/>
 				<image>eye5-left.png</image>
+				<sound>eye.wav</sound>
+			</item>
+            <item name="eye4-right">
+				<position x="980" y="656"/>
+				<image>eye9-right.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eye4-left">
+				<position x="906" y="656"/>
+				<image>eye9-left.png</image>
 				<sound>eye.wav</sound>
 			</item>
             <item name="eyebrow1-right">
@@ -127,7 +129,7 @@
 			</item>
 			<item name="mouth2">
 				<position x="670" y="340"/>
-				<image>mouth4.png</image>
+				<image>mouth5.png</image>
 				<sound>mouth.wav</sound>
 			</item>
 			<item name="mouth3">

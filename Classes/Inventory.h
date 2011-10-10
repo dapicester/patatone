@@ -7,29 +7,32 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "LayerDelegate.h"
 
-@class Theme;
+@class InventoryTheme;
 
 /**
- Contains the list of the available Patatone themes
- and the current theme.
+ Contains the list of the available Patatone characters and themes,
+ and the currently loaded ones.
  */
 @interface Inventory : NSObject {
-	id<LayerDelegate> delegate;
+	NSArray* characterList;
 	NSArray* themeList;
-	Theme* theme;
+	
+	NSInteger currentCharacter;
+	NSInteger currentTheme;
+	
+	InventoryTheme* theme;
 }
 
+@property (nonatomic, retain) NSArray* characterList;
 @property (nonatomic, retain) NSArray* themeList;
-@property (nonatomic, retain) Theme* theme;
+@property (nonatomic, readonly) NSString* currentCharacter;
+@property (nonatomic, readonly) NSString* currentTheme;
+@property (nonatomic, retain) InventoryTheme* theme;
 
-- (id) initWithLayerDelegate:(id<LayerDelegate>)ldelegate;
+/// Set the current theme.
+//- (void) loadTheme:(NSString*)index;
+- (void) loadTheme:(NSInteger)index;
 
-/// Load the characters
-- (void) loadCharacters;
-
-/// Change the current theme.
-- (void) changeTheme:(NSString*)name;
 
 @end

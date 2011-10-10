@@ -7,24 +7,25 @@
 //
 
 #import "cocos2d.h"
-#import "LayerDelegate.h"
 
-@class Item;
 @class Inventory;
+@class Theme;
+@class Item;
 
 /**
  The main Patatone layer.
  */
-@interface PatatoneLayer : CCLayerColor <LayerDelegate> {
+@interface PatatoneLayer : CCLayerColor {
+	Inventory* inventory;
+	
 	CCSpriteBatchNode* itemsNode;
 	CCSpriteBatchNode* charactersNode;
-	Inventory* inventory;
 	
 	CCSprite* background;
 	Item* character;
-	Item* selSprite;
+	Theme* theme;
 	
-	BOOL ipad;
+	Item* selSprite;
 }
 
 // returns a CCScene that contains the PatatoneLayer as the only child

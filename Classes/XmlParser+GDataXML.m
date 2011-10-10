@@ -8,10 +8,19 @@
 
 #import "XmlParser+GDataXML.h"
 
+
 @implementation XmlParser (GDataXML)
 
 
-+ (GDataXMLDocument*) loadDocument:(NSString*)filePath {
+/// Get the path to the XML theme file.
++ (NSString*) xmlFilePath:(NSString*)fileName {
+	NSLog(@"fileName = %@", fileName);
+	return [[NSBundle bundleForClass:[self class]] pathForResource:fileName ofType:@"xml"];
+}
+
+
++ (GDataXMLDocument*) loadDocument:(NSString*)fileName {
+	NSString* filePath = [self xmlFilePath:fileName];
 	NSLog(@"filePath = %@", filePath);
 	
 	NSData* xmlData = [[NSMutableData alloc] initWithContentsOfFile:filePath];
@@ -31,7 +40,7 @@
 }
 
 
-+ (NSString*) getElementValueForXPath:(NSString*)xpath withElement:(GDataXMLElement*)element {
+- (NSString*) getElementValueForXPath:(NSString*)xpath withElement:(GDataXMLElement*)element {
 	GDataXMLElement* e = [self getElementForXPath:xpath withElement:element];
 	if (e != nil)
 		return e.stringValue;
@@ -39,7 +48,7 @@
 }
 
 
-+ (GDataXMLElement*) getElementForXPath:(NSString*)xpath withElement:(GDataXMLElement*)element {
+- (GDataXMLElement*) getElementForXPath:(NSString*)xpath withElement:(GDataXMLElement*)element {
 	NSArray* elements = [element nodesForXPath:xpath error:nil];
 	if (elements.count > 0) {
 		if (elements.count > 1)
@@ -53,7 +62,7 @@
 }
 
 
-+ (NSString*) getElementValue:(NSString*)name withElement:(GDataXMLElement*)element {
+- (NSString*) getElementValue:(NSString*)name withElement:(GDataXMLElement*)element {
 	GDataXMLElement* e = [self getElement:name withElement:element];
 	if (e != nil)
 		return e.stringValue;
@@ -61,7 +70,7 @@
 }
 
 
-+ (GDataXMLElement*) getElement:(NSString*)name withElement:(GDataXMLElement*)element {
+- (GDataXMLElement*) getElement:(NSString*)name withElement:(GDataXMLElement*)element {
 	NSArray* elements = [element elementsForName:name];
 	if (elements.count > 0) {
 		if (elements.count > 1)
@@ -75,8 +84,7 @@
 }
 
 
-
-+ (NSString*) getAttribute:(NSString*)name withElement:(GDataXMLElement*)element {
+- (NSString*) getAttribute:(NSString*)name withElement:(GDataXMLElement*)element {
 	GDataXMLNode* cname = [element attributeForName:name];
 	if (cname != nil) {
 		return cname.stringValue;

@@ -9,97 +9,114 @@
 #import "XmlParser.h"
 #import "XmlParser+GDataXML.h"
 
-#import "Theme.h"
-#import "Item.h"
+#import "InventoryObjects.h"
 
-#import "CCSprite.h"
 #import "GDataXMLNode.h"
 #import <CoreGraphics/CGGeometry.h>
-
-//@class GDataXMLDocument;
-//@class GDataXMLElement;
 
 #pragma mark XmlParser Extension
 
 @interface XmlParser()
-
+/*
 /// Load background into theme.
-+ (void) loadBackgroundFrom:(GDataXMLElement*)rootElement into:(Theme*)theme;
+- (void) loadBackgroundFrom:(GDataXMLElement*)rootElement into:(Theme*)theme;
 
 /// Load character into theme.
-+ (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme;
-
+- (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme;
+ */
 /// Load items into theme.
-+ (void) loadItemsFrom:(GDataXMLElement*)element into:(Theme*)theme;
+- (void) loadItemsFrom:(GDataXMLElement*)element into:(InventoryTheme*)theme;
 
 /// Read item/character position.
-+ (CGPoint) getPositionForElement:(GDataXMLElement*)element;
+- (CGPoint) getPositionForElement:(GDataXMLElement*)element;
 
 @end
 
 #pragma mark -
 #pragma mark XmlParser Implementation
 
+static NSString* INDEX_FILE = @"Patatone";
+
+/// The singleton
+static XmlParser* instance;
+
+
 @implementation XmlParser
 
-/// Get the path to the XML index file.
-+ (NSString*) indexFilePath {
-    //return [[NSBundle mainBundle] pathForResource:@"Themes" ofType:@"xml"];
-	return [[NSBundle bundleForClass:[self class]] pathForResource:@"Themes" ofType:@"xml"];
-}
+@synthesize indexDoc;
 
-/// Get the path to the XML theme file.
-+ (NSString*) themeFilePath:(NSString*)name {
-	//return [[NSBundle mainBundle] pathForResource:name ofType:@"xml"];
-	return [[NSBundle bundleForClass:[self class]] pathForResource:name ofType:@"xml"];
-}
 
-+ (NSArray*) loadThemeList {
+- (NSArray*) characterList {
 	NSMutableArray* retval = [[NSMutableArray new] autorelease];
 	
-	// load XML document
-	NSString* filePath = [self indexFilePath];
-	GDataXMLDocument* doc = [self loadDocument:filePath];
-	
-	// get theme elements
-#ifdef DEMO
-	NSArray* themes = [doc.rootElement nodesForXPath:@"//Patatone/themes/theme[@demo]" error:nil];
-#else
-	NSArray* themes = [doc.rootElement nodesForXPath:@"//Patatone/themes/theme" error:nil];	
-#endif
-	for (GDataXMLElement* theme in themes) {
+	// read characters
+	NSArray* characters = [indexDoc.rootElement nodesForXPath:@"//Patatone/characters/character" error:nil];	
+	for (GDataXMLElement* theme in characters) {
 		NSString* name = [self getAttribute:@"name" withElement:theme];
-		if (name != nil) {
-			[retval addObject:name];
+		if (name == nil) {
+			continue;
 		}
+		
+		NSString* lite = [self getAttribute:@"lite" withElement:theme];
+		if (lite != nil) {
+			NSLog(@"%@ is lite only!", name);
+		}
+		
+		// add character to the list
+		InventoryObject* ic = [[InventoryObject new] autorelease];
+		ic.name = name;
+		ic.onlyLite = [lite boolValue];
+		
+		[retval addObject:ic];
 	}
-	NSLog(@"found (%d) themes", retval.count);
+	NSLog(@"found (%d) characters", retval.count);
 	
-	[doc release];
 	return [NSArray arrayWithArray:retval];
 }
 
-+ (Theme*) loadTheme:(NSString*)name {
-	// load XML document
-	NSString* filePath = [self themeFilePath:name];
-	GDataXMLDocument* doc = [self loadDocument:filePath];
+- (NSArray*) themeList {
+	NSMutableArray* retval = [[NSMutableArray new] autorelease];
+	
+	// read themes
+	NSArray* themes = [indexDoc.rootElement nodesForXPath:@"//Patatone/themes/theme" error:nil];	
+	for (GDataXMLElement* theme in themes) {
+		NSString* name = [self getAttribute:@"name" withElement:theme];
+		if (name == nil) {
+			continue;
+		}
+		
+		NSString* lite = [self getAttribute:@"lite" withElement:theme];
+		if (lite != nil) {
+			NSLog(@"%@ is lite only!", name);
+		}
+		
+		// add theme to the list
+		InventoryObject* it = [[InventoryObject new] autorelease];
+		it.name = name;
+		it.onlyLite = [lite boolValue];
+		[retval addObject:it];
+	}
+	NSLog(@"found (%d) themes", retval.count);
+	
+	return [NSArray arrayWithArray:retval];
+}
+
+- (InventoryTheme*) loadTheme:(InventoryObject*)otheme {
+	NSLog(@"loading theme %@ ...", otheme.name);
+	
+	// load XML theme document
+	GDataXMLDocument* doc = [XmlParser loadDocument:otheme.name];
 	
 	// load theme
-	Theme* theme = [[Theme new] autorelease];
+	InventoryTheme* theme = [[InventoryTheme new] autorelease];
 	
-	NSLog(@"loading theme %@ ...", name);
-	//[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGB565];
-	//[self loadBackgroundFrom:doc.rootElement into:theme];
-	
-	//[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_RGBA8888];
-	[self loadCharacterFrom:doc.rootElement into:theme];
 	[self loadItemsFrom:doc.rootElement into:theme];
 	
 	[doc release];
 	return theme;
 }
-
-+ (void) loadBackgroundFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
+/*
+- (void) loadBackgroundFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
 	GDataXMLElement* bg = [self getElementForXPath:@"//Patatone/theme/background" withElement:rootElement];
 	
 	NSString* name = [self getAttribute:@"name" withElement:bg];
@@ -114,7 +131,7 @@
 }
 
 
-+ (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
+- (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
 	GDataXMLElement* ch = [self getElementForXPath:@"//Patatone/theme/character" withElement:rootElement];
 	
 	NSString* name = [self getAttribute:@"name" withElement:ch];
@@ -130,29 +147,25 @@
 	theme.character = character;
 	NSLog(@"loaded character: %@ (%@, %@) [%.f,%.f]", name, image, sound, position.x, position.y);
 }
+*/
 
-
-+ (void) loadItemsFrom:(GDataXMLElement*)element into:(Theme*)theme {
+- (void) loadItemsFrom:(GDataXMLElement*)element into:(InventoryTheme*)theme {
 	NSArray* nodes = [element nodesForXPath:@"//Patatone/theme/itemset/item" error:nil];
 	for (GDataXMLElement* current in nodes) {
-		NSString* name = [self getAttribute:@"name" withElement:current];
-		NSString* image = [self getElementValue:@"image" withElement:current];
-		NSString* sound  = [self getElementValue:@"sound" withElement:current];
-		CGPoint position = [self getPositionForElement:current];
-		NSLog(@"loading item: %@ ...", name);
+		InventoryItem* item = [[InventoryItem new] autorelease];
+		item.name = [self getAttribute:@"name" withElement:current];
+		item.imageFile = [self getElementValue:@"image" withElement:current];
+		item.soundFile = [self getElementValue:@"sound" withElement:current];
+		item.position = [self getPositionForElement:current];
+		NSLog(@"loaded item: %@ (%@, %@) [%.f,%.f]", item.name, item.imageFile, item.soundFile, item.position.x, item.position.y);
 		
-		Item* item = [Item itemWithName:image sound:sound];
-		NSAssert(item != nil, @"item is nil");
-		
-		item.initialPosition = position;
+		// add item to theme
 		[theme.items addObject:item];
-		NSLog(@"added item: %@ (%@, %@) [%.f,%.f]", name, image, sound, position.x, position.y);
 	}	
+	NSLog(@"loaded (%d) items for theme %@", theme.items.count, theme.name);
 }
 
-
-+ (CGPoint) getPositionForElement:(GDataXMLElement*)element {
-	//NSLog(@"element: %@", element);
+- (CGPoint) getPositionForElement:(GDataXMLElement*)element {
 	GDataXMLElement* position = [self getElement:@"position" withElement:element];
 	
 	NSString* px = [self getAttribute:@"x" withElement:position];
@@ -162,6 +175,51 @@
 		return CGPointMake(px.floatValue, py.floatValue);
 	}
 	return CGPointZero;
+}
+
+#pragma mark -
+#pragma mark Singleton Methods
+
++ (XmlParser*) sharedInstance {
+	@synchronized (self) {
+        if (instance == nil) {
+            instance = [[super allocWithZone:NULL] init];
+            
+			instance.indexDoc = [self loadDocument:INDEX_FILE];
+			NSAssert(instance.indexDoc != nil, @"Error loading index file");
+        }
+    }
+    return instance;
+}
+
++ (id) allocWithZone:(NSZone*)zone {	
+	return [[self sharedInstance]retain];	
+}
+
+
+- (id) copyWithZone:(NSZone*)zone {
+    return self;	
+}
+
+- (id) retain {	
+    return self;	
+}
+
+- (unsigned) retainCount {
+    return NSUIntegerMax;  //denotes an object that cannot be released
+}
+
+- (void) release {
+    //do nothing
+}
+
+- (id) autorelease {
+    return self;	
+}
+
+- (void) dealloc {
+	[indexDoc release];
+	[super dealloc];
 }
 
 

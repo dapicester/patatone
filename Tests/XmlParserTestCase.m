@@ -18,13 +18,19 @@
 #import "SpriteSheetLoader.h"
 #import "cocos2d.h"
 
+
 @interface XmlParserTestCase : SenTestCase 
 @end
 
+
+static const int NUM_CHARACTERS = 3;
+static const int NUM_THEMES = 1;
+
 @implementation XmlParserTestCase
 
+/*
 - (void) testLoadDocument {
-	NSString* ok = @"/Users/paolo/Projects/Patatone/Resources/Themes.xml";
+	NSString* ok = @"/Users/paolo/Projects/Patatone/Resources/Patatone.xml";
 	GDataXMLDocument* ok_doc = [[XmlParser loadDocument:ok] autorelease];
 	STAssertTrue(ok_doc != nil, nil);
 	
@@ -32,25 +38,31 @@
 	GDataXMLDocument* ko_doc = [[XmlParser loadDocument:ko] autorelease];
 	STAssertTrue(ko_doc == nil, nil);
 }
+ */
 
-- (void) testLoadThemeList {
-	NSArray* list = [XmlParser loadThemeList];
+- (void) testSharedInstance {
+	STAssertNotNil([XmlParser sharedInstance], nil);
+	STAssertNotNil([XmlParser sharedInstance], nil);
+}
+
+- (void) testCharacterList {
+	NSArray* list = [[XmlParser sharedInstance] characterList];
+	STAssertNotNil(list, nil);
 	STAssertTrue(list.count > 0, nil);
+	STAssertTrue(list.count == NUM_CHARACTERS, nil);
 }
 
-/*
-- (void) testLoadTheme {
-	CCSpriteBatchNode* character = [SpriteSheetLoader loadSpritesWithFile:@"characters.plist"
-																 andImage:@"characters.png"];
-	CCSpriteBatchNode* items = [SpriteSheetLoader loadSpritesWithFile:@"default-items.plist" 
-															andImage:@"default-items.png"];
-	
-	Theme* theme = [XmlParser loadTheme:@"default"];
-	STAssertTrue(theme != nil, nil);
-	
-	[items release];
-	[character release];
+- (void) testThemeList {
+	NSArray* list = [[XmlParser sharedInstance] themeList];
+	STAssertNotNil(list, nil);
+	STAssertTrue(list.count > 0, nil);
+	STAssertTrue(list.count == NUM_THEMES, nil);
 }
-*/
+
+- (void) testLoadTheme {
+	NSArray* list = [[XmlParser sharedInstance] themeList];
+	InventoryObject* otheme = [list objectAtIndex:0];
+	STAssertNotNil([[XmlParser sharedInstance] loadTheme:otheme], nil);
+}
 
 @end

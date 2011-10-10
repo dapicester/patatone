@@ -8,7 +8,9 @@
 
 
 #import "PatatoneLayer.h"
-#import "XmlParser.h"
+
+#import "GameConfig.h"
+
 #import "Inventory.h"
 #import "Theme.h"
 #import "Item.h"
@@ -35,18 +37,11 @@
 
 // on "init" you need to initialize your instance
 - (id) init { 
-	// always call "super" init
-	// Apple recommends to re-assign "self" with the "super" return value
-	if ((self = [super initWithColor:ccc4(206,231,239,255)])) {
-#if (__IPHONE_OS_VERSION_MAX_ALLOWED >= 30200)
-		ipad = (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) ? YES : NO;
-#else
-		ipad = NO;
-#endif 
-		CCLOG(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
+	if ( (self = [super initWithColor:ccc4(206,231,239,255)]) ) {
+		CCLOG(@"Running as an %@ application", IS_IPAD() ? @"iPad" : @"iPhone/iPod");
 		
-		// load themes from XML
-		inventory = [[Inventory alloc] initWithLayerDelegate:self];
+		// load inventory from XML files
+		inventory = [Inventory new];
 		CCLOG(@"inventory loaded");
 		
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
@@ -56,6 +51,7 @@
 	return self;
 }
 
+/*
 - (void) setThemeBatchNode:(CCSpriteBatchNode*)node {
 	itemsNode = node;
 	[self addChild:itemsNode];
@@ -88,9 +84,9 @@
 		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
 	}
 }
-
+*/
 - (void) orderItems {
-	for (Item* item in inventory.theme.items) {
+	for (Item* item in theme.items) {
 		[item stopAllActions];
 		CCMoveTo* move = [CCMoveTo actionWithDuration:0.2 position:item.initialPosition];
 		CCSequence* seq = [CCSequence actions:move, nil];
@@ -98,7 +94,7 @@
 	}
 }
 
-- (void)registerWithTouchDispatcher {
+- (void) registerWithTouchDispatcher {
     [[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
 }
 
@@ -111,7 +107,7 @@
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
     Item* newSprite = nil;
-    for (Item* sprite in inventory.theme.items) {
+    for (Item* sprite in theme.items) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;
@@ -151,7 +147,7 @@
     }
 }
 
-- (void)ccTouchMoved:(UITouch*)touch withEvent:(UIEvent*)event {       
+- (void) ccTouchMoved:(UITouch*)touch withEvent:(UIEvent*)event {       
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
 	
     CGPoint oldTouchLocation = [touch previousLocationInView:touch.view];
