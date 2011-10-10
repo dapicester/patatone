@@ -27,6 +27,7 @@
 #pragma mark Character
 
 @implementation InventoryCharacter
+@synthesize position;
 @end
 
 

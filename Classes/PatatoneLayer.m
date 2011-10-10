@@ -12,11 +12,19 @@
 #import "GameConfig.h"
 
 #import "Inventory.h"
+#import "InventoryObjects.h"
+
 #import "Theme.h"
 #import "Item.h"
 
 #import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
+
+
+@interface PatatoneLayer ()
+- (void) loadCharacter:(NSInteger)index;
+@end
+
 
 @implementation PatatoneLayer
 
@@ -44,11 +52,32 @@
 		inventory = [Inventory new];
 		CCLOG(@"inventory loaded");
 		
+		// load character
+		[self loadCharacter:inventory.currentCharacterId];
+		
+		// load items
+		//[self loadItems:inventory.currentThemeId];
+		
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
 		self.isTouchEnabled = YES;	
 	}
 	return self;
+}
+		 
+- (void) loadCharacter:(NSInteger)index {
+	[self removeChild:character cleanup:YES];
+	
+	InventoryCharacter* c = [inventory.characterList objectAtIndex:index];
+	
+	// file name defaults to [name].png
+	NSString* file = [NSString stringWithFormat:@"%@.png", c.name];
+	character = [Item spriteWithFile:file];
+	character.position = c.position;
+	character.anchorPoint = ccp(0.5, 0.5);
+	
+	[self addChild:character];
+	CCLOG(@"character set");
 }
 
 /*

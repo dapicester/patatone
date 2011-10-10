@@ -984,6 +984,8 @@
 			isa = PBXGroup;
 			children = (
 				E0F80F5D120A0182005866B8 /* GameConfig.h */,
+				526AD80614288D6200DF7ABE /* Item.h */,
+				526AD80714288D6200DF7ABE /* Item.m */,
 				506EDC2F102F528A00A389B3 /* PatatoneLayer.h */,
 				506EDC30102F528A00A389B3 /* PatatoneLayer.m */,
 				E0F80F5E120A0182005866B8 /* RootViewController.h */,
@@ -996,8 +998,6 @@
 		5200D1F41432BA2A00E33E2B /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				526AD80614288D6200DF7ABE /* Item.h */,
-				526AD80714288D6200DF7ABE /* Item.m */,
 				52912CDD1442D56D00EAE650 /* InventoryObjects.h */,
 				52912CDE1442D56D00EAE650 /* InventoryObjects.m */,
 				5213C2171429C7980066A32B /* Inventory.h */,

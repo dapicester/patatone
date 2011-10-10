@@ -17,13 +17,7 @@
 #pragma mark XmlParser Extension
 
 @interface XmlParser()
-/*
-/// Load background into theme.
-- (void) loadBackgroundFrom:(GDataXMLElement*)rootElement into:(Theme*)theme;
 
-/// Load character into theme.
-- (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme;
- */
 /// Load items into theme.
 - (void) loadItemsFrom:(GDataXMLElement*)element into:(InventoryTheme*)theme;
 
@@ -51,20 +45,13 @@ static XmlParser* instance;
 	
 	// read characters
 	NSArray* characters = [indexDoc.rootElement nodesForXPath:@"//Patatone/characters/character" error:nil];	
-	for (GDataXMLElement* theme in characters) {
-		NSString* name = [self getAttribute:@"name" withElement:theme];
-		if (name == nil) {
-			continue;
-		}
+	for (GDataXMLElement* c in characters) {
+		InventoryCharacter* ic = [[InventoryCharacter new] autorelease];
+		ic.name = [self getAttribute:@"name" withElement:c];
+		ic.onlyLite = [self getAttribute:@"lite" withElement:c].boolValue;
+		ic.position = [self getPositionForElement:c];
 		
-		NSString* lite = [self getAttribute:@"lite" withElement:theme];
-		
-		// add character to the list
-		InventoryObject* ic = [[InventoryObject new] autorelease];
-		ic.name = name;
-		ic.onlyLite = [lite boolValue];
 		//if (ic.onlyLite) NSLog(@"%@ is lite only!", name);
-		
 		[retval addObject:ic];
 	}
 	NSLog(@"found (%d) characters", retval.count);
@@ -114,21 +101,6 @@ static XmlParser* instance;
 	return theme;
 }
 /*
-- (void) loadBackgroundFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
-	GDataXMLElement* bg = [self getElementForXPath:@"//Patatone/theme/background" withElement:rootElement];
-	
-	NSString* name = [self getAttribute:@"name" withElement:bg];
-	NSString* image = [self getElementValue:@"image" withElement:bg];
-	NSLog(@"loading background: %@ ...", name);
-	
-	CCSprite* background = [CCSprite spriteWithFile:image];
-	NSAssert(background != nil, @"background is nil!");
-	
-	theme.background = background;
-	NSLog(@"loaded background: %@ (%@)", name, image);
-}
-
-
 - (void) loadCharacterFrom:(GDataXMLElement*)rootElement into:(Theme*)theme {
 	GDataXMLElement* ch = [self getElementForXPath:@"//Patatone/theme/character" withElement:rootElement];
 	

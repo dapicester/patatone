@@ -30,8 +30,12 @@
 
 - (void) testInit {
 	STAssertNotNil(inventory, nil);
+	
 	STAssertNotNil(inventory.characterList, nil);
 	STAssertNotNil(inventory.themeList, nil);
+	
+	STAssertEquals((NSInteger)0, inventory.currentCharacterId, nil);
+	STAssertEquals((NSInteger)0, inventory.currentThemeId, nil);
 	STAssertTrue([inventory.currentCharacter isEqualToString:@"potato"], nil);
 	STAssertTrue([inventory.currentTheme isEqualToString:@"default"], nil);
 	
@@ -39,6 +43,11 @@
 	[self printInventoryObjects:inventory.themeList];
 }
 
+- (void) testLoadTheme {
+	[inventory loadTheme:0];
+	
+	STAssertNotNil(inventory.theme, nil);
+}
 
 
 #pragma mark Utilities

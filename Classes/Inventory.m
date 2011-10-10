@@ -16,6 +16,8 @@
 
 @synthesize characterList;
 @synthesize themeList;
+@synthesize currentCharacterId = currentCharacter;
+@synthesize currentThemeId = currentTheme;
 @dynamic currentCharacter;
 @dynamic currentTheme;
 @synthesize theme;
@@ -54,7 +56,6 @@
 
 - (void) loadTheme:(NSInteger)index {
 	self.theme = [[XmlParser sharedInstance] loadTheme:[themeList objectAtIndex:index]];
-	// TODO: notify layer
 }
 
 /*

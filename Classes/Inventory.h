@@ -26,6 +26,8 @@
 
 @property (nonatomic, retain) NSArray* characterList;
 @property (nonatomic, retain) NSArray* themeList;
+@property (nonatomic, readonly) NSInteger currentCharacterId;
+@property (nonatomic, readonly) NSInteger currentThemeId;
 @property (nonatomic, readonly) NSString* currentCharacter;
 @property (nonatomic, readonly) NSString* currentTheme;
 @property (nonatomic, retain) InventoryTheme* theme;
