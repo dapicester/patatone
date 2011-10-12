@@ -25,7 +25,7 @@
 
 
 static const int NUM_CHARACTERS = 3;
-static const int NUM_THEMES = 1;
+static const int NUM_THEMES = 3;
 
 @implementation XmlParserTestCase
 
@@ -62,11 +62,11 @@ static const int NUM_THEMES = 1;
 
 - (void) testLoadTheme {
 	NSArray* list = [[XmlParser sharedInstance] themeList];
-	InventoryObject* otheme = [list objectAtIndex:0];
-	InventoryTheme* theme = [[XmlParser sharedInstance] loadTheme:otheme];
-	STAssertNotNil(theme, nil);
-	STAssertTrue(theme.items.count > 0, nil);
-	//for (InventoryItem* item in theme.
+	for (InventoryObject* otheme in list) {
+		InventoryTheme* theme = [[XmlParser sharedInstance] loadTheme:otheme];
+		STAssertNotNil(theme, nil);
+		STAssertTrue(theme.items.count > 0, nil);
+	}
 }
 
 @end

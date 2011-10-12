@@ -45,17 +45,22 @@ static XmlParser* instance;
 	NSMutableArray* retval = [[NSMutableArray new] autorelease];
 	
 	// read characters
-	NSArray* characters = [indexDoc.rootElement nodesForXPath:@"//Patatone/characters/character" error:nil];	
+	NSArray* characters = [indexDoc.rootElement nodesForXPath:@"//Patatone/characters/character" error:nil];
+	int lite = 0;
 	for (GDataXMLElement* c in characters) {
 		InventoryCharacter* ic = [[InventoryCharacter new] autorelease];
+		
 		ic.name = [self getAttribute:@"name" withElement:c];
 		ic.onlyLite = [self getAttribute:@"lite" withElement:c].boolValue;
 		ic.position = [self getPositionForElement:c];
+		if (ic.onlyLite) {
+			//NSLog(@"%@ is lite only!", ic.name);
+			lite++;
+		}
 		
-		//if (ic.onlyLite) NSLog(@"%@ is lite only!", name);
 		[retval addObject:ic];
 	}
-	NSLog(@"XmlParser: found (%d) characters", retval.count);
+	NSLog(@"XmlParser: found (%d) characters, (%d) lite", retval.count, lite);
 	
 	return [NSArray arrayWithArray:retval];
 }
@@ -65,24 +70,21 @@ static XmlParser* instance;
 	NSMutableArray* retval = [[NSMutableArray new] autorelease];
 	
 	// read themes
-	NSArray* themes = [indexDoc.rootElement nodesForXPath:@"//Patatone/themes/theme" error:nil];	
+	NSArray* themes = [indexDoc.rootElement nodesForXPath:@"//Patatone/themes/theme" error:nil];
+	int lite = 0;
 	for (GDataXMLElement* theme in themes) {
-		NSString* name = [self getAttribute:@"name" withElement:theme];
-		if (name == nil) {
-			continue;
-		}
-		
-		NSString* lite = [self getAttribute:@"lite" withElement:theme];
-		
-		// add theme to the list
 		InventoryObject* it = [[InventoryObject new] autorelease];
-		it.name = name;
-		it.onlyLite = [lite boolValue];
-		//if (it.onlyLite) NSLog(@"%@ is lite only!", name);
+		
+		it.name = [self getAttribute:@"name" withElement:theme];
+		it.onlyLite = [self getAttribute:@"lite" withElement:theme].boolValue;
+		if (it.onlyLite) {
+			//NSLog(@"%@ is lite only!", it.name);
+			lite++;
+		}
 		
 		[retval addObject:it];
 	}
-	NSLog(@"XmlParser: found (%d) themes", retval.count);
+	NSLog(@"XmlParser: found (%d) themes, (%d) lite", retval.count, lite);
 	
 	return [NSArray arrayWithArray:retval];
 }

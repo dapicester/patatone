@@ -37,7 +37,7 @@
 	STAssertEquals((NSInteger)0, inventory.currentCharacterId, nil);
 	STAssertEquals((NSInteger)0, inventory.currentThemeId, nil);
 	STAssertTrue([inventory.currentCharacter isEqualToString:@"potato"], nil);
-	STAssertTrue([inventory.currentTheme isEqualToString:@"default"], nil);
+	STAssertTrue([inventory.currentTheme isEqualToString:@"boy"], nil);
 	
 	[self printInventoryObjects:inventory.characterList];
 	[self printInventoryObjects:inventory.themeList];

@@ -12,6 +12,8 @@
 		</character>
 	</characters>
 	<themes>
-		<theme name="default" lite="yes"/>
+		<theme name="boy" lite="yes"/>
+		<theme name="girl" lite="no"/>
+		<theme name="monster" lite="no"/>
 	</themes>
 </Patatone>

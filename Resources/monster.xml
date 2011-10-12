@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patatone>
+	<theme name="monster" demo="no">
+		<itemset name="default">
+			<item name="ear1-left">
+				<position x="912" y="564"/>
+				<image>ear3-left.png</image>
+				<sound>ear.wav</sound>
+			</item>
+			<item name="ear1-right">
+				<position x="978" y="564"/>
+				<image>ear3-right.png</image>
+				<sound>ear.wav</sound>
+			</item>
+			<item name="ear2-left">
+				<position x="802" y="560"/>
+				<image>ear4-left.png</image>
+				<sound>ear.wav</sound>
+			</item>
+			<item name="ear2-right">
+				<position x="852" y="560"/>
+				<image>ear4-right.png</image>
+				<sound>ear.wav</sound>
+			</item>
+			<item name="tear">
+				<position x="734" y="452"/>
+				<image>tear2.png</image>
+				<sound>blank.wav</sound>
+			</item>
+			<item name="eye1-right">
+				<position x="676" y="646"/>
+				<image>eye2-right.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eye1-left">
+				<position x="614" y="646"/>
+				<image>eye2-left.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eye2-right">
+				<position x="824" y="652"/>
+				<image>eye7.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eye2-left">
+				<position x="750" y="652"/>
+				<image>eye7.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eye3-right">
+				<position x="652" y="716"/>
+				<image>eye8.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eye3-left">
+				<position x="586" y="716"/>
+				<image>eye8.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eye4-right">
+				<position x="966" y="656"/>
+				<image>eye10.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eye4-left">
+				<position x="906" y="656"/>
+				<image>eye10.png</image>
+				<sound>eye.wav</sound>
+			</item>
+			<item name="eyebrow1-right">
+				<position x="974" y="724"/>
+				<image>eyebrow1-right.png</image>
+				<sound>eyebrow.wav</sound>
+			</item>
+			<item name="eyebrow1-left">
+				<position x="900" y="724"/>
+				<image>eyebrow1-left.png</image>
+				<sound>eyebrow.wav</sound>
+			</item>
+			<item name="eyebrow2-right">
+				<position x="810" y="718"/>
+				<image>eyebrow3-right.png</image>
+				<sound>eyebrow.wav</sound>
+			</item>
+			<item name="eyebrow2-left">
+				<position x="726" y="718"/>
+				<image>eyebrow3-left.png</image>
+				<sound>eyebrow.wav</sound>
+			</item>
+			<item name="hair1">
+				<position x="793" y="272"/>
+				<image>hair3.png</image>
+				<sound>hair.wav</sound>
+			</item>
+			<item name="hair2">
+				<position x="797" y="162"/>
+				<image>hair4.png</image>
+				<sound>hair.wav</sound>
+			</item>
+			<item name="hat1">
+				<position x="624" y="88"/>
+				<image>hat2.png</image>
+				<sound>hat.wav</sound>
+			</item>
+			<item name="hat2">
+				<position x="824" y="58"/>
+				<image>hat4.png</image>
+				<sound>hat.wav</sound>
+			</item>
+			<item name="moustache1">
+				<position x="634" y="480"/>
+				<image>moustache2.png</image>
+				<sound>moustache.wav</sound>
+			</item>
+			<item name="moustache2">
+				<position x="638" y="424"/>
+				<image>moustache3.png</image>
+				<sound>moustache.wav</sound>
+			</item>
+			<item name="mouth1">
+				<position x="804" y="346"/>
+				<image>mouth2.png</image>
+				<sound>mouth.wav</sound>
+			</item>
+			<item name="mouth2">
+				<position x="670" y="340"/>
+				<image>mouth3.png</image>
+				<sound>mouth.wav</sound>
+			</item>
+			<item name="mouth3">
+				<position x="934" y="344"/>
+				<image>mouth4.png</image>
+				<sound>mouth.wav</sound>
+			</item>
+            <item name="mouth4">
+				<position x="914" y="344"/>
+				<image>mouth9.png</image>
+				<sound>mouth.wav</sound>
+			</item>
+			<item name="nose1">
+				<position x="969" y="454"/>
+				<image>nose1.png</image>
+				<sound>nose.wav</sound>
+			</item>
+			<item name="nose2">
+				<position x="879" y="454"/>
+				<image>nose3.png</image>
+				<sound>nose.wav</sound>
+			</item>
+			<item name="horns">
+				<position x="667" y="558"/>
+				<image>horns.png</image>
+				<sound>blank.wav</sound>
+			</item>
+			<item name="gag">
+				<position x="632" y="202"/>
+				<image>gag.png</image>
+				<sound>blank.wav</sound>
+			</item>
+			<item name="lollipop">
+				<position x="959" y="142"/>
+				<image>lollipop.png</image>
+				<sound>blank.wav</sound>
+			</item>
+		</itemset>
+	</theme>
+</Patatone>
