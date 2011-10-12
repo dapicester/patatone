@@ -8,18 +8,35 @@
 
 #import <Foundation/Foundation.h>
 
-@class Theme;
+@class InventoryObject;
+@class InventoryCharacter;
+@class InventoryTheme;
+@class GDataXMLDocument;
 
 /**
- Load the available themes from the XML file 
- and store them into an Inventory class.
+ Load information from an XML file.
  */
-@interface XmlParser : NSObject 
+@interface XmlParser : NSObject {
+	GDataXMLDocument* indexDoc;
+	GDataXMLDocument* charactersDoc;
+}
+
+@property (nonatomic, retain) GDataXMLDocument* indexDoc;
+@property (nonatomic, retain) GDataXMLDocument* charactersDoc;
+
+/// Access the shared instance.
++ (XmlParser*) sharedInstance;
+
+/// Load the list of available characters.
+- (NSArray*) characterList;
 
 /// Load the list of available themes.
-+ (NSArray*) loadThemeList;
+- (NSArray*) themeList;
+
+/// Load the given character
+- (InventoryCharacter*) loadCharacter:(InventoryObject*)object;
 
 /// Load the given theme.
-+ (Theme*) loadTheme:(NSString*)name;
+- (InventoryTheme*) loadTheme:(InventoryObject*)object;
 
 @end

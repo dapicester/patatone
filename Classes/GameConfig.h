@@ -9,6 +9,8 @@
 #ifndef __GAME_CONFIG_H
 #define __GAME_CONFIG_H
 
+#define IS_IPAD() ( (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) ? YES : NO )
+
 //
 // Supported Autorotations:
 //		None,

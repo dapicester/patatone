@@ -18,4 +18,6 @@
 
 + (CCSpriteBatchNode*) loadSpritesWithFile:(NSString*)list andImage:(NSString*)image;
 
++ (CCSpriteBatchNode*) loadSpritesForTheme:(NSString*)name;
+
 @end

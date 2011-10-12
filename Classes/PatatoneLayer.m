@@ -8,15 +8,31 @@
 
 
 #import "PatatoneLayer.h"
-#import "XmlParser.h"
+
+#import "GameConfig.h"
+
 #import "Inventory.h"
+#import "InventoryObjects.h"
+
 #import "Theme.h"
 #import "Item.h"
 
 #import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
+#import "SpriteSheetLoader.h"
+
+
+@interface PatatoneLayer ()
+- (void) loadCharacter:(NSInteger)index;
+- (void) loadItems;
+@end
+
 
 @implementation PatatoneLayer
+
+@synthesize inventory;
+@synthesize character;
+@synthesize theme;
 
 + (CCScene*) scene {
 	// 'scene' is an autorelease object.
@@ -33,21 +49,20 @@
 }
 
 
-// on "init" you need to initialize your instance
 - (id) init { 
-	// always call "super" init
-	// Apple recommends to re-assign "self" with the "super" return value
-	if ((self = [super initWithColor:ccc4(206,231,239,255)])) {
-#if (__IPHONE_OS_VERSION_MAX_ALLOWED >= 30200)
-		ipad = (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) ? YES : NO;
-#else
-		ipad = NO;
-#endif 
-		CCLOG(@"Running as an %@ application", ipad ? @"iPad" : @"iPhone/iPod");
+	if ( (self = [super initWithColor:ccc4(206,231,239,255)]) ) {
+		CCLOG(@"PatatoneLayer: Running as an %@ application", IS_IPAD() ? @"iPad" : @"iPhone/iPod");
 		
-		// load themes from XML
-		inventory = [[Inventory alloc] initWithLayerDelegate:self];
-		CCLOG(@"inventory loaded");
+		// load inventory from XML files
+		self.inventory = [Inventory new];
+		CCLOG(@"PatatoneLayer: inventory loaded");
+		
+		// load character
+		[self loadCharacter:inventory.currentCharacterId];
+		
+		// load items
+		self.theme = [Theme new];
+		[self loadItems];
 		
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
@@ -56,41 +71,62 @@
 	return self;
 }
 
-- (void) setThemeBatchNode:(CCSpriteBatchNode*)node {
-	itemsNode = node;
-	[self addChild:itemsNode];
-	CCLOG(@"theme sprites loaded");
-}
-
-- (void) setCharactersBatchNode:(CCSpriteBatchNode*)node {
-	charactersNode = node;
-	[self addChild:charactersNode];
-	CCLOG(@"character sprites loaded");
-}
-
+/*
 - (void) setBackground:(CCSprite *)sprite {
 	background = sprite;
 	background.anchorPoint = CGPointZero;
 	[self addChild:background];
 	CCLOG(@"background set");
-}
+} 
+ */
 
-- (void) setCharacter:(Item*)item {
-	character = item;
+- (void) loadCharacter:(NSInteger)index {
+	// unload current character
+	[self removeChild:character cleanup:YES];
+	CCLOG(@"PatatoneLayer: unloaded current character");
+	
+	// load new character from the inventory
+	[inventory loadCharacter:index];
+	InventoryCharacter* c = inventory.character;
+	
+	// file name defaults to [name].png
+	NSString* file = [NSString stringWithFormat:@"%@.png", c.name];
+	character = [Item spriteWithFile:file];
+	character.position = c.position;
 	character.anchorPoint = ccp(0.5, 0.5);
+	
 	[self addChild:character];
-	CCLOG(@"character set");
+	CCLOG(@"PatatoneLayer: character loaded");
 }
 
-- (void) setItems:(NSArray *)items {
-	for (Item* item in items) {
+- (void) loadItems {
+	// unload current items
+	for (Item* i in theme.items) {
+		[self removeChild:i cleanup:YES];
+	}
+	[theme clear];
+	[self removeChild:itemsNode cleanup:YES];
+	CCLOG(@"PatatoneLayer: unloaded current items");
+	
+	// preload theme sprite sheets
+	itemsNode = [SpriteSheetLoader loadSpritesForTheme:inventory.currentTheme];
+	[self addChild:itemsNode];
+	CCLOG(@"PatatoneLayer: preloaded sprite sheets");
+	
+	// load new items from the inventory
+	for (InventoryItem* i in inventory.theme.items) {
+		Item* item = [Item itemWithFrame:i.imageFile sound:i.soundFile];
+		item.initialPosition = i.position;
+		[theme addItem:item];
+	
 		[self addChild:item];
 		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
 	}
+	CCLOG(@"PatatoneLayer: theme loaded");
 }
 
 - (void) orderItems {
-	for (Item* item in inventory.theme.items) {
+	for (Item* item in theme.items) {
 		[item stopAllActions];
 		CCMoveTo* move = [CCMoveTo actionWithDuration:0.2 position:item.initialPosition];
 		CCSequence* seq = [CCSequence actions:move, nil];
@@ -98,20 +134,21 @@
 	}
 }
 
-- (void)registerWithTouchDispatcher {
+- (void) registerWithTouchDispatcher {
     [[CCTouchDispatcher sharedDispatcher] addTargetedDelegate:self priority:0 swallowsTouches:YES];
 }
 
 - (void) dealloc {
 	[inventory release];
-	inventory = nil;
+	[theme release];
 	[super dealloc];
 }
 
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
     Item* newSprite = nil;
-    for (Item* sprite in inventory.theme.items) {
+	// reverse order: first select last placed item 
+    for (Item* sprite in [theme.items reverseObjectEnumerator]) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;
@@ -139,9 +176,10 @@
 
 - (BOOL) ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
+	//CCLOG(@"PatatoneLayer: touch location: (%4.f, %4.f)", touchLocation.x, touchLocation.y);
     [self selectSpriteForTouch:touchLocation]; 
-	NSLog(@"pos: x = %f\t y = %f", selSprite.position.x, selSprite.position.y);
-    return TRUE;    
+	CCLOG(@"PatatoneLayer: sprite position: (%4.f, %4.f)", selSprite.position.x, selSprite.position.y);
+	return TRUE;    
 }
 
 - (void) panForTranslation:(CGPoint)translation {    
@@ -151,7 +189,7 @@
     }
 }
 
-- (void)ccTouchMoved:(UITouch*)touch withEvent:(UIEvent*)event {       
+- (void) ccTouchMoved:(UITouch*)touch withEvent:(UIEvent*)event {       
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
 	
     CGPoint oldTouchLocation = [touch previousLocationInView:touch.view];

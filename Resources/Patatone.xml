@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patatone>
+	<characters>
+		<character name="potato" lite="yes"/>
+		<character name="onion"/>
+		<character name="carrot"/>
+	</characters>
+	<themes>
+		<theme name="boy" lite="yes"/>
+		<theme name="girl" lite="no"/>
+		<theme name="monster" lite="no"/>
+	</themes>
+</Patatone>

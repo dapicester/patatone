@@ -19,4 +19,11 @@
 	return [CCSpriteBatchNode batchNodeWithFile:image];
 }
 
++ (CCSpriteBatchNode*) loadSpritesForTheme:(NSString*)name {
+	// file names defaults to [name].plist and [name].png
+	NSString* plist = [NSString stringWithFormat:@"%@.plist", name];
+	NSString* png = [NSString stringWithFormat:@"%@.png", name];
+	return [self loadSpritesWithFile:plist andImage:png];
+}
+
 @end

@@ -10,6 +10,8 @@
 #import <CoreGraphics/CGGeometry.h>
 #import "CCSprite.h"
 
+// FIXME: rinominare in ItemSprite
+
 /**
  A Patatone item, i.e. a sprite with a sound.
  */

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patatone>
+	<characters>
+		<character name="potato">
+			<position x="256" y="384"/>
+		</character>
+		<character name="onion">
+			<position x="290" y="384"/>
+		</character>
+		<character name="carrot">
+			<position x="256" y="384"/>
+		</character>
+	</characters>
+</Patatone>

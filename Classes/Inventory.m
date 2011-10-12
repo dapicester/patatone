@@ -7,42 +7,64 @@
 //
 
 #import "Inventory.h"
-#import "Theme.h"
-#import "XmlParser.h"
-#import "SpriteSheetLoader.h"
 
-@class CCSpriteBatchNode;
+#import "InventoryObjects.h"
+#import "XmlParser.h"
 
 
 @implementation Inventory
 
+@synthesize characterList;
 @synthesize themeList;
+@synthesize currentCharacterId = currentCharacter;
+@synthesize currentThemeId = currentTheme;
+@dynamic currentCharacter;
+@dynamic currentTheme;
+@synthesize character;
 @synthesize theme;
 
-- (id) initWithLayerDelegate:(id<LayerDelegate>)ldelegate {
+- (id) init {
 	if ( (self = [super init]) ) {
-		delegate = ldelegate;
+		// load configuration from XML
+		XmlParser* parser = [XmlParser sharedInstance];
+		self.characterList = [parser characterList];
+		self.themeList = [parser themeList];
 		
-		// load theme list from XML
-		self.themeList = [XmlParser loadThemeList];
-		
-		// load characters sprites
-		[self loadCharacters];
-		
-		// load the first theme
-		[self changeTheme:[themeList objectAtIndex:0]];
+		// load the defaults
+		currentCharacter = 0;
+		currentTheme = 0;
+		[self loadTheme:0];
 	}
 	return self;
 }
 
 - (void) dealloc {
+	[characterList release];
 	[themeList release];
-	self.themeList = nil;
+	[character release];
 	[theme release];
-	self.theme = nil;
 	[super dealloc];
 }
 
+- (NSString*) currentCharacter {
+	InventoryObject* o = [characterList objectAtIndex:currentCharacter];
+	return o.name;
+}
+
+- (NSString*) currentTheme {
+	InventoryObject* o = [themeList objectAtIndex:currentTheme];
+	return o.name;
+}
+
+- (void) loadTheme:(NSInteger)index {
+	self.theme = [[XmlParser sharedInstance] loadTheme:[themeList objectAtIndex:index]];
+}
+
+- (void) loadCharacter:(NSInteger)index {
+	self.character = [[XmlParser sharedInstance] loadCharacter:[characterList objectAtIndex:index]];
+}
+
+/*
 - (void) loadCharacters {
 	// preload characters sprite sheets
 	NSString* imageFile = @"characters.png";
@@ -59,10 +81,11 @@
 	CCSpriteBatchNode* themeNode = [SpriteSheetLoader loadSpritesWithFile:listFile andImage:imageFile];
 	[delegate setThemeBatchNode:themeNode];
 	
-	self.theme = [XmlParser loadTheme:name];
+	self.theme = [[XmlParser sharedInstance] loadTheme:name];
 	//[delegate setBackground:theme.background];
 	[delegate setCharacter:theme.character];
 	[delegate setItems:theme.items];
 }
+ */
 
 @end

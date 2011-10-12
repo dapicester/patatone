@@ -12,7 +12,7 @@
 @implementation Item
 
 @synthesize soundfile;
-//@synthesize initialPosition;
+
 
 + (Item*) itemWithName:(NSString *)name sound:(NSString *)sound {	
 	Item* item = nil;
@@ -43,6 +43,7 @@
 	return item;
 }
 
+
 - (CGPoint) initialPosition {
 	return initialPosition;
 }
@@ -52,10 +53,12 @@
 	self.position = initialPosition;
 }
 
+
 - (void) dealloc {
 	[soundfile release];
 	soundfile = nil;
 	[super dealloc];
 }
+
 
 @end
