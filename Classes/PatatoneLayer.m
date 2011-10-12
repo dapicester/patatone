@@ -86,7 +86,8 @@
 	CCLOG(@"PatatoneLayer: unloaded current character");
 	
 	// load new character from the inventory
-	InventoryCharacter* c = [inventory.characterList objectAtIndex:index];
+	[inventory loadCharacter:index];
+	InventoryCharacter* c = inventory.character;
 	
 	// file name defaults to [name].png
 	NSString* file = [NSString stringWithFormat:@"%@.png", c.name];

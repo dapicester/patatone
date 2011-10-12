@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
+@class InventoryCharacter;
 @class InventoryTheme;
 
 /**
@@ -21,6 +22,7 @@
 	NSInteger currentCharacter;
 	NSInteger currentTheme;
 	
+	InventoryCharacter* character;
 	InventoryTheme* theme;
 }
 
@@ -30,11 +32,14 @@
 @property (nonatomic, readonly) NSInteger currentThemeId;
 @property (nonatomic, readonly) NSString* currentCharacter;
 @property (nonatomic, readonly) NSString* currentTheme;
+@property (nonatomic, retain) InventoryCharacter* character;
 @property (nonatomic, retain) InventoryTheme* theme;
 
 /// Set the current theme.
 //- (void) loadTheme:(NSString*)index;
 - (void) loadTheme:(NSInteger)index;
 
+// Set the current character.
+- (void) loadCharacter:(NSInteger)index;
 
 @end

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Patatone>
-	<theme name="girl" demo="no">
+	<theme name="girl">
 		<itemset name="default">
 			<item name="ear1-left">
 				<position x="912" y="564"/>

@@ -28,6 +28,9 @@
 	inventory = [[Inventory new] autorelease];
 }
 
+static const NSString* FIRST_THEME = @"boy";
+static const NSString* FIRST_CHAR = @"potato";
+
 - (void) testInit {
 	STAssertNotNil(inventory, nil);
 	
@@ -36,17 +39,29 @@
 	
 	STAssertEquals((NSInteger)0, inventory.currentCharacterId, nil);
 	STAssertEquals((NSInteger)0, inventory.currentThemeId, nil);
-	STAssertTrue([inventory.currentCharacter isEqualToString:@"potato"], nil);
-	STAssertTrue([inventory.currentTheme isEqualToString:@"boy"], nil);
+	STAssertTrue([FIRST_CHAR isEqualToString:inventory.currentCharacter], nil);
+	STAssertTrue([FIRST_THEME isEqualToString:inventory.currentTheme], nil);
 	
 	[self printInventoryObjects:inventory.characterList];
 	[self printInventoryObjects:inventory.themeList];
 }
 
 - (void) testLoadTheme {
-	[inventory loadTheme:0];
-	
-	STAssertNotNil(inventory.theme, nil);
+	NSUInteger index = 0;
+	for (InventoryObject* o in inventory.themeList) {
+		[inventory loadTheme:index];
+		STAssertNotNil(inventory.theme, nil);
+		STAssertTrue([o.name isEqualToString:inventory.currentTheme], nil);
+	}
+}
+
+- (void) testLoadCharacter {
+	NSUInteger index = 0;
+	for (InventoryObject* o in inventory.characterList) {
+		[inventory loadCharacter:index];
+		STAssertNotNil(inventory.character, nil);
+		STAssertTrue([o.name isEqualToString:inventory.currentCharacter], nil);
+	}
 }
 
 

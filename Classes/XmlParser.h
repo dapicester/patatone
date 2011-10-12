@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 @class InventoryObject;
+@class InventoryCharacter;
 @class InventoryTheme;
 @class GDataXMLDocument;
 
@@ -17,9 +18,11 @@
  */
 @interface XmlParser : NSObject {
 	GDataXMLDocument* indexDoc;
+	GDataXMLDocument* charactersDoc;
 }
 
 @property (nonatomic, retain) GDataXMLDocument* indexDoc;
+@property (nonatomic, retain) GDataXMLDocument* charactersDoc;
 
 /// Access the shared instance.
 + (XmlParser*) sharedInstance;
@@ -30,7 +33,10 @@
 /// Load the list of available themes.
 - (NSArray*) themeList;
 
+/// Load the given character
+- (InventoryCharacter*) loadCharacter:(InventoryObject*)object;
+
 /// Load the given theme.
-- (InventoryTheme*) loadTheme:(InventoryObject*)otheme;
+- (InventoryTheme*) loadTheme:(InventoryObject*)object;
 
 @end

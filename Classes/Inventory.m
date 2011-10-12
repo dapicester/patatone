@@ -20,6 +20,7 @@
 @synthesize currentThemeId = currentTheme;
 @dynamic currentCharacter;
 @dynamic currentTheme;
+@synthesize character;
 @synthesize theme;
 
 - (id) init {
@@ -40,6 +41,7 @@
 - (void) dealloc {
 	[characterList release];
 	[themeList release];
+	[character release];
 	[theme release];
 	[super dealloc];
 }
@@ -56,6 +58,10 @@
 
 - (void) loadTheme:(NSInteger)index {
 	self.theme = [[XmlParser sharedInstance] loadTheme:[themeList objectAtIndex:index]];
+}
+
+- (void) loadCharacter:(NSInteger)index {
+	self.character = [[XmlParser sharedInstance] loadCharacter:[characterList objectAtIndex:index]];
 }
 
 /*

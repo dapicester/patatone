@@ -216,6 +216,9 @@
 		52E9440D14458B02006DC2DC /* boy.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E943DC14458A10006DC2DC /* boy.xml */; };
 		52E9440E14458B02006DC2DC /* girl.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E943DF14458A10006DC2DC /* girl.xml */; };
 		52E9440F14458B02006DC2DC /* monster.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E943E214458A10006DC2DC /* monster.xml */; };
+		52E94450144593D8006DC2DC /* characters.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E9444F144593D8006DC2DC /* characters.xml */; };
+		52E94451144593D8006DC2DC /* characters.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E9444F144593D8006DC2DC /* characters.xml */; };
+		52E94452144593D8006DC2DC /* characters.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E9444F144593D8006DC2DC /* characters.xml */; };
 		DC6640030F83B3EA000B3E49 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */; };
 		DC6640050F83B3EA000B3E49 /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640040F83B3EA000B3E49 /* OpenAL.framework */; };
 		DCCBF1B70F6022AE0040855A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */; };
@@ -557,6 +560,7 @@
 		52E943E014458A10006DC2DC /* monster.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = monster.plist; sourceTree = "<group>"; };
 		52E943E114458A10006DC2DC /* monster.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = monster.png; sourceTree = "<group>"; };
 		52E943E214458A10006DC2DC /* monster.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = monster.xml; sourceTree = "<group>"; };
+		52E9444F144593D8006DC2DC /* characters.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = characters.xml; sourceTree = "<group>"; };
 		DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		DC6640040F83B3EA000B3E49 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -1073,6 +1077,7 @@
 		52912D4A1442E4F300EAE650 /* Characters */ = {
 			isa = PBXGroup;
 			children = (
+				52E9444F144593D8006DC2DC /* characters.xml */,
 				52912D4B1442E52000EAE650 /* carrot.png */,
 				52912D4C1442E52000EAE650 /* onion.png */,
 				52912D4D1442E52000EAE650 /* potato.png */,
@@ -1606,6 +1611,7 @@
 				52E943E914458A10006DC2DC /* monster.plist in Resources */,
 				52E943EA14458A10006DC2DC /* monster.png in Resources */,
 				52E943EB14458A10006DC2DC /* monster.xml in Resources */,
+				52E94450144593D8006DC2DC /* characters.xml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1661,6 +1667,7 @@
 				52E943F214458A10006DC2DC /* monster.plist in Resources */,
 				52E943F314458A10006DC2DC /* monster.png in Resources */,
 				52E943F414458A10006DC2DC /* monster.xml in Resources */,
+				52E94451144593D8006DC2DC /* characters.xml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1677,6 +1684,7 @@
 				52E9440D14458B02006DC2DC /* boy.xml in Resources */,
 				52E9440E14458B02006DC2DC /* girl.xml in Resources */,
 				52E9440F14458B02006DC2DC /* monster.xml in Resources */,
+				52E94452144593D8006DC2DC /* characters.xml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

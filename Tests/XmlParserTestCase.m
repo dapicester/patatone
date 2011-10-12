@@ -60,10 +60,20 @@ static const int NUM_THEMES = 3;
 	STAssertTrue(list.count == NUM_THEMES, nil);
 }
 
+- (void) testLoadCharacters {
+	NSArray* list = [[XmlParser sharedInstance] characterList];
+	for (InventoryObject* object in list) {
+		InventoryCharacter* character = [[XmlParser sharedInstance] loadCharacter:object];
+		STAssertNotNil(character, nil);
+		STAssertNotNil(character.name, nil);
+	}
+	
+}
+
 - (void) testLoadTheme {
 	NSArray* list = [[XmlParser sharedInstance] themeList];
-	for (InventoryObject* otheme in list) {
-		InventoryTheme* theme = [[XmlParser sharedInstance] loadTheme:otheme];
+	for (InventoryObject* object in list) {
+		InventoryTheme* theme = [[XmlParser sharedInstance] loadTheme:object];
 		STAssertNotNil(theme, nil);
 		STAssertTrue(theme.items.count > 0, nil);
 	}

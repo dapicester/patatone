@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Patatone>
 	<characters>
-		<character name="potato" lite="yes">
-			<position x="256" y="384"/>
-		</character>
-		<character name="onion">
-			<position x="290" y="384"/>
-		</character>
-		<character name="carrot">
-			<position x="256" y="384"/>
-		</character>
+		<character name="potato" lite="yes"/>
+		<character name="onion"/>
+		<character name="carrot"/>
 	</characters>
 	<themes>
 		<theme name="boy" lite="yes"/>

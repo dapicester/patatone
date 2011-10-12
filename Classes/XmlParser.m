@@ -31,6 +31,7 @@
 #pragma mark XmlParser Implementation
 
 static NSString* INDEX_FILE = @"Patatone";
+static NSString* CHARACTERS_FILE = @"characters";
 
 /// The singleton
 static XmlParser* instance;
@@ -39,6 +40,7 @@ static XmlParser* instance;
 @implementation XmlParser
 
 @synthesize indexDoc;
+@synthesize charactersDoc;
 
 
 - (NSArray*) characterList {
@@ -48,11 +50,11 @@ static XmlParser* instance;
 	NSArray* characters = [indexDoc.rootElement nodesForXPath:@"//Patatone/characters/character" error:nil];
 	int lite = 0;
 	for (GDataXMLElement* c in characters) {
-		InventoryCharacter* ic = [[InventoryCharacter new] autorelease];
+		InventoryObject* ic = [[InventoryObject new] autorelease];
 		
 		ic.name = [self getAttribute:@"name" withElement:c];
 		ic.onlyLite = [self getAttribute:@"lite" withElement:c].boolValue;
-		ic.position = [self getPositionForElement:c];
+		//ic.position = [self getPositionForElement:c];
 		if (ic.onlyLite) {
 			//NSLog(@"%@ is lite only!", ic.name);
 			lite++;
@@ -90,16 +92,32 @@ static XmlParser* instance;
 }
 
 
-- (InventoryTheme*) loadTheme:(InventoryObject*)otheme {
-	NSLog(@"XmlParser: loading theme '%@' from XML ...", otheme.name);
+- (InventoryCharacter*) loadCharacter:(InventoryObject*)object {
+	NSLog(@"XmlParser: loading character '%@' from XML ...", object.name);
+	
+	// load character
+	NSString* xpath = [NSString stringWithFormat:@"//Patatone/characters/character[@name='%@']", object.name];
+	NSArray* characters = [charactersDoc.rootElement nodesForXPath:xpath error:nil];
+	NSAssert(characters.count == 1, nil);
+	GDataXMLElement* node = [characters objectAtIndex:0];
+	
+	InventoryCharacter* character = [[InventoryCharacter new] autorelease];
+	character.name = [self getAttribute:@"name" withElement:node];
+	character.position = [self getPositionForElement:node];
+	
+	return character;
+}
+
+
+- (InventoryTheme*) loadTheme:(InventoryObject*)object {
+	NSLog(@"XmlParser: loading theme '%@' from XML ...", object.name);
 	
 	// load XML theme document
-	GDataXMLDocument* doc = [XmlParser loadDocument:otheme.name];
+	GDataXMLDocument* doc = [XmlParser loadDocument:object.name];
 	
 	// load theme
 	InventoryTheme* theme = [[InventoryTheme new] autorelease];
-	theme.name = otheme.name;
-	theme.onlyLite = otheme.onlyLite;
+	theme.name = object.name;
 	[self loadItemsFrom:doc.rootElement into:theme];
 	
 	[doc release];
@@ -147,13 +165,16 @@ static XmlParser* instance;
             
 			instance.indexDoc = [self loadDocument:INDEX_FILE];
 			NSAssert(instance.indexDoc != nil, @"XmlParser: Error loading index file");
+			
+			instance.charactersDoc = [self loadDocument:CHARACTERS_FILE];
+			NSAssert(instance.charactersDoc != nil, @"XmlParser: Error loading characters file");
         }
     }
     return instance;
 }
 
 + (id) allocWithZone:(NSZone*)zone {	
-	return [[self sharedInstance]retain];	
+	return [[self sharedInstance] retain];	
 }
 
 
@@ -179,6 +200,7 @@ static XmlParser* instance;
 
 - (void) dealloc {
 	[indexDoc release];
+	[charactersDoc release];
 	[super dealloc];
 }
 
