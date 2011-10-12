@@ -146,7 +146,8 @@
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
     Item* newSprite = nil;
-    for (Item* sprite in theme.items) {
+	// reverse order: first select last placed item 
+    for (Item* sprite in [theme.items reverseObjectEnumerator]) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;
@@ -174,10 +175,10 @@
 
 - (BOOL) ccTouchBegan:(UITouch*)touch withEvent:(UIEvent*)event {    
     CGPoint touchLocation = [self convertTouchToNodeSpace:touch];
-	CCLOG(@"PatatoneLayer: touch location: (%4.f, %4.f)", touchLocation.x, touchLocation.y);
+	//CCLOG(@"PatatoneLayer: touch location: (%4.f, %4.f)", touchLocation.x, touchLocation.y);
     [self selectSpriteForTouch:touchLocation]; 
-	CCLOG(@"PatatoneLayer: sprite position: (%4.f, %4f)", selSprite.position.x, selSprite.position.y);
-    return TRUE;    
+	CCLOG(@"PatatoneLayer: sprite position: (%4.f, %4.f)", selSprite.position.x, selSprite.position.y);
+	return TRUE;    
 }
 
 - (void) panForTranslation:(CGPoint)translation {    

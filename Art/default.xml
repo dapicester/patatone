@@ -3,22 +3,22 @@
 	<theme name="default" demo="yes">
 		<itemset name="default">
 			<item name="ear1-left">
-				<position x="978" y="564"/>
+				<position x="912" y="564"/>
 				<image>ear1-left.png</image>
 				<sound>ear.wav</sound>
 			</item>
 			<item name="ear1-right">
-				<position x="912" y="564"/>
+				<position x="978" y="564"/>
 				<image>ear1-right.png</image>
 				<sound>ear.wav</sound>
 			</item>
-            <item name="ear2-left">
-				<position x="852" y="560"/>
+			<item name="ear2-left">
+				<position x="802" y="560"/>
 				<image>ear2-left.png</image>
 				<sound>ear.wav</sound>
 			</item>
 			<item name="ear2-right">
-				<position x="802" y="560"/>
+				<position x="852" y="560"/>
 				<image>ear2-right.png</image>
 				<sound>ear.wav</sound>
 			</item>
@@ -42,7 +42,7 @@
 				<image>eye1-left.png</image>
 				<sound>eye.wav</sound>
 			</item>
-            <item name="eye2-right">
+			<item name="eye2-right">
 				<position x="824" y="652"/>
 				<image>eye4-right.png</image>
 				<sound>eye.wav</sound>
@@ -52,18 +52,18 @@
 				<image>eye4-left.png</image>
 				<sound>eye.wav</sound>
 			</item>
-            <item name="eye3-right">
-				<position x="980" y="656"/>
+			<item name="eye3-right">
+				<position x="652" y="716"/>
 				<image>eye5-right.png</image>
 				<sound>eye.wav</sound>
 			</item>
 			<item name="eye3-left">
-				<position x="906" y="656"/>
+				<position x="586" y="716"/>
 				<image>eye5-left.png</image>
 				<sound>eye.wav</sound>
 			</item>
-            <item name="eye4-right">
-				<position x="980" y="656"/>
+			<item name="eye4-right">
+				<position x="966" y="656"/>
 				<image>eye9.png</image>
 				<sound>eye.wav</sound>
 			</item>
@@ -72,27 +72,27 @@
 				<image>eye9.png</image>
 				<sound>eye.wav</sound>
 			</item>
-            <item name="eyebrow1-right">
+			<item name="eyebrow1-right">
 				<position x="974" y="724"/>
 				<image>eyebrow2-right.png</image>
 				<sound>eyebrow.wav</sound>
 			</item>
-            <item name="eyebrow1-left">
-				<position x="874" y="724"/>
+			<item name="eyebrow1-left">
+				<position x="900" y="724"/>
 				<image>eyebrow2-left.png</image>
 				<sound>eyebrow.wav</sound>
 			</item>
-            <item name="eyebrow2-right">
-				<position x="788" y="718"/>
+			<item name="eyebrow2-right">
+				<position x="810" y="718"/>
 				<image>eyebrow4-right.png</image>
 				<sound>eyebrow.wav</sound>
 			</item>
-            <item name="eyebrow2-left">
-				<position x="710" y="718"/>
+			<item name="eyebrow2-left">
+				<position x="726" y="718"/>
 				<image>eyebrow4-left.png</image>
 				<sound>eyebrow.wav</sound>
 			</item>
-            <item name="hair1">
+			<item name="hair1">
 				<position x="793" y="272"/>
 				<image>hair1.png</image>
 				<sound>hair.wav</sound>
@@ -122,7 +122,7 @@
 				<image>moustache4.png</image>
 				<sound>moustache.wav</sound>
 			</item>
-            <item name="mouth1">
+			<item name="mouth1">
 				<position x="804" y="346"/>
 				<image>mouth1.png</image>
 				<sound>mouth.wav</sound>
@@ -157,7 +157,7 @@
 				<image>tie1.png</image>
 				<sound>tie.wav</sound>
 			</item>
-            <item name="tie2">
+			<item name="tie2">
 				<position x="636" y="266"/>
 				<image>tie2.png</image>
 				<sound>tie.wav</sound>
