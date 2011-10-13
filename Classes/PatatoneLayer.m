@@ -24,7 +24,7 @@
 
 @interface PatatoneLayer ()
 - (void) loadCharacter:(NSInteger)index;
-- (void) loadItems;
+- (void) loadItems:(NSInteger)index;
 @end
 
 
@@ -58,11 +58,10 @@
 		CCLOG(@"PatatoneLayer: inventory loaded");
 		
 		// load character
-		[self loadCharacter:inventory.currentCharacterId];
+		[self loadCharacter:inventory.currentCharacter];
 		
 		// load items
-		self.theme = [Theme new];
-		[self loadItems];
+		[self loadItems:inventory.currentTheme];
 		
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
@@ -91,38 +90,43 @@
 	
 	// file name defaults to [name].png
 	NSString* file = [NSString stringWithFormat:@"%@.png", c.name];
-	character = [Item spriteWithFile:file];
-	character.position = c.position;
-	character.anchorPoint = ccp(0.5, 0.5);
+	Item* newcharacter = [Item spriteWithFile:file];
+	newcharacter.position = c.position;
+	newcharacter.anchorPoint = ccp(0.5, 0.5);
 	
+	self.character = newcharacter;
 	[self addChild:character];
 	CCLOG(@"PatatoneLayer: character loaded");
 }
 
-- (void) loadItems {
+- (void) loadItems:(NSInteger)index {
 	// unload current items
 	for (Item* i in theme.items) {
 		[self removeChild:i cleanup:YES];
 	}
-	[theme clear];
+	// unload current sprite sheet
 	[self removeChild:itemsNode cleanup:YES];
 	CCLOG(@"PatatoneLayer: unloaded current items");
 	
-	// preload theme sprite sheets
-	itemsNode = [SpriteSheetLoader loadSpritesForTheme:inventory.currentTheme];
-	[self addChild:itemsNode];
-	CCLOG(@"PatatoneLayer: preloaded sprite sheets");
-	
 	// load new items from the inventory
+	[inventory loadTheme:index];
+	
+	// load new sprite sheet
+	itemsNode = [SpriteSheetLoader loadSpritesForTheme:inventory.currentThemeName];
+	[self addChild:itemsNode];
+	
+	// load items
+	Theme* newtheme = [Theme new];
 	for (InventoryItem* i in inventory.theme.items) {
 		Item* item = [Item itemWithFrame:i.imageFile sound:i.soundFile];
 		item.initialPosition = i.position;
-		[theme addItem:item];
+		[newtheme addItem:item];
 	
 		[self addChild:item];
 		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
 	}
-	CCLOG(@"PatatoneLayer: theme loaded");
+	self.theme = newtheme;
+	CCLOG(@"PatatoneLayer: items loaded");
 }
 
 - (void) orderItems {

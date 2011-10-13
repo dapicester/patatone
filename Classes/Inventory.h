@@ -28,15 +28,14 @@
 
 @property (nonatomic, retain) NSArray* characterList;
 @property (nonatomic, retain) NSArray* themeList;
-@property (nonatomic, readonly) NSInteger currentCharacterId;
-@property (nonatomic, readonly) NSInteger currentThemeId;
-@property (nonatomic, readonly) NSString* currentCharacter;
-@property (nonatomic, readonly) NSString* currentTheme;
-@property (nonatomic, retain) InventoryCharacter* character;
-@property (nonatomic, retain) InventoryTheme* theme;
+@property (nonatomic, readonly) NSInteger currentCharacter;
+@property (nonatomic, readonly) NSInteger currentTheme;
+@property (nonatomic, readonly) NSString* currentCharacterName;
+@property (nonatomic, readonly) NSString* currentThemeName;
+@property (nonatomic, retain, readonly) InventoryCharacter* character;
+@property (nonatomic, retain, readonly) InventoryTheme* theme;
 
 /// Set the current theme.
-//- (void) loadTheme:(NSString*)index;
 - (void) loadTheme:(NSInteger)index;
 
 // Set the current character.

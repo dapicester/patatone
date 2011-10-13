@@ -26,7 +26,5 @@
 /// Add an item to the set.
 - (void) addItem:(Item*)item;
 
-/// Remove all the items in the set;
-- (void) clear;
 
 @end

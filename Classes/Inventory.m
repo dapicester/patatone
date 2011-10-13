@@ -11,15 +11,23 @@
 #import "InventoryObjects.h"
 #import "XmlParser.h"
 
+// make private property read-write
+@interface Inventory ()
+@property (nonatomic, readwrite) NSInteger currentCharacter;
+@property (nonatomic, readwrite) NSInteger currentTheme;
+@property (nonatomic, readwrite, retain) InventoryCharacter* character;
+@property (nonatomic, readwrite, retain) InventoryTheme* theme;
+@end
+
 
 @implementation Inventory
 
 @synthesize characterList;
 @synthesize themeList;
-@synthesize currentCharacterId = currentCharacter;
-@synthesize currentThemeId = currentTheme;
-@dynamic currentCharacter;
-@dynamic currentTheme;
+@synthesize currentCharacter;
+@synthesize currentTheme;
+@dynamic currentCharacterName;
+@dynamic currentThemeName;
 @synthesize character;
 @synthesize theme;
 
@@ -30,10 +38,9 @@
 		self.characterList = [parser characterList];
 		self.themeList = [parser themeList];
 		
-		// load the defaults
+		// set the defaults
 		currentCharacter = 0;
 		currentTheme = 0;
-		[self loadTheme:0];
 	}
 	return self;
 }
@@ -46,22 +53,24 @@
 	[super dealloc];
 }
 
-- (NSString*) currentCharacter {
+- (NSString*) currentCharacterName {
 	InventoryObject* o = [characterList objectAtIndex:currentCharacter];
-	return o.name;
+	return [NSString stringWithString:o.name];
 }
 
-- (NSString*) currentTheme {
+- (NSString*) currentThemeName {
 	InventoryObject* o = [themeList objectAtIndex:currentTheme];
-	return o.name;
+	return [NSString stringWithString:o.name];
 }
 
 - (void) loadTheme:(NSInteger)index {
 	self.theme = [[XmlParser sharedInstance] loadTheme:[themeList objectAtIndex:index]];
+	self.currentTheme = index;
 }
 
 - (void) loadCharacter:(NSInteger)index {
 	self.character = [[XmlParser sharedInstance] loadCharacter:[characterList objectAtIndex:index]];
+	self.currentCharacter = index;
 }
 
 /*

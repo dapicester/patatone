@@ -30,8 +30,5 @@
 	[items addObject:item];
 }
 
-- (void) clear {
-	[items removeAllObjects];
-}
 
 @end
