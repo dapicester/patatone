@@ -504,6 +504,7 @@
 		527C8FE91428A1A300A41D4A /* TODO */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = TODO; sourceTree = "<group>"; };
 		528288DF144037E500857BBB /* Patatone Lite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Patatone Lite.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		528288F2144038CC00857BBB /* PatatoneLite-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "PatatoneLite-Info.plist"; sourceTree = "<group>"; };
+		52876A3A1446E5A000EEDB0F /* LayerDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LayerDelegate.h; sourceTree = "<group>"; };
 		52912C1C1442CBA200EAE650 /* InventoryTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InventoryTest.m; sourceTree = "<group>"; };
 		52912CDD1442D56D00EAE650 /* InventoryObjects.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InventoryObjects.h; sourceTree = "<group>"; };
 		52912CDE1442D56D00EAE650 /* InventoryObjects.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InventoryObjects.m; sourceTree = "<group>"; };
@@ -1010,6 +1011,7 @@
 				526AD80714288D6200DF7ABE /* Item.m */,
 				5278B014142C88F600172EE8 /* Theme.h */,
 				5278B015142C88F600172EE8 /* Theme.m */,
+				52876A3A1446E5A000EEDB0F /* LayerDelegate.h */,
 				506EDC2F102F528A00A389B3 /* PatatoneLayer.h */,
 				506EDC30102F528A00A389B3 /* PatatoneLayer.m */,
 				E0F80F5E120A0182005866B8 /* RootViewController.h */,

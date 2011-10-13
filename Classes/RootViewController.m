@@ -26,7 +26,7 @@
 @synthesize photoButton;
 
 /// Load the cocos2d view
-- (void)setupCocos2D {	
+- (void) setupCocos2D {
 	self.wantsFullScreenLayout = YES;
 	EAGLView* glView = [EAGLView viewWithFrame:self.view.bounds
 								   pixelFormat:kEAGLColorFormatRGB565	// kEAGLColorFormatRGBA8
@@ -71,7 +71,7 @@
 }
 
 // Override to allow orientations other than the default portrait orientation.
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
+- (BOOL) shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
 	//
 	// There are 2 ways to support auto-rotation:
 	//  - The OpenGL / cocos2d way
@@ -126,7 +126,7 @@
 // This callback only will be called when GAME_AUTOROTATION == kGameAutorotationUIViewController
 //
 #if GAME_AUTOROTATION == kGameAutorotationUIViewController
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation 
+- (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation 
 								duration:(NSTimeInterval)duration {
 	//
 	// Assuming that the main window has the size of the screen
@@ -155,22 +155,22 @@
 }
 #endif // GAME_AUTOROTATION == kGameAutorotationUIViewController
 
-- (void)didReceiveMemoryWarning {
+- (void) didReceiveMemoryWarning {
 	[super didReceiveMemoryWarning];
     
 }
 
-- (void)viewDidLoad {
+- (void) viewDidLoad {
     [super viewDidLoad];    
     [self setupCocos2D];
 }
 
-- (void)viewDidUnload {
+- (void) viewDidUnload {
     [super viewDidUnload];
     [[CCDirector sharedDirector] end];
 }
 
-- (void)dealloc {
+- (void) dealloc {
     [super dealloc];
 }
 

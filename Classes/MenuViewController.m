@@ -8,6 +8,8 @@
 
 #import "MenuViewController.h"
 
+#import "CCDirector.h"
+#import "CCScene.h"
 
 @implementation MenuViewController
 
@@ -20,6 +22,12 @@
 - (BOOL) shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
 	// only landscape orientation is supported
     return UIInterfaceOrientationIsLandscape(interfaceOrientation);
+}
+
+- (id<LayerDelegate>) layerDelegate {
+	CCScene* scene = [[CCDirector sharedDirector] runningScene];
+	id<LayerDelegate> delegate = [scene.children objectAtIndex:0];
+	return delegate;
 }
 
 /*

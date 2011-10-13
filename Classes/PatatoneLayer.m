@@ -22,12 +22,6 @@
 #import "SpriteSheetLoader.h"
 
 
-@interface PatatoneLayer ()
-- (void) loadCharacter:(NSInteger)index;
-- (void) loadItems:(NSInteger)index;
-@end
-
-
 @implementation PatatoneLayer
 
 @synthesize inventory;
