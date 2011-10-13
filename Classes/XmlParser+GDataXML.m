@@ -36,6 +36,7 @@
 	}
 	
 	//NSLog(@"doc == %@\n", doc.rootElement);
+	[xmlData release];
 	return doc;
 }
 
