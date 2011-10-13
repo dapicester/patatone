@@ -9,7 +9,6 @@
 #import "cocos2d.h"
 #import "LayerDelegate.h"
 
-@class Inventory;
 @class Theme;
 @class Item;
 
@@ -17,8 +16,6 @@
  The main Patatone layer.
  */
 @interface PatatoneLayer : CCLayerColor <LayerDelegate> {
-	Inventory* inventory;
-	
 	CCSpriteBatchNode* itemsNode;
 	//CCSprite* background; // TODO: cornicetta per le foto
 	Item* character;
@@ -27,7 +24,6 @@
 	Item* selSprite;
 }
 
-@property (nonatomic, retain) Inventory* inventory;
 @property (nonatomic, retain) Item* character;
 @property (nonatomic, retain) Theme* theme;
 

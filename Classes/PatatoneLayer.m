@@ -24,7 +24,6 @@
 
 @implementation PatatoneLayer
 
-@synthesize inventory;
 @synthesize character;
 @synthesize theme;
 
@@ -47,14 +46,9 @@
 	if ( (self = [super initWithColor:ccc4(206,231,239,255)]) ) {
 		CCLOG(@"PatatoneLayer: Running as an %@ application", IS_IPAD() ? @"iPad" : @"iPhone/iPod");
 		
-		// load inventory from XML files
-		self.inventory = [Inventory new];
-		CCLOG(@"PatatoneLayer: inventory loaded");
+		Inventory* inventory = [Inventory sharedInstance];
 		
-		// load character
 		[self loadCharacter:inventory.currentCharacter];
-		
-		// load items
 		[self loadItems:inventory.currentTheme];
 		
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
@@ -77,6 +71,8 @@
 	// unload current character
 	[self removeChild:character cleanup:YES];
 	CCLOG(@"PatatoneLayer: unloaded current character");
+	
+	Inventory* inventory = [Inventory sharedInstance];
 	
 	// load new character from the inventory
 	[inventory loadCharacter:index];
@@ -101,6 +97,8 @@
 	// unload current sprite sheet
 	[self removeChild:itemsNode cleanup:YES];
 	CCLOG(@"PatatoneLayer: unloaded current items");
+	
+	Inventory* inventory = [Inventory sharedInstance];
 	
 	// load new items from the inventory
 	[inventory loadTheme:index];
@@ -137,7 +135,6 @@
 }
 
 - (void) dealloc {
-	[inventory release];
 	[theme release];
 	[super dealloc];
 }

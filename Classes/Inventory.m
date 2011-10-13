@@ -11,12 +11,12 @@
 #import "InventoryObjects.h"
 #import "XmlParser.h"
 
-// make private property read-write
+/// Extension for readwrite properties.
 @interface Inventory ()
-@property (nonatomic, readwrite) NSInteger currentCharacter;
-@property (nonatomic, readwrite) NSInteger currentTheme;
-@property (nonatomic, readwrite, retain) InventoryCharacter* character;
-@property (nonatomic, readwrite, retain) InventoryTheme* theme;
+@property (nonatomic) NSInteger currentCharacter;
+@property (nonatomic) NSInteger currentTheme;
+@property (nonatomic, retain) InventoryCharacter* character;
+@property (nonatomic, retain) InventoryTheme* theme;
 @end
 
 
@@ -26,32 +26,11 @@
 @synthesize themeList;
 @synthesize currentCharacter;
 @synthesize currentTheme;
-@dynamic currentCharacterName;
-@dynamic currentThemeName;
 @synthesize character;
 @synthesize theme;
 
-- (id) init {
-	if ( (self = [super init]) ) {
-		// load configuration from XML
-		XmlParser* parser = [XmlParser sharedInstance];
-		self.characterList = [parser characterList];
-		self.themeList = [parser themeList];
-		
-		// set the defaults
-		currentCharacter = 0;
-		currentTheme = 0;
-	}
-	return self;
-}
-
-- (void) dealloc {
-	[characterList release];
-	[themeList release];
-	[character release];
-	[theme release];
-	[super dealloc];
-}
+@dynamic currentCharacterName;
+@dynamic currentThemeName;
 
 - (NSString*) currentCharacterName {
 	InventoryObject* o = [characterList objectAtIndex:currentCharacter];
@@ -63,38 +42,78 @@
 	return [NSString stringWithString:o.name];
 }
 
+
+#pragma mark -
+#pragma mark Inventory implementation
+
 - (void) loadTheme:(NSInteger)index {
 	self.theme = [[XmlParser sharedInstance] loadTheme:[themeList objectAtIndex:index]];
 	self.currentTheme = index;
 }
+
 
 - (void) loadCharacter:(NSInteger)index {
 	self.character = [[XmlParser sharedInstance] loadCharacter:[characterList objectAtIndex:index]];
 	self.currentCharacter = index;
 }
 
-/*
-- (void) loadCharacters {
-	// preload characters sprite sheets
-	NSString* imageFile = @"characters.png";
-	NSString* listFile = @"characters.plist";
-	CCSpriteBatchNode* charactersNode = [SpriteSheetLoader loadSpritesWithFile:listFile 
-																	  andImage:imageFile];
-	[delegate setCharactersBatchNode:charactersNode];
+
+#pragma mark -
+#pragma mark Singleton Methods
+
+/// The singleton.
+static Inventory* instance;
+
++ (Inventory*) sharedInstance {
+	@synchronized (self) {
+        if (instance == nil) {
+			instance = [[super allocWithZone:NULL] init];
+			
+            // load inventory from XML
+			XmlParser* parser = [XmlParser sharedInstance];
+			instance.characterList = [parser characterList];
+			instance.themeList = [parser themeList];
+			
+			// set the defaults
+			instance.currentCharacter = 0;
+			instance.currentTheme = 0;
+			NSLog(@"Inventory: inventory loaded");
+        }
+    }
+    return instance;
 }
 
-- (void) changeTheme:(NSString*)name {
-	// preload theme sprite sheets
-	NSString* imageFile = [NSString stringWithFormat:@"%@-items.png", name];
-	NSString* listFile = [NSString stringWithFormat:@"%@-items.plist", name];
-	CCSpriteBatchNode* themeNode = [SpriteSheetLoader loadSpritesWithFile:listFile andImage:imageFile];
-	[delegate setThemeBatchNode:themeNode];
-	
-	self.theme = [[XmlParser sharedInstance] loadTheme:name];
-	//[delegate setBackground:theme.background];
-	[delegate setCharacter:theme.character];
-	[delegate setItems:theme.items];
++ (id) allocWithZone:(NSZone*)zone {	
+	return [[self sharedInstance] retain];	
 }
- */
+
+- (id) copyWithZone:(NSZone*)zone {
+    return self;	
+}
+
+- (id) retain {	
+    return self;	
+}
+
+- (unsigned) retainCount {
+    return NSUIntegerMax;  //denotes an object that cannot be released
+}
+
+- (void) release {
+    //do nothing
+}
+
+- (id) autorelease {
+    return self;	
+}
+
+- (void) dealloc {
+	[characterList release];
+	[themeList release];
+	[character release];
+	[theme release];
+	[super dealloc];
+}
+
 
 @end

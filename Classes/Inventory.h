@@ -28,12 +28,16 @@
 
 @property (nonatomic, retain) NSArray* characterList;
 @property (nonatomic, retain) NSArray* themeList;
+
 @property (nonatomic, readonly) NSInteger currentCharacter;
 @property (nonatomic, readonly) NSInteger currentTheme;
 @property (nonatomic, readonly) NSString* currentCharacterName;
 @property (nonatomic, readonly) NSString* currentThemeName;
-@property (nonatomic, retain, readonly) InventoryCharacter* character;
-@property (nonatomic, retain, readonly) InventoryTheme* theme;
+@property (nonatomic, readonly, retain) InventoryCharacter* character;
+@property (nonatomic, readonly, retain) InventoryTheme* theme;
+
+/// Access the shared instance.
++ (Inventory*) sharedInstance;
 
 /// Set the current theme.
 - (void) loadTheme:(NSInteger)index;

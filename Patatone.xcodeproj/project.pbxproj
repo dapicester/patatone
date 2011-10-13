@@ -137,7 +137,7 @@
 		528288DA144037E500857BBB /* libcocos2d libraries.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 506EE05E10304ED200A389B3 /* libcocos2d libraries.a */; };
 		528288DB144037E500857BBB /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
 		528288F3144038CC00857BBB /* PatatoneLite-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 528288F2144038CC00857BBB /* PatatoneLite-Info.plist */; };
-		52912C1D1442CBA200EAE650 /* InventoryTest.m in Sources */ = {isa = PBXBuildFile; fileRef = 52912C1C1442CBA200EAE650 /* InventoryTest.m */; };
+		52912C1D1442CBA200EAE650 /* InventoryTestCase.m in Sources */ = {isa = PBXBuildFile; fileRef = 52912C1C1442CBA200EAE650 /* InventoryTestCase.m */; };
 		52912CDF1442D56D00EAE650 /* InventoryObjects.m in Sources */ = {isa = PBXBuildFile; fileRef = 52912CDE1442D56D00EAE650 /* InventoryObjects.m */; };
 		52912CE01442D56D00EAE650 /* InventoryObjects.m in Sources */ = {isa = PBXBuildFile; fileRef = 52912CDE1442D56D00EAE650 /* InventoryObjects.m */; };
 		52912CE11442D56D00EAE650 /* InventoryObjects.m in Sources */ = {isa = PBXBuildFile; fileRef = 52912CDE1442D56D00EAE650 /* InventoryObjects.m */; };
@@ -505,7 +505,7 @@
 		528288DF144037E500857BBB /* Patatone Lite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Patatone Lite.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		528288F2144038CC00857BBB /* PatatoneLite-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "PatatoneLite-Info.plist"; sourceTree = "<group>"; };
 		52876A3A1446E5A000EEDB0F /* LayerDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LayerDelegate.h; sourceTree = "<group>"; };
-		52912C1C1442CBA200EAE650 /* InventoryTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InventoryTest.m; sourceTree = "<group>"; };
+		52912C1C1442CBA200EAE650 /* InventoryTestCase.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InventoryTestCase.m; sourceTree = "<group>"; };
 		52912CDD1442D56D00EAE650 /* InventoryObjects.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InventoryObjects.h; sourceTree = "<group>"; };
 		52912CDE1442D56D00EAE650 /* InventoryObjects.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InventoryObjects.m; sourceTree = "<group>"; };
 		52912D4B1442E52000EAE650 /* carrot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = carrot.png; sourceTree = "<group>"; };
@@ -1093,7 +1093,7 @@
 			isa = PBXGroup;
 			children = (
 				52AD7304142CC3CA00D9A58C /* XmlParserTestCase.m */,
-				52912C1C1442CBA200EAE650 /* InventoryTest.m */,
+				52912C1C1442CBA200EAE650 /* InventoryTestCase.m */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -1864,7 +1864,7 @@
 				521EE3B8143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */,
 				5203A3EA14317C630056B6C6 /* XmlParser+GDataXML.m in Sources */,
 				52DA39A01431AB800053AA42 /* SpriteSheetLoader.m in Sources */,
-				52912C1D1442CBA200EAE650 /* InventoryTest.m in Sources */,
+				52912C1D1442CBA200EAE650 /* InventoryTestCase.m in Sources */,
 				52912CDF1442D56D00EAE650 /* InventoryObjects.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
