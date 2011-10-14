@@ -65,7 +65,7 @@
 		5213C2191429C7980066A32B /* Inventory.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2181429C7980066A32B /* Inventory.m */; };
 		521EE3B8143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */ = {isa = PBXBuildFile; fileRef = 521EE3B7143017BD00BDCCC7 /* CCSprite+Extras.m */; };
 		521EE3B9143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */ = {isa = PBXBuildFile; fileRef = 521EE3B7143017BD00BDCCC7 /* CCSprite+Extras.m */; };
-		526AD80814288D6200DF7ABE /* Item.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* Item.m */; };
+		526AD80814288D6200DF7ABE /* CustomSprite.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* CustomSprite.m */; };
 		5278B016142C88F600172EE8 /* Theme.m in Sources */ = {isa = PBXBuildFile; fileRef = 5278B015142C88F600172EE8 /* Theme.m */; };
 		527C8FEA1428A1A300A41D4A /* TODO in Resources */ = {isa = PBXBuildFile; fileRef = 527C8FE91428A1A300A41D4A /* TODO */; };
 		52828893144037E500857BBB /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F414EC1069373D002A0D5E /* Default.png */; };
@@ -108,7 +108,7 @@
 		528288BC144037E500857BBB /* PatatoneAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F3B9A2B0EF2145700286867 /* PatatoneAppDelegate.m */; };
 		528288BD144037E500857BBB /* PatatoneLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 506EDC30102F528A00A389B3 /* PatatoneLayer.m */; };
 		528288BE144037E500857BBB /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = E0F80F5F120A0182005866B8 /* RootViewController.m */; };
-		528288BF144037E500857BBB /* Item.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* Item.m */; };
+		528288BF144037E500857BBB /* CustomSprite.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* CustomSprite.m */; };
 		528288C0144037E500857BBB /* GDataXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C1E01429C3890066A32B /* GDataXMLNode.m */; };
 		528288C1144037E500857BBB /* XmlParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2061429C51F0066A32B /* XmlParser.m */; };
 		528288C2144037E500857BBB /* Inventory.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2181429C7980066A32B /* Inventory.m */; };
@@ -180,7 +180,7 @@
 		52AD731C142CC44100D9A58C /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 52AD7306142CC42200D9A58C /* SenTestingKit.framework */; };
 		52AD7321142CC49B00D9A58C /* XmlParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2061429C51F0066A32B /* XmlParser.m */; };
 		52AD7325142CC4AC00D9A58C /* Inventory.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C2181429C7980066A32B /* Inventory.m */; };
-		52AD7326142CC4B700D9A58C /* Item.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* Item.m */; };
+		52AD7326142CC4B700D9A58C /* CustomSprite.m in Sources */ = {isa = PBXBuildFile; fileRef = 526AD80714288D6200DF7ABE /* CustomSprite.m */; };
 		52AD7327142CC4BD00D9A58C /* Theme.m in Sources */ = {isa = PBXBuildFile; fileRef = 5278B015142C88F600172EE8 /* Theme.m */; };
 		52AD732C142CC4E300D9A58C /* libcocos2d libraries.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 506EE05E10304ED200A389B3 /* libcocos2d libraries.a */; };
 		52AD734E142CC4F300D9A58C /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */; };
@@ -509,8 +509,8 @@
 		5213C2181429C7980066A32B /* Inventory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Inventory.m; sourceTree = "<group>"; };
 		521EE3B6143017BD00BDCCC7 /* CCSprite+Extras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "CCSprite+Extras.h"; sourceTree = "<group>"; };
 		521EE3B7143017BD00BDCCC7 /* CCSprite+Extras.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CCSprite+Extras.m"; sourceTree = "<group>"; };
-		526AD80614288D6200DF7ABE /* Item.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Item.h; sourceTree = "<group>"; };
-		526AD80714288D6200DF7ABE /* Item.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Item.m; sourceTree = "<group>"; };
+		526AD80614288D6200DF7ABE /* CustomSprite.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomSprite.h; sourceTree = "<group>"; };
+		526AD80714288D6200DF7ABE /* CustomSprite.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomSprite.m; sourceTree = "<group>"; };
 		5278B014142C88F600172EE8 /* Theme.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Theme.h; sourceTree = "<group>"; };
 		5278B015142C88F600172EE8 /* Theme.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Theme.m; sourceTree = "<group>"; };
 		527C8FE91428A1A300A41D4A /* TODO */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = TODO; sourceTree = "<group>"; };
@@ -1006,8 +1006,8 @@
 			isa = PBXGroup;
 			children = (
 				E0F80F5D120A0182005866B8 /* GameConfig.h */,
-				526AD80614288D6200DF7ABE /* Item.h */,
-				526AD80714288D6200DF7ABE /* Item.m */,
+				526AD80614288D6200DF7ABE /* CustomSprite.h */,
+				526AD80714288D6200DF7ABE /* CustomSprite.m */,
 				5278B014142C88F600172EE8 /* Theme.h */,
 				5278B015142C88F600172EE8 /* Theme.m */,
 				52876A3A1446E5A000EEDB0F /* LayerDelegate.h */,
@@ -1751,7 +1751,7 @@
 				1F3B9A2D0EF2145700286867 /* PatatoneAppDelegate.m in Sources */,
 				506EDC31102F528A00A389B3 /* PatatoneLayer.m in Sources */,
 				E0F80F60120A0182005866B8 /* RootViewController.m in Sources */,
-				526AD80814288D6200DF7ABE /* Item.m in Sources */,
+				526AD80814288D6200DF7ABE /* CustomSprite.m in Sources */,
 				5213C1E11429C3890066A32B /* GDataXMLNode.m in Sources */,
 				5213C2071429C51F0066A32B /* XmlParser.m in Sources */,
 				5213C2191429C7980066A32B /* Inventory.m in Sources */,
@@ -1882,7 +1882,7 @@
 				528288BC144037E500857BBB /* PatatoneAppDelegate.m in Sources */,
 				528288BD144037E500857BBB /* PatatoneLayer.m in Sources */,
 				528288BE144037E500857BBB /* RootViewController.m in Sources */,
-				528288BF144037E500857BBB /* Item.m in Sources */,
+				528288BF144037E500857BBB /* CustomSprite.m in Sources */,
 				528288C0144037E500857BBB /* GDataXMLNode.m in Sources */,
 				528288C1144037E500857BBB /* XmlParser.m in Sources */,
 				528288C2144037E500857BBB /* Inventory.m in Sources */,
@@ -1912,7 +1912,7 @@
 				52AD7305142CC3CA00D9A58C /* XmlParserTestCase.m in Sources */,
 				52AD7321142CC49B00D9A58C /* XmlParser.m in Sources */,
 				52AD7325142CC4AC00D9A58C /* Inventory.m in Sources */,
-				52AD7326142CC4B700D9A58C /* Item.m in Sources */,
+				52AD7326142CC4B700D9A58C /* CustomSprite.m in Sources */,
 				52AD7327142CC4BD00D9A58C /* Theme.m in Sources */,
 				52AD7351142CC50C00D9A58C /* GDataXMLNode.m in Sources */,
 				521EE3B8143017BD00BDCCC7 /* CCSprite+Extras.m in Sources */,

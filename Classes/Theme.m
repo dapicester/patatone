@@ -26,7 +26,7 @@
 	[super dealloc];
 }
 
-- (void) addItem:(Item*)item {
+- (void) addItem:(CustomSprite*)item {
 	[items addObject:item];
 }
 

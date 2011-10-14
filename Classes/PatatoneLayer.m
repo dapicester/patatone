@@ -15,7 +15,7 @@
 #import "InventoryObjects.h"
 
 #import "Theme.h"
-#import "Item.h"
+#import "CustomSprite.h"
 
 #import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
@@ -77,7 +77,7 @@
 	
 	// file name defaults to [name].png
 	NSString* file = [NSString stringWithFormat:@"%@.png", c.name];
-	Item* newcharacter = [Item spriteWithFile:file];
+	CustomSprite* newcharacter = [CustomSprite spriteWithFile:file];
 	newcharacter.position = c.position;
 	//newcharacter.anchorPoint = ccp(0.5, 0.5);
 	
@@ -89,7 +89,7 @@
 
 - (void) reloadItems {
 	// unload current items
-	for (Item* i in theme.items) {
+	for (CustomSprite* i in theme.items) {
 		[self removeChild:i cleanup:YES];
 	}
 	// unload current sprite sheet
@@ -106,7 +106,7 @@
 	// load items
 	Theme* newtheme = [Theme new];
 	for (InventoryItem* i in inventory.theme.items) {
-		Item* item = [Item itemWithFrame:i.imageFile sound:i.soundFile];
+		CustomSprite* item = [CustomSprite spriteWithFrame:i.imageFile andSound:i.soundFile];
 		item.initialPosition = i.position;
 		[newtheme addItem:item];
 	
@@ -119,7 +119,7 @@
 }
 
 - (void) orderItems {
-	for (Item* item in theme.items) {
+	for (CustomSprite* item in theme.items) {
 		[item stopAllActions];
 		CCMoveTo* move = [CCMoveTo actionWithDuration:0.2 position:item.initialPosition];
 		CCSequence* seq = [CCSequence actions:move, nil];
@@ -138,9 +138,9 @@
 
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
-    Item* newSprite = nil;
+    CustomSprite* newSprite = nil;
 	// reverse order: first select last placed item 
-    for (Item* sprite in [theme.items reverseObjectEnumerator]) {
+    for (CustomSprite* sprite in [theme.items reverseObjectEnumerator]) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;

@@ -10,7 +10,7 @@
 #import "LayerDelegate.h"
 
 @class Theme;
-@class Item;
+@class CustomSprite;
 
 /**
  The main Patatone layer.
@@ -18,13 +18,13 @@
 @interface PatatoneLayer : CCLayerColor <LayerDelegate> {
 	CCSpriteBatchNode* itemsNode;
 	//CCSprite* background; // TODO: cornicetta per le foto
-	Item* character;
+	CustomSprite* character;
 	Theme* theme;
 	
-	Item* selSprite;
+	CustomSprite* selSprite;
 }
 
-@property (nonatomic, retain) Item* character;
+@property (nonatomic, retain) CustomSprite* character;
 @property (nonatomic, retain) Theme* theme;
 
 // returns a CCScene that contains the PatatoneLayer as the only child

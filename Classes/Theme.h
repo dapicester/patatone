@@ -8,9 +8,8 @@
 
 #import <Foundation/Foundation.h>
 
-// FIXME: rename into ItemSet
 
-@class Item;
+@class CustomSprite;
 
 /**
  A Patatone item set.
@@ -24,7 +23,7 @@
 @property (nonatomic, retain, readonly) NSMutableArray* items;
 
 /// Add an item to the set.
-- (void) addItem:(Item*)item;
+- (void) addItem:(CustomSprite*)item;
 
 
 @end
