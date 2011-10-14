@@ -1,14 +1,15 @@
 //
-//  Theme.m
+//  ItemSet.m
 //  Patatone
 //
 //  Created by Paolo D'Apice on 9/23/11.
 //  Copyright 2011 Paolo D'Apice. All rights reserved.
 //
 
-#import "Theme.h"
+#import "ItemSet.h"
 
-@implementation Theme
+
+@implementation ItemSet
 
 @synthesize name;
 @synthesize items;

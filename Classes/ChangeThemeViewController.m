@@ -133,7 +133,7 @@ static const int BUTTON_PAD = 10;
 		[inventory loadCharacter:characterButtons.selected];
 		[[self layerDelegate] reloadCharacter];
 		[inventory loadTheme:itemsButtons.selected];
-		[[self layerDelegate] reloadItems];
+		[[self layerDelegate] reloadItemSet];
 	}
 }
 

@@ -17,9 +17,9 @@
 - (void) reloadCharacter;
 
 // Load the item set at the given index.
-- (void) reloadItems;
+- (void) reloadItemSet;
 
 // Move items to the initial position.
-- (void) orderItems; 
+- (void) reorderItemSet; 
 
 @end

@@ -9,7 +9,7 @@
 #import "cocos2d.h"
 #import "LayerDelegate.h"
 
-@class Theme;
+@class ItemSet;
 @class CustomSprite;
 
 /**
@@ -17,15 +17,16 @@
  */
 @interface PatatoneLayer : CCLayerColor <LayerDelegate> {
 	CCSpriteBatchNode* itemsNode;
+	
 	//CCSprite* background; // TODO: cornicetta per le foto
 	CustomSprite* character;
-	Theme* theme;
+	ItemSet* items;
 	
 	CustomSprite* selSprite;
 }
 
 @property (nonatomic, retain) CustomSprite* character;
-@property (nonatomic, retain) Theme* theme;
+@property (nonatomic, retain) ItemSet* items;
 
 // returns a CCScene that contains the PatatoneLayer as the only child
 + (CCScene*) scene;

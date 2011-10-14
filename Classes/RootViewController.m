@@ -52,7 +52,7 @@
 - (IBAction) clearTapped:(id)sender {
 	CCScene* scene = [[CCDirector sharedDirector] runningScene];
 	PatatoneLayer* layer = [scene.children objectAtIndex:0];
-	[layer orderItems];
+	[layer reorderItemSet];
 }
 					  
 - (IBAction) photoTapped:(id)sender {

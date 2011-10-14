@@ -1,5 +1,5 @@
 //
-//  Theme.h
+//  ItemSet.h
 //  Patatone
 //
 //  Created by Paolo D'Apice on 9/23/11.
@@ -14,7 +14,7 @@
 /**
  A Patatone item set.
  */
-@interface Theme : NSObject {
+@interface ItemSet : NSObject {
 	NSString* name;
 	NSMutableArray* items;
 }
@@ -24,6 +24,5 @@
 
 /// Add an item to the set.
 - (void) addItem:(CustomSprite*)item;
-
 
 @end
