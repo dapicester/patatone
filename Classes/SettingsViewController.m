@@ -1,4 +1,4 @@
-    //
+//
 //  SettingsViewController.m
 //  Patatone
 //
@@ -8,6 +8,7 @@
 
 #import "SettingsViewController.h"
 #import "AudioEngineHelper.h"
+
 
 @implementation SettingsViewController
 
@@ -50,12 +51,9 @@
 
 - (void)dealloc {
 	[soundSwitch release];
-	self.soundSwitch = nil;
 	[musicSwitch release];
-	self.musicSwitch = nil;
 	[volumeSlider release];
-	self.volumeSlider = nil;
-    [super dealloc];
+	[super dealloc];
 }
 
 @end

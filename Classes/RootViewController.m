@@ -12,11 +12,13 @@
 //
 
 #import "RootViewController.h"
+
 #import "PatatoneLayer.h"
 #import "GameConfig.h"
 
 #import "cocos2d.h"
 #import "SaveImageHelper.h"
+#import "MBProgressHUD.h"
 
 
 @implementation RootViewController
@@ -26,7 +28,7 @@
 @synthesize photoButton;
 
 /// Load the cocos2d view
-- (void)setupCocos2D {	
+- (void) setupCocos2D {
 	self.wantsFullScreenLayout = YES;
 	EAGLView* glView = [EAGLView viewWithFrame:self.view.bounds
 								   pixelFormat:kEAGLColorFormatRGB565	// kEAGLColorFormatRGBA8
@@ -52,12 +54,15 @@
 - (IBAction) clearTapped:(id)sender {
 	CCScene* scene = [[CCDirector sharedDirector] runningScene];
 	PatatoneLayer* layer = [scene.children objectAtIndex:0];
-	[layer orderItems];
+	[layer reorderItemSet];
 }
 					  
 - (IBAction) photoTapped:(id)sender {
 #ifndef LITE_VERSION
-	[SaveImageHelper saveScreenshot];
+	MBProgressHUD* hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+	hud.labelText = @"Saving image ...";
+	[SaveImageHelper saveScreenshotToPhotoAlbum];
+	[MBProgressHUD hideHUDForView:self.view animated:YES];
 #else
 	// TODO: display message and eventually allow to buy full version
 	UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Lite Version", @"")
@@ -71,7 +76,7 @@
 }
 
 // Override to allow orientations other than the default portrait orientation.
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
+- (BOOL) shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
 	//
 	// There are 2 ways to support auto-rotation:
 	//  - The OpenGL / cocos2d way
@@ -126,7 +131,7 @@
 // This callback only will be called when GAME_AUTOROTATION == kGameAutorotationUIViewController
 //
 #if GAME_AUTOROTATION == kGameAutorotationUIViewController
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation 
+- (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation 
 								duration:(NSTimeInterval)duration {
 	//
 	// Assuming that the main window has the size of the screen
@@ -155,22 +160,25 @@
 }
 #endif // GAME_AUTOROTATION == kGameAutorotationUIViewController
 
-- (void)didReceiveMemoryWarning {
+- (void) didReceiveMemoryWarning {
 	[super didReceiveMemoryWarning];
     
 }
 
-- (void)viewDidLoad {
+- (void) viewDidLoad {
     [super viewDidLoad];    
     [self setupCocos2D];
 }
 
-- (void)viewDidUnload {
+- (void) viewDidUnload {
     [super viewDidUnload];
     [[CCDirector sharedDirector] end];
 }
 
-- (void)dealloc {
+- (void) dealloc {
+	[backButton release];
+	[clearButton release];
+	[photoButton release];
     [super dealloc];
 }
 

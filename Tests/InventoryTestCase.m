@@ -12,6 +12,7 @@
 #import "Inventory.h"
 #import "InventoryObjects.h"
 
+
 @interface InventoryTest : SenTestCase {
 	Inventory* inventory;
 }
@@ -25,7 +26,7 @@
 @implementation InventoryTest
 
 - (void) setUp {
-	inventory = [[Inventory new] autorelease];
+	inventory = [Inventory sharedInstance];
 }
 
 static const NSString* FIRST_THEME = @"boy";

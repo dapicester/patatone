@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "LayerDelegate.h"
 
 /**
  Stub for menu view controllers.
@@ -14,5 +15,7 @@
 @interface MenuViewController : UIViewController {
 
 }
+
+- (id<LayerDelegate>) layerDelegate;
 
 @end

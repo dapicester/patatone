@@ -8,6 +8,9 @@
 
 #import "MenuViewController.h"
 
+#import "CCDirector.h"
+#import "CCScene.h"
+
 
 @implementation MenuViewController
 
@@ -22,18 +25,10 @@
     return UIInterfaceOrientationIsLandscape(interfaceOrientation);
 }
 
-/*
-- (void) didReceiveMemoryWarning {
-    [super didReceiveMemoryWarning];
+- (id<LayerDelegate>) layerDelegate {
+	CCScene* scene = [[CCDirector sharedDirector] runningScene];
+	id<LayerDelegate> delegate = [scene.children objectAtIndex:0];
+	return delegate;
 }
-
-- (void) viewDidUnload {
-    [super viewDidUnload];
-}
-
-- (void) dealloc {
-    [super dealloc];
-}
- */
 
 @end

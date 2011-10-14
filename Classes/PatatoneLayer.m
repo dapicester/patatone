@@ -6,7 +6,6 @@
 //  Copyright Paolo D'Apice 2011. All rights reserved.
 //
 
-
 #import "PatatoneLayer.h"
 
 #import "GameConfig.h"
@@ -14,25 +13,18 @@
 #import "Inventory.h"
 #import "InventoryObjects.h"
 
-#import "Theme.h"
-#import "Item.h"
+#import "ItemSet.h"
+#import "CustomSprite.h"
 
 #import "CCSprite+Extras.h"
 #import "SimpleAudioEngine.h"
 #import "SpriteSheetLoader.h"
 
 
-@interface PatatoneLayer ()
-- (void) loadCharacter:(NSInteger)index;
-- (void) loadItems:(NSInteger)index;
-@end
-
-
 @implementation PatatoneLayer
 
-@synthesize inventory;
 @synthesize character;
-@synthesize theme;
+@synthesize items;
 
 + (CCScene*) scene {
 	// 'scene' is an autorelease object.
@@ -48,20 +40,13 @@
 	return scene;
 }
 
-
 - (id) init { 
-	if ( (self = [super initWithColor:ccc4(206,231,239,255)]) ) {
+	ccColor4B bgColor = ccc4(206,231,239,255);
+	if ( (self = [super initWithColor:bgColor]) ) {
 		CCLOG(@"PatatoneLayer: Running as an %@ application", IS_IPAD() ? @"iPad" : @"iPhone/iPod");
 		
-		// load inventory from XML files
-		self.inventory = [Inventory new];
-		CCLOG(@"PatatoneLayer: inventory loaded");
-		
-		// load character
-		[self loadCharacter:inventory.currentCharacter];
-		
-		// load items
-		[self loadItems:inventory.currentTheme];
+		[self reloadCharacter];
+		[self reloadItemSet];
 		
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
@@ -70,7 +55,8 @@
 	return self;
 }
 
-/*
+/* 
+ TODO:
 - (void) setBackground:(CCSprite *)sprite {
 	background = sprite;
 	background.anchorPoint = CGPointZero;
@@ -79,29 +65,28 @@
 } 
  */
 
-- (void) loadCharacter:(NSInteger)index {
+- (void) reloadCharacter {
 	// unload current character
 	[self removeChild:character cleanup:YES];
 	CCLOG(@"PatatoneLayer: unloaded current character");
 	
 	// load new character from the inventory
-	[inventory loadCharacter:index];
+	Inventory* inventory = [Inventory sharedInstance];
 	InventoryCharacter* c = inventory.character;
 	
 	// file name defaults to [name].png
 	NSString* file = [NSString stringWithFormat:@"%@.png", c.name];
-	Item* newcharacter = [Item spriteWithFile:file];
+	CustomSprite* newcharacter = [CustomSprite spriteWithFile:file];
 	newcharacter.position = c.position;
-	newcharacter.anchorPoint = ccp(0.5, 0.5);
 	
 	self.character = newcharacter;
 	[self addChild:character];
 	CCLOG(@"PatatoneLayer: character loaded");
 }
 
-- (void) loadItems:(NSInteger)index {
+- (void) reloadItemSet {
 	// unload current items
-	for (Item* i in theme.items) {
+	for (CustomSprite* i in items.items) {
 		[self removeChild:i cleanup:YES];
 	}
 	// unload current sprite sheet
@@ -109,28 +94,29 @@
 	CCLOG(@"PatatoneLayer: unloaded current items");
 	
 	// load new items from the inventory
-	[inventory loadTheme:index];
+	Inventory* inventory = [Inventory sharedInstance];
 	
 	// load new sprite sheet
 	itemsNode = [SpriteSheetLoader loadSpritesForTheme:inventory.currentThemeName];
 	[self addChild:itemsNode];
 	
 	// load items
-	Theme* newtheme = [Theme new];
+	ItemSet* newitems = [ItemSet new];
 	for (InventoryItem* i in inventory.theme.items) {
-		Item* item = [Item itemWithFrame:i.imageFile sound:i.soundFile];
+		CustomSprite* item = [CustomSprite spriteWithFrame:i.imageFile andSound:i.soundFile];
 		item.initialPosition = i.position;
-		[newtheme addItem:item];
+		[newitems addItem:item];
 	
 		[self addChild:item];
 		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
 	}
-	self.theme = newtheme;
+	self.items = newitems;
+	[self reorderItemSet];
 	CCLOG(@"PatatoneLayer: items loaded");
 }
 
-- (void) orderItems {
-	for (Item* item in theme.items) {
+- (void) reorderItemSet {
+	for (CustomSprite* item in items.items) {
 		[item stopAllActions];
 		CCMoveTo* move = [CCMoveTo actionWithDuration:0.2 position:item.initialPosition];
 		CCSequence* seq = [CCSequence actions:move, nil];
@@ -143,16 +129,15 @@
 }
 
 - (void) dealloc {
-	[inventory release];
-	[theme release];
+	[items release];
 	[super dealloc];
 }
 
 // select the touched sprite
 - (void) selectSpriteForTouch:(CGPoint)touchLocation {
-    Item* newSprite = nil;
+    CustomSprite* newSprite = nil;
 	// reverse order: first select last placed item 
-    for (Item* sprite in [theme.items reverseObjectEnumerator]) {
+    for (CustomSprite* sprite in [items.items reverseObjectEnumerator]) {
         if (CGRectContainsPoint(sprite.boundingBox, touchLocation)) {            
             newSprite = sprite;
             break;

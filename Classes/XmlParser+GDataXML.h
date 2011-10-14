@@ -10,7 +10,7 @@
 #import "GDataXMLNode.h"
 
 /**
- Category for support of Google's Data XML framework.
+ Category Google's Data XML framework.
  */
 @interface XmlParser (GDataXML)
 

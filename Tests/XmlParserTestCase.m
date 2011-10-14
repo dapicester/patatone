@@ -14,7 +14,7 @@
 
 #import "Inventory.h"
 #import "InventoryObjects.h"
-#import "Theme.h"
+#import "ItemSet.h"
 
 #import "SpriteSheetLoader.h"
 #import "cocos2d.h"

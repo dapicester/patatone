@@ -9,8 +9,11 @@
 #import "MenuViewController.h"
 
 
-@interface ChangeThemeViewController : MenuViewController {
+@class ButtonGroup;
 
+@interface ChangeThemeViewController : MenuViewController {
+	ButtonGroup* characterButtons;
+	ButtonGroup* itemsButtons;
 }
 
 @end

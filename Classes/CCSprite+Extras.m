@@ -8,6 +8,7 @@
 
 #import "CCSprite+Extras.h"
 
+
 @implementation CCSprite (Extras)
 
 @dynamic width, height;

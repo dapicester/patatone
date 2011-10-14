@@ -8,10 +8,12 @@
 
 #import <UIKit/UIKit.h>
 
+
 /**
  Delegate to the actual audio engine.
  */
 @interface AudioEngineHelper
+
 
 /// Initialize the audio engine (e.g. preload data).
 + (void) initialize;
@@ -33,5 +35,6 @@
 
 /// Get the background music volume.
 + (float) musicVolume;
+
 
 @end

@@ -7,13 +7,15 @@
 //
 
 #import "MainMenuViewController.h"
+
 #import "RootViewController.h"
 #import "AboutViewController.h"
 #import "HelpViewController.h"
 #import "SettingsViewController.h"
-#ifndef LITE_VERSION
 #import "ChangeThemeViewController.h"
-#endif
+
+#import "MBProgressHUD.h"
+
 
 @implementation MainMenuViewController
 
@@ -21,13 +23,24 @@
 @synthesize aboutViewController;
 @synthesize helpViewController;
 @synthesize settingsViewController;
-#ifndef LITE_VERSION
 @synthesize changeThemeViewController;
-#endif
+
+#pragma mark Utility methods
 
 - (void) showViewController:(UIViewController*)controller {
 	[self.navigationController pushViewController:controller animated:YES];
 }
+
+- (void) showPatatoneLayer:(id)arg {
+	if (self.rootViewController == nil) {
+		self.rootViewController = [[RootViewController new] autorelease];
+	}
+	[self showViewController:rootViewController];
+}
+
+static const NSTimeInterval DELAY = 0.1;
+
+#pragma mark Action implementations
 
 - (IBAction) howtoTapped:(id)sender {
 	if (self.helpViewController == nil) {
@@ -38,44 +51,37 @@
 
 - (IBAction) playTapped:(id)sender {
 	if (self.rootViewController == nil) {
-		self.rootViewController = [[[RootViewController alloc] initWithNibName:nil bundle:nil] autorelease];
+		MBProgressHUD* hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+        hud.labelText = @"Loading...";
+        [self performSelector:@selector(showPatatoneLayer:) withObject:nil afterDelay:DELAY];
+	} else {
+		[self showPatatoneLayer:nil];
 	}
-	[self showViewController:rootViewController];
 }
 
 - (IBAction) changeThemeTapped:(id)sender {
-#ifndef LITE_VERSION
 	if (self.changeThemeViewController == nil) {
-		self.changeThemeViewController = [[[ChangeThemeViewController alloc] initWithNibName:nil bundle:nil] autorelease];
+		self.changeThemeViewController = [[ChangeThemeViewController new] autorelease];
 	}
 	[self showViewController:changeThemeViewController];
-#else
-	// TODO: display message and eventually allow to buy full version
-	UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Lite Version", @"")
-													message:NSLocalizedString(@"Themes are available in the full version only.", @"") 
-												   delegate:self 
-										  cancelButtonTitle:NSLocalizedString(@"OK", @"")
-										  otherButtonTitles:nil];
-	[alert show];
-	[alert release];
-#endif
 }
 
 - (IBAction) settingsTapped:(id)sender {
 	if (self.settingsViewController == nil) {
-		self.settingsViewController = [[[SettingsViewController alloc] initWithNibName:nil bundle:nil] autorelease];
+		self.settingsViewController = [[SettingsViewController new] autorelease];
 	}
 	[self showViewController:settingsViewController];
 }
 
 - (IBAction) aboutTapped:(id)sender {
 	if (self.aboutViewController == nil) {
-		self.aboutViewController = [[[AboutViewController alloc] initWithNibName:nil bundle:nil] autorelease];
+		self.aboutViewController = [[AboutViewController new] autorelease];
 	}
 	[self showViewController:aboutViewController];
 }
 
 - (void) viewWillAppear:(BOOL)animated {
+	[MBProgressHUD hideHUDForView:self.view animated:NO];
 	[self.navigationController setNavigationBarHidden:YES animated:animated];
 	[super viewWillAppear:animated];
 }
@@ -86,17 +92,10 @@
 
 - (void)dealloc {
 	[rootViewController release];
-	self.rootViewController = nil;
 	[aboutViewController release];
-	self.aboutViewController = nil;
 	[helpViewController release];
-	self.helpViewController = nil;
 	[settingsViewController release];
-	self.helpViewController = nil;
-#ifndef LITE_VERSION
 	[changeThemeViewController release];
-	self.changeThemeViewController = nil;
-#endif
     [super dealloc];
 }
 

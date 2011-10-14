@@ -9,8 +9,6 @@
 #import "InventoryObjects.h"
 
 
-#pragma mark Character 
-
 @implementation InventoryObject
 
 @synthesize name;
@@ -24,14 +22,14 @@
 @end
 
 
-#pragma mark Character
+#pragma mark InventoryCharacter
 
 @implementation InventoryCharacter
 @synthesize position;
 @end
 
 
-#pragma mark Item
+#pragma mark InventoryItem
 
 @implementation InventoryItem
 @synthesize imageFile;
@@ -47,7 +45,7 @@
 @end
 
 
-#pragma mark Theme
+#pragma mark InventoryTheme
 
 @implementation InventoryTheme
 @synthesize items;

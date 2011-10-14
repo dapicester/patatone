@@ -8,6 +8,7 @@
 
 #import "MenuViewController.h"
 
+
 @interface SettingsViewController : MenuViewController {
 	IBOutlet UISwitch* soundSwitch;
 	IBOutlet UISwitch* musicSwitch;

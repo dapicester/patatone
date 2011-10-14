@@ -9,8 +9,15 @@
 #import <Foundation/Foundation.h>
 
 
+/**
+ Helper class containing methods for saving images.
+ */
 @interface SaveImageHelper : NSObject 
 
-+ (void) saveScreenshot;
+/// Save a screenshot to the photo album.
++ (void) saveScreenshotToPhotoAlbum;
+
+/// Save an image to the photo album.
++ (void) saveImageToPhotoAlbum:(UIImage*)image;
 
 @end

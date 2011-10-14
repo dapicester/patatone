@@ -1,5 +1,5 @@
 //
-//  Theme.h
+//  ItemSet.h
 //  Patatone
 //
 //  Created by Paolo D'Apice on 9/23/11.
@@ -8,14 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
-// FIXME: rename into ItemSet
 
-@class Item;
+@class CustomSprite;
 
 /**
  A Patatone item set.
  */
-@interface Theme : NSObject {
+@interface ItemSet : NSObject {
 	NSString* name;
 	NSMutableArray* items;
 }
@@ -24,7 +23,6 @@
 @property (nonatomic, retain, readonly) NSMutableArray* items;
 
 /// Add an item to the set.
-- (void) addItem:(Item*)item;
-
+- (void) addItem:(CustomSprite*)item;
 
 @end
