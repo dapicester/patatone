@@ -8,6 +8,7 @@
 
 #import "CCSprite.h"
 
+
 /**
  Useful methods to have in CCSprite.
  */

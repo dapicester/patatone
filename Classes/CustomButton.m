@@ -12,8 +12,6 @@
 @implementation CustomButton
 
 
-// TODO: comportamento tipo checkbox con selected/unselected
-
 + (id) buttonWithFrame:(CGRect)frame andTitle:(NSString*)title {
 	return [[[self alloc] initWithFrame:frame andTitle:title] autorelease];
 }
@@ -25,6 +23,7 @@
 		[self setTitle:@"Not Available" 
 			  forState:UIControlStateDisabled];
 		
+		// FIXME: solo per test
 		[self setTitleColor:[UIColor colorWithRed:0 green:0 blue:0 alpha:1] 
 				   forState:UIControlStateNormal];
 		[self setTitleColor:[UIColor colorWithRed:1 green:0 blue:0 alpha:1] 
@@ -39,8 +38,7 @@
 		//UIImage* downImage = [UIImage imageNamed: @"ToggleButtonDown.png"];
 		//UIImage* selectedImage = [UIImage imageNamed: @"ToggleButtonSelected.png"];
 		
-		[self setBackgroundImage:[UIImage imageNamed:image] 
-						forState:UIControlStateNormal];
+		[self setBackgroundImage:[UIImage imageNamed:image] forState:UIControlStateNormal];
 		//[self setBackgroundImage: downImage forState: UIControlStateHighlighted];
 		//[self setBackgroundImage: selectedImage forState: UIControlStateSelected];
 	}

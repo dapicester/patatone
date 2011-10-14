@@ -11,6 +11,7 @@
 #import "CCDirector.h"
 #import "CCScene.h"
 
+
 @implementation MenuViewController
 
 - (void) viewWillAppear:(BOOL)animated {
@@ -29,19 +30,5 @@
 	id<LayerDelegate> delegate = [scene.children objectAtIndex:0];
 	return delegate;
 }
-
-/*
-- (void) didReceiveMemoryWarning {
-    [super didReceiveMemoryWarning];
-}
-
-- (void) viewDidUnload {
-    [super viewDidUnload];
-}
-
-- (void) dealloc {
-    [super dealloc];
-}
- */
 
 @end

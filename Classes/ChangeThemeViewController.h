@@ -8,8 +8,8 @@
 
 #import "MenuViewController.h"
 
-@class ButtonGroup;
 
+@class ButtonGroup;
 
 @interface ChangeThemeViewController : MenuViewController {
 	ButtonGroup* characterButtons;

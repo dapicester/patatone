@@ -11,7 +11,8 @@
 #import "InventoryObjects.h"
 #import "XmlParser.h"
 
-/// Extension for readwrite properties.
+
+/// Extension setting readwrite properties.
 @interface Inventory ()
 @property (nonatomic) NSInteger currentCharacter;
 @property (nonatomic) NSInteger currentTheme;

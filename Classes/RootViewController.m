@@ -171,6 +171,9 @@
 }
 
 - (void) dealloc {
+	[backButton release];
+	[clearButton release];
+	[photoButton release];
     [super dealloc];
 }
 

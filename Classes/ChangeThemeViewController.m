@@ -34,13 +34,11 @@ static const int BUTTON_PAD = 10;
 	return self;
 }
 
-
 - (void) dealloc {
 	[characterButtons release];
 	[itemsButtons release];
 	[super dealloc];
 }
-
 
 - (CustomButton*) buttonWithFrame:(CGRect)frame andTitle:(NSString*)title
 					andAction:(SEL)selector {
@@ -53,6 +51,7 @@ static const int BUTTON_PAD = 10;
 	return button;
 }
 
+#pragma mark Draw view 
 
 - (void) viewDidLoad {
 	[super viewDidLoad];
@@ -104,6 +103,7 @@ static const int BUTTON_PAD = 10;
 	
 }
 
+#pragma mark Business logic 
 
 - (void) viewWillAppear:(BOOL)animated {
 	[super viewWillAppear:animated];
@@ -137,12 +137,10 @@ static const int BUTTON_PAD = 10;
 	}
 }
 
-
 - (void) characterTapped:(UIButton*)sender {
 	characterButtons.selected = [characterButtons indexOfButton:sender];
 	//NSLog(@"selected character: %d", characterButtons.selected);
 }
-
 
 - (void) itemsTapped:(UIButton*)sender {
 	itemsButtons.selected = [itemsButtons indexOfButton:sender];

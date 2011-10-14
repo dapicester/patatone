@@ -72,15 +72,10 @@
 
 - (void)dealloc {
 	[rootViewController release];
-	self.rootViewController = nil;
 	[aboutViewController release];
-	self.aboutViewController = nil;
 	[helpViewController release];
-	self.helpViewController = nil;
 	[settingsViewController release];
-	self.helpViewController = nil;
 	[changeThemeViewController release];
-	self.changeThemeViewController = nil;
     [super dealloc];
 }
 

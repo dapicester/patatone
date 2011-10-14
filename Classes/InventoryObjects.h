@@ -9,8 +9,9 @@
 #import <Foundation/Foundation.h>
 #import <CoreGraphics/CGGeometry.h>
 
+
 /**
- An object listed in the index XML file.
+ An object listed in configuration XML files.
  */
 @interface InventoryObject : NSObject {
 	NSString* name;
@@ -23,8 +24,11 @@
 @end
 
 
-#pragma mark Character
+#pragma mark InventoryCharacter
 
+/**
+ A character listed in configuration XML files.
+ */
 @interface InventoryCharacter : InventoryObject {
 	CGPoint position;
 }
@@ -34,8 +38,11 @@
 @end
 
 
-#pragma mark Item
+#pragma mark InventoryItem
 
+/**
+ An item listed in in configuration XML files.
+ */
 @interface InventoryItem : InventoryObject {
 	NSString* imageFile;
 	NSString* soundFile;
@@ -49,8 +56,11 @@
 @end
 
 
-#pragma mark Theme
+#pragma mark InventoryTheme
 
+/**
+ An item set listed in configuration XML files.
+ */
 @interface InventoryTheme : InventoryObject {
 	NSMutableArray* items;
 }

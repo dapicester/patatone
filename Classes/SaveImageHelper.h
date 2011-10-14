@@ -9,6 +9,9 @@
 #import <Foundation/Foundation.h>
 
 
+/**
+ Helper class containing methods for saving images.
+ */
 @interface SaveImageHelper : NSObject 
 
 + (void) saveScreenshot;

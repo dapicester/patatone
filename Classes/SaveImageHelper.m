@@ -11,6 +11,7 @@
 
 @implementation SaveImageHelper
 
+#if 0 // Disabled code
 + (void) image:(UIImage*)image didFinishSavingWithError:(NSError*)error contextInfo:(void*)contextInfo {
 	UIAlertView* alert;
 	
@@ -29,10 +30,6 @@
 	}
 	[alert show];
 	[alert release];
-}
-
-+ (void) saveImageToPhotoAlbum:(UIImage*)image {
-	UIImageWriteToSavedPhotosAlbum(image, self, @selector(image:didFinishSavingWithError:contextInfo:), nil);
 }
 
 + (void) saveImageToDocuments:(UIImage*)image {
@@ -57,10 +54,18 @@
 	 NSLog(@"Documents directory: %@", [fileMgr contentsOfDirectoryAtPath:documentsDirectory error:&error]);
 	 */
 }	
+#endif // Disabled code
+
+
+/// Save image to the device photo album.
++ (void) saveImageToPhotoAlbum:(UIImage*)image {
+	UIImageWriteToSavedPhotosAlbum(image, self, @selector(image:didFinishSavingWithError:contextInfo:), nil);
+}
 
 + (void) saveScreenshot {
 	UIImage* screenshot = [AWScreenshot takeAsImage];
 	
+	// TODO: salvare solo una porzione dello schermo
 	//CGSize size = CGSizeMake(640, 480);
 	//UIImage* screenshot = [AWScreenshot takeAsImageWithDisplaySize:size andWinSize:size];
 	
