@@ -118,20 +118,12 @@ static const int BUTTON_PAD = 10;
 	[super viewWillDisappear:animated];
 	
 	Inventory* inventory = [Inventory sharedInstance];
-	/* TODO: fix the z-order
 	if (inventory.currentCharacter != characterButtons.selected) {
 		[inventory loadCharacter:characterButtons.selected];
 		[[self layerDelegate] reloadCharacter];
+		[[self layerDelegate] reloadItemSet];
 	}
 	if (inventory.currentTheme != itemsButtons.selected) {
-		[inventory loadTheme:itemsButtons.selected];
-		[[self layerDelegate] reloadItems];
-	}
-	 */
-	if (inventory.currentCharacter != characterButtons.selected
-			|| inventory.currentTheme != itemsButtons.selected) {
-		[inventory loadCharacter:characterButtons.selected];
-		[[self layerDelegate] reloadCharacter];
 		[inventory loadTheme:itemsButtons.selected];
 		[[self layerDelegate] reloadItemSet];
 	}
