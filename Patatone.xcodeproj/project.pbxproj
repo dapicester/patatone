@@ -907,37 +907,12 @@
 			isa = PBXGroup;
 			children = (
 				5200D1F21432BA0300E33E2B /* Game */,
+				52503FB31448364000503313 /* Menu */,
 				5200D1F41432BA2A00E33E2B /* Model */,
-				529DBCD41434156E0072B737 /* AudioEngineHelper.h */,
-				529DBCD7143415BC0072B737 /* AudioEngineHelper.m */,
+				52503FA6144835EF00503313 /* Utils */,
 				1F3B9A2C0EF2145700286867 /* PatatoneAppDelegate.h */,
 				1F3B9A2B0EF2145700286867 /* PatatoneAppDelegate.m */,
-				521EE3B6143017BD00BDCCC7 /* CCSprite+Extras.h */,
-				521EE3B7143017BD00BDCCC7 /* CCSprite+Extras.m */,
 				52B3026114306A15006D369E /* MainWindow.xib */,
-				529DBD3814341F020072B737 /* MenuViewController.h */,
-				529DBD3914341F020072B737 /* MenuViewController.m */,
-				5294E36714309F350094C197 /* MainMenuViewController.h */,
-				5294E36814309F350094C197 /* MainMenuViewController.m */,
-				5294E36914309F350094C197 /* MainMenuViewController.xib */,
-				5200D1F51432BAB800E33E2B /* AboutViewController.h */,
-				5200D1F61432BAB800E33E2B /* AboutViewController.m */,
-				5200D1F71432BAB800E33E2B /* AboutViewController.xib */,
-				5200D22C1432BF3300E33E2B /* SettingsViewController.h */,
-				5200D22D1432BF3300E33E2B /* SettingsViewController.m */,
-				5200D22E1432BF3300E33E2B /* SettingsViewController.xib */,
-				529DBD2514341CAE0072B737 /* HelpViewController.h */,
-				529DBD2614341CAE0072B737 /* HelpViewController.m */,
-				529DBD2714341CAE0072B737 /* HelpViewController.xib */,
-				52E0C10A144718C700ECE64F /* CustomButton.h */,
-				52E0C10B144718C700ECE64F /* CustomButton.m */,
-				52E0C1B01447235800ECE64F /* ButtonGroup.h */,
-				52E0C1B11447235800ECE64F /* ButtonGroup.m */,
-				529DBDEC1434276B0072B737 /* ChangeThemeViewController.h */,
-				529DBDED1434276B0072B737 /* ChangeThemeViewController.m */,
-				529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */,
-				529DBEEB1434846B0072B737 /* SaveImageHelper.h */,
-				529DBEEC1434846B0072B737 /* SaveImageHelper.m */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -1076,6 +1051,47 @@
 				52E943E214458A10006DC2DC /* monster.xml */,
 			);
 			name = Themes;
+			sourceTree = "<group>";
+		};
+		52503FA6144835EF00503313 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				529DBCD41434156E0072B737 /* AudioEngineHelper.h */,
+				529DBCD7143415BC0072B737 /* AudioEngineHelper.m */,
+				52E0C1B01447235800ECE64F /* ButtonGroup.h */,
+				52E0C1B11447235800ECE64F /* ButtonGroup.m */,
+				521EE3B6143017BD00BDCCC7 /* CCSprite+Extras.h */,
+				521EE3B7143017BD00BDCCC7 /* CCSprite+Extras.m */,
+				52E0C10A144718C700ECE64F /* CustomButton.h */,
+				52E0C10B144718C700ECE64F /* CustomButton.m */,
+				529DBEEB1434846B0072B737 /* SaveImageHelper.h */,
+				529DBEEC1434846B0072B737 /* SaveImageHelper.m */,
+			);
+			name = Utils;
+			sourceTree = "<group>";
+		};
+		52503FB31448364000503313 /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				529DBD3814341F020072B737 /* MenuViewController.h */,
+				529DBD3914341F020072B737 /* MenuViewController.m */,
+				5294E36714309F350094C197 /* MainMenuViewController.h */,
+				5294E36814309F350094C197 /* MainMenuViewController.m */,
+				5294E36914309F350094C197 /* MainMenuViewController.xib */,
+				5200D1F51432BAB800E33E2B /* AboutViewController.h */,
+				5200D1F61432BAB800E33E2B /* AboutViewController.m */,
+				5200D1F71432BAB800E33E2B /* AboutViewController.xib */,
+				5200D22C1432BF3300E33E2B /* SettingsViewController.h */,
+				5200D22D1432BF3300E33E2B /* SettingsViewController.m */,
+				5200D22E1432BF3300E33E2B /* SettingsViewController.xib */,
+				529DBD2514341CAE0072B737 /* HelpViewController.h */,
+				529DBD2614341CAE0072B737 /* HelpViewController.m */,
+				529DBD2714341CAE0072B737 /* HelpViewController.xib */,
+				529DBDEC1434276B0072B737 /* ChangeThemeViewController.h */,
+				529DBDED1434276B0072B737 /* ChangeThemeViewController.m */,
+				529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */,
+			);
+			name = Menu;
 			sourceTree = "<group>";
 		};
 		5278AFC7142C7AC400172EE8 /* Sounds */ = {
