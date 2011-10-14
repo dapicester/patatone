@@ -12,11 +12,13 @@
 //
 
 #import "RootViewController.h"
+
 #import "PatatoneLayer.h"
 #import "GameConfig.h"
 
 #import "cocos2d.h"
 #import "SaveImageHelper.h"
+#import "MBProgressHUD.h"
 
 
 @implementation RootViewController
@@ -57,7 +59,10 @@
 					  
 - (IBAction) photoTapped:(id)sender {
 #ifndef LITE_VERSION
-	[SaveImageHelper saveScreenshot];
+	MBProgressHUD* hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+	hud.labelText = @"Saving image ...";
+	[SaveImageHelper saveScreenshotToPhotoAlbum];
+	[MBProgressHUD hideHUDForView:self.view animated:YES];
 #else
 	// TODO: display message and eventually allow to buy full version
 	UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Lite Version", @"")

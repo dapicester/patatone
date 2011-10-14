@@ -7,11 +7,13 @@
 //
 
 #import "SaveImageHelper.h"
+
 #import "AWScreenshot.h"
+
 
 @implementation SaveImageHelper
 
-#if 0 // Disabled code
+/// Selector called after saving the image.
 + (void) image:(UIImage*)image didFinishSavingWithError:(NSError*)error contextInfo:(void*)contextInfo {
 	UIAlertView* alert;
 	
@@ -32,37 +34,7 @@
 	[alert release];
 }
 
-+ (void) saveImageToDocuments:(UIImage*)image {
-	//NSArray* paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
-	//NSString* savepath = [[paths objectAtIndex:0] stringByAppendingPathComponent:@"Documents/Patatone.png"];
-	NSString* path = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/Patatone"];
-	// TODO filename with timestamp
-	NSString* filename = [path stringByAppendingString:@"Patatone.png"];
-	BOOL result = [UIImagePNGRepresentation(image) writeToFile:filename atomically:YES];
-	[self image:image didFinishSavingWithError:(result ? nil : [[NSError new] autorelease]) contextInfo:nil];
-	/*
-	 // Let's check to see if files were successfully written...
-	 
-	 // Create file manager
-	 NSError *error;
-	 NSFileManager *fileMgr = [NSFileManager defaultManager];
-	 
-	 // Point to Document directory
-	 NSString *documentsDirectory = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents"];
-	 
-	 // Write out the contents of home directory to console
-	 NSLog(@"Documents directory: %@", [fileMgr contentsOfDirectoryAtPath:documentsDirectory error:&error]);
-	 */
-}	
-#endif // Disabled code
-
-
-/// Save image to the device photo album.
-+ (void) saveImageToPhotoAlbum:(UIImage*)image {
-	UIImageWriteToSavedPhotosAlbum(image, self, @selector(image:didFinishSavingWithError:contextInfo:), nil);
-}
-
-+ (void) saveScreenshot {
++ (void) saveScreenshotToPhotoAlbum {
 	UIImage* screenshot = [AWScreenshot takeAsImage];
 	
 	// TODO: salvare solo una porzione dello schermo
@@ -71,5 +43,35 @@
 	
 	[self saveImageToPhotoAlbum:screenshot];
 }
+
+/// Save image to the device photo album.
++ (void) saveImageToPhotoAlbum:(UIImage*)image {
+	UIImageWriteToSavedPhotosAlbum(image, self, @selector(image:didFinishSavingWithError:contextInfo:), nil);
+}
+
+/* TODO: save to private directory
+ + (void) saveImageToDocuments:(UIImage*)image {
+ //NSArray* paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+ //NSString* savepath = [[paths objectAtIndex:0] stringByAppendingPathComponent:@"Documents/Patatone.png"];
+ NSString* path = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/Patatone"];
+ // TODO filename with timestamp
+ NSString* filename = [path stringByAppendingString:@"Patatone.png"];
+ BOOL result = [UIImagePNGRepresentation(image) writeToFile:filename atomically:YES];
+ [self image:image didFinishSavingWithError:(result ? nil : [[NSError new] autorelease]) contextInfo:nil];
+ 
+ // Let's check to see if files were successfully written...
+ 
+ // Create file manager
+ //NSError *error;
+ //NSFileManager *fileMgr = [NSFileManager defaultManager];
+ 
+ // Point to Document directory
+ //NSString *documentsDirectory = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents"];
+ 
+ // Write out the contents of home directory to console
+ //NSLog(@"Documents directory: %@", [fileMgr contentsOfDirectoryAtPath:documentsDirectory error:&error]);
+ }	
+ */
+
 
 @end
