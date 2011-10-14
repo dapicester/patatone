@@ -46,10 +46,8 @@
 	if ( (self = [super initWithColor:ccc4(206,231,239,255)]) ) {
 		CCLOG(@"PatatoneLayer: Running as an %@ application", IS_IPAD() ? @"iPad" : @"iPhone/iPod");
 		
-		Inventory* inventory = [Inventory sharedInstance];
-		
-		[self loadCharacter:inventory.currentCharacter];
-		[self loadItems:inventory.currentTheme];
+		[self reloadCharacter];
+		[self reloadItems];
 		
 		[CCTexture2D setDefaultAlphaPixelFormat:kCCTexture2DPixelFormat_Default];
 		
@@ -67,29 +65,29 @@
 } 
  */
 
-- (void) loadCharacter:(NSInteger)index {
+- (void) reloadCharacter {
 	// unload current character
+	CCLOG(@"old character z-order: %d", character.zOrder);
 	[self removeChild:character cleanup:YES];
 	CCLOG(@"PatatoneLayer: unloaded current character");
 	
-	Inventory* inventory = [Inventory sharedInstance];
-	
 	// load new character from the inventory
-	[inventory loadCharacter:index];
+	Inventory* inventory = [Inventory sharedInstance];
 	InventoryCharacter* c = inventory.character;
 	
 	// file name defaults to [name].png
 	NSString* file = [NSString stringWithFormat:@"%@.png", c.name];
 	Item* newcharacter = [Item spriteWithFile:file];
 	newcharacter.position = c.position;
-	newcharacter.anchorPoint = ccp(0.5, 0.5);
+	//newcharacter.anchorPoint = ccp(0.5, 0.5);
 	
 	self.character = newcharacter;
 	[self addChild:character];
 	CCLOG(@"PatatoneLayer: character loaded");
+	CCLOG(@"new character z-order: %d", character.zOrder);
 }
 
-- (void) loadItems:(NSInteger)index {
+- (void) reloadItems {
 	// unload current items
 	for (Item* i in theme.items) {
 		[self removeChild:i cleanup:YES];
@@ -98,10 +96,8 @@
 	[self removeChild:itemsNode cleanup:YES];
 	CCLOG(@"PatatoneLayer: unloaded current items");
 	
-	Inventory* inventory = [Inventory sharedInstance];
-	
 	// load new items from the inventory
-	[inventory loadTheme:index];
+	Inventory* inventory = [Inventory sharedInstance];
 	
 	// load new sprite sheet
 	itemsNode = [SpriteSheetLoader loadSpritesForTheme:inventory.currentThemeName];
@@ -118,6 +114,7 @@
 		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
 	}
 	self.theme = newtheme;
+	[self orderItems];
 	CCLOG(@"PatatoneLayer: items loaded");
 }
 

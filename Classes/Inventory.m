@@ -29,9 +29,6 @@
 @synthesize character;
 @synthesize theme;
 
-@dynamic currentCharacterName;
-@dynamic currentThemeName;
-
 - (NSString*) currentCharacterName {
 	InventoryObject* o = [characterList objectAtIndex:currentCharacter];
 	return [NSString stringWithString:o.name];
@@ -49,12 +46,14 @@
 - (void) loadTheme:(NSInteger)index {
 	self.theme = [[XmlParser sharedInstance] loadTheme:[themeList objectAtIndex:index]];
 	self.currentTheme = index;
+	NSLog(@"Inventory: loaded theme '%@' (%d)", self.currentThemeName, self.currentTheme);
 }
 
 
 - (void) loadCharacter:(NSInteger)index {
 	self.character = [[XmlParser sharedInstance] loadCharacter:[characterList objectAtIndex:index]];
 	self.currentCharacter = index;
+	NSLog(@"Inventory: loaded character '%@' (%d)", self.currentCharacterName, self.currentCharacter);
 }
 
 
@@ -75,8 +74,8 @@ static Inventory* instance;
 			instance.themeList = [parser themeList];
 			
 			// set the defaults
-			instance.currentCharacter = 0;
-			instance.currentTheme = 0;
+			[instance loadCharacter:0];
+			[instance loadTheme:0];
 			NSLog(@"Inventory: inventory loaded");
         }
     }

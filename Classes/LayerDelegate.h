@@ -9,15 +9,15 @@
 #import <UIKit/UIKit.h>
 
 /**
-Delegate to the Patatone layer.
+ Delegate to the Patatone layer.
  */
 @protocol LayerDelegate
 
 // Load the character at the given index.
-- (void) loadCharacter:(NSInteger)index;
+- (void) reloadCharacter;
 
 // Load the item set at the given index.
-- (void) loadItems:(NSInteger)index;
+- (void) reloadItems;
 
 // Move items to the initial position.
 - (void) orderItems; 

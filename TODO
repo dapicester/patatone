@@ -6,10 +6,11 @@
 - splash screen artwork						
 - about screen artwork
 - help screen artwork
-- settings screen
+- settings screen and change theme screen
   * check button for enabling/disabling sounds/music	DONE
+  * push button for changing characters and/or items	DONE
   * artwork
-- add more items and sound
+- add more items and sound				SOME
 - fade out/in music on application quit/resume
 - use sprite sheets					DONE
 - use XML for audio and image resources			DONE

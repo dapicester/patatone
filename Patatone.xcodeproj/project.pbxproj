@@ -191,10 +191,22 @@
 		52AD73E2142CCC8000D9A58C /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
 		52AEBAE8143076E300B911D6 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52AEBAE7143076E300B911D6 /* RootViewController.xib */; };
 		52B3026214306A15006D369E /* MainWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52B3026114306A15006D369E /* MainWindow.xib */; };
+		52C82D1B1447D46D00BA5AF5 /* ButtonGroupTestCase.m in Sources */ = {isa = PBXBuildFile; fileRef = 52C82D1A1447D46D00BA5AF5 /* ButtonGroupTestCase.m */; };
+		52C82D1C1447D4B600BA5AF5 /* ButtonGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 52E0C1B11447235800ECE64F /* ButtonGroup.m */; };
 		52DA39A01431AB800053AA42 /* SpriteSheetLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */; };
 		52DA39A11431AB800053AA42 /* SpriteSheetLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */; };
 		52DA39AA1431ACAD0053AA42 /* characters.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3BF143176840056B6C6 /* characters.plist */; };
 		52DA39AB1431ACAD0053AA42 /* characters.png in Resources */ = {isa = PBXBuildFile; fileRef = 5203A3C0143176840056B6C6 /* characters.png */; };
+		52E0C12F14471B6700ECE64F /* CustomButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 52E0C10B144718C700ECE64F /* CustomButton.m */; };
+		52E0C13014471B6700ECE64F /* CustomButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 52E0C10B144718C700ECE64F /* CustomButton.m */; };
+		52E0C17714471E9C00ECE64F /* carrot-small.png in Resources */ = {isa = PBXBuildFile; fileRef = 52E0C17414471E9C00ECE64F /* carrot-small.png */; };
+		52E0C17814471E9C00ECE64F /* onion-small.png in Resources */ = {isa = PBXBuildFile; fileRef = 52E0C17514471E9C00ECE64F /* onion-small.png */; };
+		52E0C17914471E9C00ECE64F /* potato-small.png in Resources */ = {isa = PBXBuildFile; fileRef = 52E0C17614471E9C00ECE64F /* potato-small.png */; };
+		52E0C17A14471E9C00ECE64F /* carrot-small.png in Resources */ = {isa = PBXBuildFile; fileRef = 52E0C17414471E9C00ECE64F /* carrot-small.png */; };
+		52E0C17B14471E9C00ECE64F /* onion-small.png in Resources */ = {isa = PBXBuildFile; fileRef = 52E0C17514471E9C00ECE64F /* onion-small.png */; };
+		52E0C17C14471E9C00ECE64F /* potato-small.png in Resources */ = {isa = PBXBuildFile; fileRef = 52E0C17614471E9C00ECE64F /* potato-small.png */; };
+		52E0C1B21447235800ECE64F /* ButtonGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 52E0C1B11447235800ECE64F /* ButtonGroup.m */; };
+		52E0C1B31447235800ECE64F /* ButtonGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 52E0C1B11447235800ECE64F /* ButtonGroup.m */; };
 		52E943E314458A10006DC2DC /* boy.plist in Resources */ = {isa = PBXBuildFile; fileRef = 52E943DA14458A10006DC2DC /* boy.plist */; };
 		52E943E414458A10006DC2DC /* boy.png in Resources */ = {isa = PBXBuildFile; fileRef = 52E943DB14458A10006DC2DC /* boy.png */; };
 		52E943E514458A10006DC2DC /* boy.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E943DC14458A10006DC2DC /* boy.xml */; };
@@ -550,8 +562,16 @@
 		52AD7306142CC42200D9A58C /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Developer/Library/Frameworks/SenTestingKit.framework; sourceTree = SDKROOT; };
 		52AEBAE7143076E300B911D6 /* RootViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		52B3026114306A15006D369E /* MainWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainWindow.xib; sourceTree = "<group>"; };
+		52C82D1A1447D46D00BA5AF5 /* ButtonGroupTestCase.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ButtonGroupTestCase.m; sourceTree = "<group>"; };
 		52DA399E1431AB800053AA42 /* SpriteSheetLoader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpriteSheetLoader.h; sourceTree = "<group>"; };
 		52DA399F1431AB800053AA42 /* SpriteSheetLoader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpriteSheetLoader.m; sourceTree = "<group>"; };
+		52E0C10A144718C700ECE64F /* CustomButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomButton.h; sourceTree = "<group>"; };
+		52E0C10B144718C700ECE64F /* CustomButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomButton.m; sourceTree = "<group>"; };
+		52E0C17414471E9C00ECE64F /* carrot-small.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "carrot-small.png"; sourceTree = "<group>"; };
+		52E0C17514471E9C00ECE64F /* onion-small.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "onion-small.png"; sourceTree = "<group>"; };
+		52E0C17614471E9C00ECE64F /* potato-small.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "potato-small.png"; sourceTree = "<group>"; };
+		52E0C1B01447235800ECE64F /* ButtonGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ButtonGroup.h; sourceTree = "<group>"; };
+		52E0C1B11447235800ECE64F /* ButtonGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ButtonGroup.m; sourceTree = "<group>"; };
 		52E943DA14458A10006DC2DC /* boy.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = boy.plist; sourceTree = "<group>"; };
 		52E943DB14458A10006DC2DC /* boy.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = boy.png; sourceTree = "<group>"; };
 		52E943DC14458A10006DC2DC /* boy.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = boy.xml; sourceTree = "<group>"; };
@@ -909,6 +929,10 @@
 				529DBD2514341CAE0072B737 /* HelpViewController.h */,
 				529DBD2614341CAE0072B737 /* HelpViewController.m */,
 				529DBD2714341CAE0072B737 /* HelpViewController.xib */,
+				52E0C10A144718C700ECE64F /* CustomButton.h */,
+				52E0C10B144718C700ECE64F /* CustomButton.m */,
+				52E0C1B01447235800ECE64F /* ButtonGroup.h */,
+				52E0C1B11447235800ECE64F /* ButtonGroup.m */,
 				529DBDEC1434276B0072B737 /* ChangeThemeViewController.h */,
 				529DBDED1434276B0072B737 /* ChangeThemeViewController.m */,
 				529DBDEE1434276B0072B737 /* ChangeThemeViewController.xib */,
@@ -1079,12 +1103,15 @@
 		52912D4A1442E4F300EAE650 /* Characters */ = {
 			isa = PBXGroup;
 			children = (
-				52E9444F144593D8006DC2DC /* characters.xml */,
-				52912D4B1442E52000EAE650 /* carrot.png */,
-				52912D4C1442E52000EAE650 /* onion.png */,
-				52912D4D1442E52000EAE650 /* potato.png */,
 				5203A3BF143176840056B6C6 /* characters.plist */,
 				5203A3C0143176840056B6C6 /* characters.png */,
+				52E9444F144593D8006DC2DC /* characters.xml */,
+				52912D4B1442E52000EAE650 /* carrot.png */,
+				52E0C17414471E9C00ECE64F /* carrot-small.png */,
+				52912D4C1442E52000EAE650 /* onion.png */,
+				52E0C17514471E9C00ECE64F /* onion-small.png */,
+				52912D4D1442E52000EAE650 /* potato.png */,
+				52E0C17614471E9C00ECE64F /* potato-small.png */,
 			);
 			name = Characters;
 			sourceTree = "<group>";
@@ -1094,6 +1121,7 @@
 			children = (
 				52AD7304142CC3CA00D9A58C /* XmlParserTestCase.m */,
 				52912C1C1442CBA200EAE650 /* InventoryTestCase.m */,
+				52C82D1A1447D46D00BA5AF5 /* ButtonGroupTestCase.m */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -1614,6 +1642,9 @@
 				52E943EA14458A10006DC2DC /* monster.png in Resources */,
 				52E943EB14458A10006DC2DC /* monster.xml in Resources */,
 				52E94450144593D8006DC2DC /* characters.xml in Resources */,
+				52E0C17714471E9C00ECE64F /* carrot-small.png in Resources */,
+				52E0C17814471E9C00ECE64F /* onion-small.png in Resources */,
+				52E0C17914471E9C00ECE64F /* potato-small.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1670,6 +1701,9 @@
 				52E943F314458A10006DC2DC /* monster.png in Resources */,
 				52E943F414458A10006DC2DC /* monster.xml in Resources */,
 				52E94451144593D8006DC2DC /* characters.xml in Resources */,
+				52E0C17A14471E9C00ECE64F /* carrot-small.png in Resources */,
+				52E0C17B14471E9C00ECE64F /* onion-small.png in Resources */,
+				52E0C17C14471E9C00ECE64F /* potato-small.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1719,6 +1753,8 @@
 				529DBE73143469400072B737 /* AWScreenshot.m in Sources */,
 				529DBEED1434846B0072B737 /* SaveImageHelper.m in Sources */,
 				52912CE01442D56D00EAE650 /* InventoryObjects.m in Sources */,
+				52E0C12F14471B6700ECE64F /* CustomButton.m in Sources */,
+				52E0C1B21447235800ECE64F /* ButtonGroup.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1848,6 +1884,8 @@
 				528288CE144037E500857BBB /* AWScreenshot.m in Sources */,
 				528288CF144037E500857BBB /* SaveImageHelper.m in Sources */,
 				52912CE11442D56D00EAE650 /* InventoryObjects.m in Sources */,
+				52E0C13014471B6700ECE64F /* CustomButton.m in Sources */,
+				52E0C1B31447235800ECE64F /* ButtonGroup.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1866,6 +1904,8 @@
 				52DA39A01431AB800053AA42 /* SpriteSheetLoader.m in Sources */,
 				52912C1D1442CBA200EAE650 /* InventoryTestCase.m in Sources */,
 				52912CDF1442D56D00EAE650 /* InventoryObjects.m in Sources */,
+				52C82D1B1447D46D00BA5AF5 /* ButtonGroupTestCase.m in Sources */,
+				52C82D1C1447D4B600BA5AF5 /* ButtonGroup.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
