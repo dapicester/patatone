@@ -7,11 +7,14 @@
 //
 
 #import "MainMenuViewController.h"
+
 #import "RootViewController.h"
 #import "AboutViewController.h"
 #import "HelpViewController.h"
 #import "SettingsViewController.h"
 #import "ChangeThemeViewController.h"
+
+#import "MBProgressHUD.h"
 
 
 @implementation MainMenuViewController
@@ -22,9 +25,22 @@
 @synthesize settingsViewController;
 @synthesize changeThemeViewController;
 
+#pragma mark Utility methods
+
 - (void) showViewController:(UIViewController*)controller {
 	[self.navigationController pushViewController:controller animated:YES];
 }
+
+- (void) showPatatoneLayer:(id)arg {
+	if (self.rootViewController == nil) {
+		self.rootViewController = [[RootViewController new] autorelease];
+	}
+	[self showViewController:rootViewController];
+}
+
+static const NSTimeInterval DELAY = 0.1;
+
+#pragma mark Action implementations
 
 - (IBAction) howtoTapped:(id)sender {
 	if (self.helpViewController == nil) {
@@ -35,9 +51,12 @@
 
 - (IBAction) playTapped:(id)sender {
 	if (self.rootViewController == nil) {
-		self.rootViewController = [[RootViewController new] autorelease];
+		MBProgressHUD* hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+        hud.labelText = @"Loading...";
+        [self performSelector:@selector(showPatatoneLayer:) withObject:nil afterDelay:DELAY];
+	} else {
+		[self showPatatoneLayer:nil];
 	}
-	[self showViewController:rootViewController];
 }
 
 - (IBAction) changeThemeTapped:(id)sender {
@@ -62,6 +81,7 @@
 }
 
 - (void) viewWillAppear:(BOOL)animated {
+	[MBProgressHUD hideHUDForView:self.view animated:NO];
 	[self.navigationController setNavigationBarHidden:YES animated:animated];
 	[super viewWillAppear:animated];
 }

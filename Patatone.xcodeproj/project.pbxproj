@@ -58,6 +58,8 @@
 		5203A3E914317C630056B6C6 /* XmlParser+GDataXML.m in Sources */ = {isa = PBXBuildFile; fileRef = 5203A3E814317C630056B6C6 /* XmlParser+GDataXML.m */; };
 		5203A3EA14317C630056B6C6 /* XmlParser+GDataXML.m in Sources */ = {isa = PBXBuildFile; fileRef = 5203A3E814317C630056B6C6 /* XmlParser+GDataXML.m */; };
 		5203A42A143180550056B6C6 /* Patatone.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5213C1701429BC050066A32B /* Patatone.xml */; };
+		5208C4201448484D008D1E2B /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 5208C41F1448484D008D1E2B /* MBProgressHUD.m */; };
+		5208C4211448484D008D1E2B /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 5208C41F1448484D008D1E2B /* MBProgressHUD.m */; };
 		5213C1711429BC050066A32B /* Patatone.xml in Resources */ = {isa = PBXBuildFile; fileRef = 5213C1701429BC050066A32B /* Patatone.xml */; };
 		5213C1DC1429C3250066A32B /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5213C1DB1429C3250066A32B /* libxml2.dylib */; };
 		5213C1E11429C3890066A32B /* GDataXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 5213C1E01429C3890066A32B /* GDataXMLNode.m */; };
@@ -499,6 +501,8 @@
 		5203A3C0143176840056B6C6 /* characters.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = characters.png; sourceTree = "<group>"; };
 		5203A3E714317C630056B6C6 /* XmlParser+GDataXML.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "XmlParser+GDataXML.h"; sourceTree = "<group>"; };
 		5203A3E814317C630056B6C6 /* XmlParser+GDataXML.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "XmlParser+GDataXML.m"; sourceTree = "<group>"; };
+		5208C41E1448484D008D1E2B /* MBProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MBProgressHUD.h; sourceTree = "<group>"; };
+		5208C41F1448484D008D1E2B /* MBProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MBProgressHUD.m; sourceTree = "<group>"; };
 		5213C1701429BC050066A32B /* Patatone.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Patatone.xml; sourceTree = "<group>"; };
 		5213C1DB1429C3250066A32B /* libxml2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.dylib; path = usr/lib/libxml2.dylib; sourceTree = SDKROOT; };
 		5213C1DF1429C36D0066A32B /* GDataXMLNode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GDataXMLNode.h; sourceTree = "<group>"; };
@@ -879,6 +883,8 @@
 				529DBE72143469400072B737 /* AWScreenshot.m */,
 				5213C1DF1429C36D0066A32B /* GDataXMLNode.h */,
 				5213C1E01429C3890066A32B /* GDataXMLNode.m */,
+				5208C41E1448484D008D1E2B /* MBProgressHUD.h */,
+				5208C41F1448484D008D1E2B /* MBProgressHUD.m */,
 				1F3B9A820EF2151B00286867 /* Patatone_Prefix.pch */,
 				29B97316FDCFA39411CA2CEA /* main.m */,
 			);
@@ -1771,6 +1777,7 @@
 				52912CE01442D56D00EAE650 /* InventoryObjects.m in Sources */,
 				52E0C12F14471B6700ECE64F /* CustomButton.m in Sources */,
 				52E0C1B21447235800ECE64F /* ButtonGroup.m in Sources */,
+				5208C4201448484D008D1E2B /* MBProgressHUD.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1902,6 +1909,7 @@
 				52912CE11442D56D00EAE650 /* InventoryObjects.m in Sources */,
 				52E0C13014471B6700ECE64F /* CustomButton.m in Sources */,
 				52E0C1B31447235800ECE64F /* ButtonGroup.m in Sources */,
+				5208C4211448484D008D1E2B /* MBProgressHUD.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

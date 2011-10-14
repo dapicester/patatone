@@ -19,6 +19,7 @@
 - refactor loading themes				DONE
 - photo gallery 					NO (using photo roll)
 - save pictures in photo gallery within the app		NO (idem)
+- add custom progress indicator	
 - localization
   * it
   * zh
