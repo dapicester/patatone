@@ -87,6 +87,7 @@
 - (void) reloadItemSet {
 	// unload current items
 	for (CustomSprite* i in items.items) {
+		[[SimpleAudioEngine sharedEngine] unloadEffect:i.soundfile]; 
 		[self removeChild:i cleanup:YES];
 	}
 	// unload current sprite sheet
@@ -106,9 +107,8 @@
 		CustomSprite* item = [CustomSprite spriteWithFrame:i.imageFile andSound:i.soundFile];
 		item.initialPosition = i.position;
 		[newitems addItem:item];
-	
-		[self addChild:item];
 		[[SimpleAudioEngine sharedEngine] preloadEffect:item.soundfile];
+		[self addChild:item];
 	}
 	self.items = newitems;
 	[self reorderItemSet];
