@@ -233,6 +233,9 @@
 		52E94450144593D8006DC2DC /* characters.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E9444F144593D8006DC2DC /* characters.xml */; };
 		52E94451144593D8006DC2DC /* characters.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E9444F144593D8006DC2DC /* characters.xml */; };
 		52E94452144593D8006DC2DC /* characters.xml in Resources */ = {isa = PBXBuildFile; fileRef = 52E9444F144593D8006DC2DC /* characters.xml */; };
+		52F98DDC14496D8E00770DA3 /* ListPickerController.m in Sources */ = {isa = PBXBuildFile; fileRef = 52F98DDB14496D8E00770DA3 /* ListPickerController.m */; };
+		52F98DDD14496D8E00770DA3 /* ListPickerController.m in Sources */ = {isa = PBXBuildFile; fileRef = 52F98DDB14496D8E00770DA3 /* ListPickerController.m */; };
+		52F98DDE14496D8E00770DA3 /* ListPickerController.m in Sources */ = {isa = PBXBuildFile; fileRef = 52F98DDB14496D8E00770DA3 /* ListPickerController.m */; };
 		DC6640030F83B3EA000B3E49 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */; };
 		DC6640050F83B3EA000B3E49 /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6640040F83B3EA000B3E49 /* OpenAL.framework */; };
 		DCCBF1B70F6022AE0040855A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */; };
@@ -586,6 +589,9 @@
 		52E943E114458A10006DC2DC /* monster.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = monster.png; sourceTree = "<group>"; };
 		52E943E214458A10006DC2DC /* monster.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = monster.xml; sourceTree = "<group>"; };
 		52E9444F144593D8006DC2DC /* characters.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = characters.xml; sourceTree = "<group>"; };
+		52F98DDA14496D8E00770DA3 /* ListPickerController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListPickerController.h; sourceTree = "<group>"; };
+		52F98DDB14496D8E00770DA3 /* ListPickerController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListPickerController.m; sourceTree = "<group>"; };
+		52F98DDF14496DAE00770DA3 /* ListPickerDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListPickerDelegate.h; sourceTree = "<group>"; };
 		DC6640020F83B3EA000B3E49 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		DC6640040F83B3EA000B3E49 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		DCCBF1B60F6022AE0040855A /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -1070,6 +1076,9 @@
 				521EE3B7143017BD00BDCCC7 /* CCSprite+Extras.m */,
 				52E0C10A144718C700ECE64F /* CustomButton.h */,
 				52E0C10B144718C700ECE64F /* CustomButton.m */,
+				52F98DDF14496DAE00770DA3 /* ListPickerDelegate.h */,
+				52F98DDA14496D8E00770DA3 /* ListPickerController.h */,
+				52F98DDB14496D8E00770DA3 /* ListPickerController.m */,
 				529DBEEB1434846B0072B737 /* SaveImageHelper.h */,
 				529DBEEC1434846B0072B737 /* SaveImageHelper.m */,
 			);
@@ -1778,6 +1787,7 @@
 				52E0C12F14471B6700ECE64F /* CustomButton.m in Sources */,
 				52E0C1B21447235800ECE64F /* ButtonGroup.m in Sources */,
 				5208C4201448484D008D1E2B /* MBProgressHUD.m in Sources */,
+				52F98DDD14496D8E00770DA3 /* ListPickerController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1910,6 +1920,7 @@
 				52E0C13014471B6700ECE64F /* CustomButton.m in Sources */,
 				52E0C1B31447235800ECE64F /* ButtonGroup.m in Sources */,
 				5208C4211448484D008D1E2B /* MBProgressHUD.m in Sources */,
+				52F98DDE14496D8E00770DA3 /* ListPickerController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1930,6 +1941,7 @@
 				52912CDF1442D56D00EAE650 /* InventoryObjects.m in Sources */,
 				52C82D1B1447D46D00BA5AF5 /* ButtonGroupTestCase.m in Sources */,
 				52C82D1C1447D4B600BA5AF5 /* ButtonGroup.m in Sources */,
+				52F98DDC14496D8E00770DA3 /* ListPickerController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
