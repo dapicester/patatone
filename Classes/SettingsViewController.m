@@ -8,13 +8,15 @@
 
 #import "SettingsViewController.h"
 #import "AudioEngineHelper.h"
-
+#import "ListPickerController.h"
 
 @implementation SettingsViewController
 
 @synthesize soundSwitch;
 @synthesize musicSwitch;
 @synthesize volumeSlider;
+@synthesize languageButton;
+@synthesize listPicker;
 
 - (IBAction) toggleSound:(id)sender {
 	if (soundSwitch.on) {
@@ -44,15 +46,50 @@
 	[AudioEngineHelper setMusicVolume:value];
 }
 
+- (IBAction) languageTapped:(id)sender {
+	[listPicker showFromRect:languageButton.frame inView:self.view animated:YES];
+}
+
+- (void) changeLanguage:(NSString*)language {
+#ifdef LITE_VERSION
+	// TODO: display message and eventually allow to buy full version
+	UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Lite Version", @"")
+													message:NSLocalizedString(@"Languages are available in the full version only.", @"") 
+												   delegate:self 
+										  cancelButtonTitle:NSLocalizedString(@"OK", @"")
+										  otherButtonTitles:nil];
+	[alert show];
+	[alert release];
+#else
+	NSLog(@"TODO: change language to %@", language);
+	[languageButton setTitle:language forState:UIControlStateNormal];
+#endif
+}
+- (void) itemSelected:(NSString*)selected {
+	[self.listPicker dismissAnimated:YES];
+	[self changeLanguage:selected];
+}
+
 - (void) viewWillAppear:(BOOL)animated {
-	volumeSlider.value = [AudioEngineHelper musicVolume];
 	[super viewWillAppear:animated];
+	
+	volumeSlider.value = [AudioEngineHelper musicVolume];
+	if (listPicker == nil) {
+		self.listPicker = [[[ListPickerController alloc] initWithStyle:UITableViewStylePlain] autorelease];
+		listPicker.delegate = self;
+		// TODO: set list from XML 
+		NSArray* languages = [NSArray arrayWithObjects:@"ingrish",@"chinise",@"ittallian",nil];
+		listPicker.items = languages;
+		// TODO: select the first
+		[languageButton setTitle:[listPicker.items objectAtIndex:0] forState:UIControlStateNormal];
+	}
 }
 
 - (void)dealloc {
 	[soundSwitch release];
 	[musicSwitch release];
 	[volumeSlider release];
+	[listPicker release];
 	[super dealloc];
 }
 
