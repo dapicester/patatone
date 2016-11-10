@@ -34,6 +34,7 @@
 - (void) showPatatoneLayer:(id)arg {
 	if (self.rootViewController == nil) {
 		self.rootViewController = [[RootViewController new] autorelease];
+		self.rootViewController.menu = self;
 	}
 	[self showViewController:rootViewController];
 }

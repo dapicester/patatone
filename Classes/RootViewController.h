@@ -8,6 +8,9 @@
 
 #import <UIKit/UIKit.h>
 
+
+@class MainMenuViewController;
+
 /**
  The cocos2d controller.
  */
@@ -15,11 +18,15 @@
 	IBOutlet UIButton* backButton;
 	IBOutlet UIButton* clearButton;
 	IBOutlet UIButton* photoButton;
+	IBOutlet UIButton* changeButton;
+	MainMenuViewController* menu;
 }
 
 @property (nonatomic, retain) UIButton* backButton;
 @property (nonatomic, retain) UIButton* clearButton;
 @property (nonatomic, retain) UIButton* photoButton;
+@property (nonatomic, retain) UIButton* changeButton;
+@property (nonatomic, assign) MainMenuViewController* menu;
 
 /// Action performed on tapping the "Back" button.
 - (IBAction) backTapped:(id)sender;
@@ -27,7 +34,10 @@
 /// Action performed on tapping the "Clear" button.
 - (IBAction) clearTapped:(id)sender;
 
-/// Action performed on tapping the "Make Photo" button.
+/// Action performed on tapping the "Photo" button.
 - (IBAction) photoTapped:(id)sender;
+
+/// Action performed on tapping the "Change" button.
+- (IBAction) changeTapped:(id)sender;
 
 @end

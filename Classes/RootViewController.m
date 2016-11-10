@@ -13,6 +13,7 @@
 
 #import "RootViewController.h"
 
+#import "MainMenuViewController.h"
 #import "PatatoneLayer.h"
 #import "GameConfig.h"
 
@@ -26,6 +27,8 @@
 @synthesize backButton;
 @synthesize clearButton;
 @synthesize photoButton;
+@synthesize changeButton;
+@synthesize menu;
 
 /// Load the cocos2d view
 - (void) setupCocos2D {
@@ -73,6 +76,11 @@
 	[alert show];
 	[alert release];
 #endif
+}
+
+- (IBAction) changeTapped:(id)sender {
+	[self.navigationController popViewControllerAnimated:YES];
+	[self.menu changeThemeTapped:sender];
 }
 
 // Override to allow orientations other than the default portrait orientation.
